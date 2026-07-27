@@ -16,42 +16,53 @@ export default function Home() {
     if (!stage) return;
     let frame = 0;
 
-    const setPointer = (event: PointerEvent) => {
+    const paintPointer = (event: PointerEvent) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const x = (event.clientX / window.innerWidth - 0.5) * 2;
-        const y = (event.clientY / window.innerHeight - 0.5) * 2;
-        stage.style.setProperty("--mx", x.toFixed(3));
-        stage.style.setProperty("--my", y.toFixed(3));
+        stage.style.setProperty(
+          "--mx",
+          ((event.clientX / window.innerWidth - 0.5) * 2).toFixed(3),
+        );
+        stage.style.setProperty(
+          "--my",
+          ((event.clientY / window.innerHeight - 0.5) * 2).toFixed(3),
+        );
       });
     };
 
-    const setScroll = () => {
-      const amount = Math.min(window.scrollY, window.innerHeight * 1.2);
-      stage.style.setProperty("--sy", `${amount}px`);
+    const paintScroll = () => {
+      stage.style.setProperty(
+        "--sy",
+        `${Math.min(window.scrollY, window.innerHeight)}px`,
+      );
     };
 
-    window.addEventListener("pointermove", setPointer, { passive: true });
-    window.addEventListener("scroll", setScroll, { passive: true });
+    window.addEventListener("pointermove", paintPointer, { passive: true });
+    window.addEventListener("scroll", paintScroll, { passive: true });
     return () => {
-      window.removeEventListener("pointermove", setPointer);
-      window.removeEventListener("scroll", setScroll);
+      window.removeEventListener("pointermove", paintPointer);
+      window.removeEventListener("scroll", paintScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <main>
-      <section className="hero" ref={stageRef} aria-label="Presentación de Magic Box">
-        <div className="grain" aria-hidden="true" />
-        <div className="orb orbOne layer back" aria-hidden="true" />
-        <div className="orb orbTwo layer back" aria-hidden="true" />
-        <div className="moon layer far" aria-hidden="true" />
-        <div className="stars layer back" aria-hidden="true">✦　·　✧　　·　✦</div>
+      <section
+        className="hero"
+        ref={stageRef}
+        id="inicio"
+        aria-label="Presentación de Magic Box"
+      >
+        <div className="environment layer environmentLayer" aria-hidden="true">
+          <img src="/assets/hero-environment-v2.png" alt="" />
+        </div>
+        <div className="heroShade" aria-hidden="true" />
+        <div className="ambientGlow layer glowLayer" aria-hidden="true" />
 
         <header className="nav shell">
           <a className="brand" href="#inicio" aria-label="Dulce Universo, inicio">
-            <span className="brandMark">☾</span>
+            <span className="brandMark">✦</span>
             <span>Dulce<br />Universo</span>
           </a>
           <nav aria-label="Navegación principal">
@@ -64,48 +75,42 @@ export default function Home() {
           </a>
         </header>
 
-        <div className="heroContent shell" id="inicio">
-          <div className="copy layer front">
-            <p className="eyebrow">Una pequeña caja. Un gran universo.</p>
-            <h1>Magic<br />Box<span>✦</span></h1>
-            <p className="intro">
-              Un ritual de color, calma y sorpresas para convertir
-              cualquier tarde en una historia extraordinaria.
-            </p>
+        <div className="heroContent shell">
+          <div className="copy layer copyLayer">
+            <p className="eyebrow">Dulce Universo presenta</p>
+            <h1>
+              Magic
+              <br />
+              Box
+            </h1>
+            <p className="tagline">Una pequeña caja. Un gran universo.</p>
             <div className="actions">
-              <a className="primaryButton" href="#coleccion">Quiero la mía</a>
-              <a className="textLink" href="#historia">Conoce su magia <b>↘</b></a>
+              <a className="primaryButton" href="#coleccion">
+                Descubre la caja <span>↘</span>
+              </a>
+              <a className="textLink" href="#historia">
+                Conoce la historia
+              </a>
             </div>
           </div>
 
-          <div className="productScene layer product" aria-label="Caja rosa Magic Box">
-            <div className="speech">Edición<br /><strong>Medianoche</strong><i /></div>
-            <div className="sparkle s1">✦</div>
-            <div className="sparkle s2">✧</div>
-            <div className="boxShadow" />
-            <div className="boxBase"><span /></div>
-            <div className="boxLid">
-              <div className="boxTop">
-                <span className="miniStar">✦</span>
-                <strong>Magic</strong>
-                <em>BOX</em>
-                <small>DULCE UNIVERSO</small>
-              </div>
-              <div className="boxSide" />
+          <div className="productScene layer productLayer">
+            <div className="productAura" aria-hidden="true" />
+            <img
+              className="productImage"
+              src="/assets/magic-box-v2.png"
+              alt="Caja rosa Magic Box abierta con luz y estrellas en su interior"
+            />
+            <div className="floatingNote">
+              <span>Edición</span>
+              <strong>Medianoche</strong>
             </div>
+            <span className="spark sparkOne" aria-hidden="true">✦</span>
+            <span className="spark sparkTwo" aria-hidden="true">✦</span>
+            <span className="spark sparkThree" aria-hidden="true">·</span>
           </div>
         </div>
 
-        <div className="hill hillBack layer mid" aria-hidden="true" />
-        <div className="forest layer near" aria-hidden="true">
-          <div className="tree treeOne"><i /><span /></div>
-          <div className="tree treeTwo"><i /><span /></div>
-          <div className="tree treeThree"><i /><span /></div>
-          <div className="tree treeFour"><i /><span /></div>
-        </div>
-        <div className="clouds layer closest" aria-hidden="true">
-          <i /><i /><i /><i /><i />
-        </div>
         <a className="scrollHint" href="#historia">
           <span>Desliza para descubrir</span>
           <i>↓</i>
@@ -115,16 +120,21 @@ export default function Home() {
       <section className="story" id="historia">
         <div className="storyIntro shell">
           <p className="sectionTag">Capítulo uno</p>
-          <h2>Todo empieza<br />con un poco de <em>magia.</em></h2>
+          <h2>
+            Todo empieza
+            <br />
+            con un poco de <em>magia.</em>
+          </h2>
           <p>
-            Diseñamos una experiencia para desconectarte del ruido
-            y volver a jugar. Sin reglas. Sin prisa. Solo curiosidad.
+            Diseñamos una experiencia para desconectarte del ruido y volver a
+            jugar. Sin reglas. Sin prisa. Solo curiosidad.
           </p>
         </div>
+
         <div className="steps shell" id="descubre">
           {steps.map(([number, title, description]) => (
             <article key={number}>
-              <span>{number}</span>
+              <span className="stepNumber">{number}</span>
               <div className={`stepPlanet planet${number}`} aria-hidden="true">
                 <i />
               </div>
@@ -138,9 +148,16 @@ export default function Home() {
       </section>
 
       <section className="collection" id="coleccion">
-        <p>¿Lista para abrir otro universo?</p>
-        <h2>La magia cabe<br />en tus manos.</h2>
-        <a href="#inicio">Volver al comienzo <span>↑</span></a>
+        <div className="collectionStars" aria-hidden="true">✦　·　✧　　✦　·</div>
+        <p>El próximo capítulo es tuyo</p>
+        <h2>
+          La magia cabe
+          <br />
+          en tus manos.
+        </h2>
+        <a href="#inicio">
+          Volver al comienzo <span>↑</span>
+        </a>
       </section>
     </main>
   );
