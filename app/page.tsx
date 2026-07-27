@@ -54,8 +54,20 @@ export default function Home() {
         id="inicio"
         aria-label="Presentación de Magic Box"
       >
-        <div className="environment layer environmentLayer" aria-hidden="true">
-          <img src="/assets/hero-environment-v2.png" alt="" />
+        <div className="sceneLayer layer skyLayer" aria-hidden="true">
+          <img src="/assets/scene-sky-v3.png" alt="" />
+        </div>
+        <div className="sceneLayer layer farHillsLayer" aria-hidden="true">
+          <img src="/assets/scene-far-hills-v3.png" alt="" />
+        </div>
+        <div className="sceneLayer layer midHillsLayer" aria-hidden="true">
+          <img src="/assets/scene-mid-hills-v3.png" alt="" />
+        </div>
+        <div className="sceneLayer layer nearRidgesLayer" aria-hidden="true">
+          <img src="/assets/scene-near-ridges-v3.png" alt="" />
+        </div>
+        <div className="sceneLayer layer treesLayer" aria-hidden="true">
+          <img src="/assets/scene-trees-v3.png" alt="" />
         </div>
         <div className="heroShade" aria-hidden="true" />
         <div className="ambientGlow layer glowLayer" aria-hidden="true" />
@@ -109,6 +121,10 @@ export default function Home() {
             <span className="spark sparkTwo" aria-hidden="true">✦</span>
             <span className="spark sparkThree" aria-hidden="true">·</span>
           </div>
+        </div>
+
+        <div className="sceneLayer layer cloudsLayer" aria-hidden="true">
+          <img src="/assets/scene-clouds-v3.png" alt="" />
         </div>
 
         <a className="scrollHint" href="#historia">

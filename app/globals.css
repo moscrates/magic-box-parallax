@@ -37,21 +37,52 @@ img { display: block; }
 }
 
 .layer { will-change: transform; transition: transform .14s linear; }
-.environment {
+.sceneLayer {
   position: absolute;
-  z-index: -5;
-  inset: -3%;
+  inset: -5%;
+  pointer-events: none;
 }
-.environment img {
+.sceneLayer img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
-.environmentLayer {
+.skyLayer {
+  z-index: -7;
   transform:
-    translate3d(calc(var(--mx) * -10px), calc(var(--my) * -7px + var(--sy) * .08), 0)
+    translate3d(calc(var(--mx) * -4px), calc(var(--my) * -3px + var(--sy) * .03), 0)
+    scale(1.025);
+}
+.farHillsLayer {
+  z-index: -6;
+  transform:
+    translate3d(calc(var(--mx) * -8px), calc(var(--my) * -4px + var(--sy) * .07), 0)
     scale(1.035);
+}
+.midHillsLayer {
+  z-index: -5;
+  transform:
+    translate3d(calc(var(--mx) * -15px), calc(var(--my) * -7px + var(--sy) * .14), 0)
+    scale(1.045);
+}
+.nearRidgesLayer {
+  z-index: -4;
+  transform:
+    translate3d(calc(var(--mx) * -23px), calc(var(--my) * -11px + var(--sy) * .22), 0)
+    scale(1.055);
+}
+.treesLayer {
+  z-index: 2;
+  transform:
+    translate3d(calc(var(--mx) * -31px), calc(var(--my) * -14px + var(--sy) * .3), 0)
+    scale(1.065);
+}
+.cloudsLayer {
+  z-index: 11;
+  transform:
+    translate3d(calc(var(--mx) * -42px), calc(var(--my) * -19px + var(--sy) * .42), 0)
+    scale(1.08);
 }
 .heroShade {
   position: absolute;
@@ -133,7 +164,7 @@ img { display: block; }
 
 .heroContent {
   position: relative;
-  z-index: 5;
+  z-index: 6;
   display: grid;
   grid-template-columns: .86fr 1.14fr;
   align-items: center;
@@ -142,7 +173,7 @@ img { display: block; }
 }
 .copy {
   position: relative;
-  z-index: 5;
+  z-index: 9;
   align-self: center;
   padding-bottom: 8vh;
 }
@@ -512,8 +543,8 @@ img { display: block; }
 
 @media (max-width: 780px) {
   .hero { height: 960px; min-height: 900px; max-height: none; }
-  .environment { inset: -2% -30%; }
-  .environment img { object-position: 55% center; }
+  .sceneLayer { inset: -2% -30%; }
+  .sceneLayer img { object-position: 55% center; }
   .heroShade {
     background:
       linear-gradient(180deg, rgba(54,18,49,.05) 0 36%, rgba(31,10,43,.66) 68%, rgba(25,8,37,.38)),
@@ -556,8 +587,8 @@ img { display: block; }
 @media (max-width: 520px) {
   .shell { width: min(100% - 32px, 1320px); }
   .hero { height: 880px; min-height: 840px; }
-  .environment { inset: -2% -63%; }
-  .environment img { object-position: 56% center; }
+  .sceneLayer { inset: -2% -63%; }
+  .sceneLayer img { object-position: 56% center; }
   .bag { font-size: 0; }
   .copy { padding-top: 26px; }
   .copy h1 { font-size: 82px; }
