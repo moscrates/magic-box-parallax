@@ -21,18 +21,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase,
-    title: "Magic Box — Dulce Universo",
+    title: "Magic Box — Un viaje entre estaciones",
     description:
-      "Una experiencia interactiva de color, calma y pequeñas sorpresas.",
+      "Una experiencia horizontal que viaja de la primavera a la luna.",
     openGraph: {
-      title: "Magic Box — Dulce Universo",
-      description: "Una pequeña caja. Un gran universo.",
+      title: "Magic Box — Un viaje entre estaciones",
+      description: "Una pequeña caja. Un viaje enorme.",
       images: [{ url: "/og.png", width: 1734, height: 907 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Magic Box — Dulce Universo",
-      description: "Una pequeña caja. Un gran universo.",
+      title: "Magic Box — Un viaje entre estaciones",
+      description: "Una pequeña caja. Un viaje enorme.",
       images: ["/og.png"],
     },
   };

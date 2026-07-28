@@ -3,45 +3,59 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
 
-const particles = [
-  { dx: -210, dy: -210, size: 19, delay: 0, glyph: "✦" },
-  { dx: -145, dy: -315, size: 11, delay: 0.4, glyph: "·" },
-  { dx: -75, dy: -225, size: 8, delay: 0.8, glyph: "✧" },
-  { dx: -18, dy: -355, size: 16, delay: 0.2, glyph: "✦" },
-  { dx: 48, dy: -245, size: 9, delay: 1.1, glyph: "·" },
-  { dx: 105, dy: -335, size: 13, delay: 0.6, glyph: "✧" },
-  { dx: 175, dy: -230, size: 21, delay: 1.4, glyph: "✦" },
-  { dx: 250, dy: -290, size: 8, delay: 0.3, glyph: "·" },
-  { dx: -265, dy: -135, size: 9, delay: 1.2, glyph: "✧" },
-  { dx: -115, dy: -145, size: 12, delay: 0.9, glyph: "✦" },
-  { dx: 85, dy: -125, size: 7, delay: 0.5, glyph: "·" },
-  { dx: 220, dy: -150, size: 14, delay: 1.5, glyph: "✧" },
-  { dx: -45, dy: -175, size: 10, delay: 1.8, glyph: "✦" },
-  { dx: 145, dy: -190, size: 8, delay: 0.7, glyph: "·" },
+const chapters = [
+  "Inicio",
+  "Primavera",
+  "Verano",
+  "Otoño",
+  "Invierno",
+  "Luna",
 ];
+
+const rainDrops = Array.from({ length: 38 }, (_, index) => ({
+  left: (index * 37) % 101,
+  delay: -((index * 0.17) % 1.8),
+  duration: 0.72 + (index % 7) * 0.055,
+  length: 42 + (index % 5) * 12,
+}));
+
+const snowFlakes = Array.from({ length: 42 }, (_, index) => ({
+  left: (index * 43) % 103,
+  delay: -((index * 0.31) % 5.5),
+  duration: 4.8 + (index % 8) * 0.55,
+  size: 4 + (index % 5) * 2,
+  drift: -55 + (index % 9) * 14,
+}));
+
+const leaves = Array.from({ length: 18 }, (_, index) => ({
+  left: 12 + ((index * 47) % 80),
+  delay: -((index * 0.41) % 5),
+  duration: 4.2 + (index % 5) * 0.65,
+  size: 8 + (index % 4) * 3,
+}));
 
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
 export default function Home() {
-  const stageRef = useRef<HTMLElement>(null);
+  const journeyRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
+    const journey = journeyRef.current;
+    if (!journey) return;
 
     let pointerFrame = 0;
     let scrollFrame = 0;
-    const introFrame = requestAnimationFrame(() => stage.classList.add("is-ready"));
+    const readyFrame = requestAnimationFrame(() => journey.classList.add("is-ready"));
 
-    const paintPointer = (event: PointerEvent) => {
+    const updatePointer = (event: PointerEvent) => {
       cancelAnimationFrame(pointerFrame);
       pointerFrame = requestAnimationFrame(() => {
-        stage.style.setProperty(
+        journey.style.setProperty(
           "--mx",
           ((event.clientX / window.innerWidth - 0.5) * 2).toFixed(3),
         );
-        stage.style.setProperty(
+        journey.style.setProperty(
           "--my",
           ((event.clientY / window.innerHeight - 0.5) * 2).toFixed(3),
         );
@@ -49,39 +63,53 @@ export default function Home() {
     };
 
     const resetPointer = () => {
-      stage.style.setProperty("--mx", "0");
-      stage.style.setProperty("--my", "0");
+      journey.style.setProperty("--mx", "0");
+      journey.style.setProperty("--my", "0");
     };
 
-    const paintScroll = () => {
+    const updateJourney = () => {
       cancelAnimationFrame(scrollFrame);
       scrollFrame = requestAnimationFrame(() => {
-        const travel = Math.max(stage.offsetHeight - window.innerHeight, 1);
-        const progress = Math.min(Math.max(-stage.getBoundingClientRect().top / travel, 0), 1);
-        const open = clampRange(progress, 0.34, 0.68);
-        const chapter = clampRange(progress, 0.72, 0.94);
-        const copyFade = clampRange(progress, 0.16, 0.48);
+        const travel = Math.max(journey.offsetHeight - window.innerHeight, 1);
+        const progress = Math.min(
+          Math.max(-journey.getBoundingClientRect().top / travel, 0),
+          1,
+        );
+        const rain =
+          clampRange(progress, 0.45, 0.53) *
+          (1 - clampRange(progress, 0.64, 0.72));
+        const snow =
+          clampRange(progress, 0.64, 0.73) *
+          (1 - clampRange(progress, 0.82, 0.9));
+        const leavesOpacity =
+          clampRange(progress, 0.43, 0.52) *
+          (1 - clampRange(progress, 0.64, 0.7));
+        const night = clampRange(progress, 0.7, 0.88);
+        const moon = clampRange(progress, 0.82, 1);
+        const scene = Math.min(5, Math.max(0, Math.round(progress * 5)));
 
-        stage.style.setProperty("--p", progress.toFixed(4));
-        stage.style.setProperty("--open", open.toFixed(4));
-        stage.style.setProperty("--chapter", chapter.toFixed(4));
-        stage.style.setProperty("--copy-fade", copyFade.toFixed(4));
-        stage.dataset.act = progress < 0.34 ? "1" : progress < 0.72 ? "2" : "3";
+        journey.style.setProperty("--p", progress.toFixed(4));
+        journey.style.setProperty("--rain", rain.toFixed(4));
+        journey.style.setProperty("--snow", snow.toFixed(4));
+        journey.style.setProperty("--leaves", leavesOpacity.toFixed(4));
+        journey.style.setProperty("--night", night.toFixed(4));
+        journey.style.setProperty("--moon", moon.toFixed(4));
+        journey.dataset.scene = String(scene);
       });
     };
 
-    paintScroll();
-    window.addEventListener("pointermove", paintPointer, { passive: true });
+    updateJourney();
+    window.addEventListener("pointermove", updatePointer, { passive: true });
     window.addEventListener("pointerleave", resetPointer);
-    window.addEventListener("scroll", paintScroll, { passive: true });
-    window.addEventListener("resize", paintScroll, { passive: true });
+    window.addEventListener("scroll", updateJourney, { passive: true });
+    window.addEventListener("resize", updateJourney, { passive: true });
 
     return () => {
-      window.removeEventListener("pointermove", paintPointer);
+      window.removeEventListener("pointermove", updatePointer);
       window.removeEventListener("pointerleave", resetPointer);
-      window.removeEventListener("scroll", paintScroll);
-      window.removeEventListener("resize", paintScroll);
-      cancelAnimationFrame(introFrame);
+      window.removeEventListener("scroll", updateJourney);
+      window.removeEventListener("resize", updateJourney);
+      cancelAnimationFrame(readyFrame);
       cancelAnimationFrame(pointerFrame);
       cancelAnimationFrame(scrollFrame);
     };
@@ -90,149 +118,249 @@ export default function Home() {
   return (
     <main>
       <section
-        className="hero"
-        ref={stageRef}
-        id="inicio"
-        data-act="1"
-        aria-label="Experiencia cinematográfica Magic Box"
+        ref={journeyRef}
+        className="journey"
+        data-scene="0"
+        aria-label="Viaje horizontal de Magic Box por las estaciones"
       >
-        <div className="heroStage">
-          <div className="sceneLayer layer skyBaseLayer" aria-hidden="true">
-            <img src="/assets/scene-sky-base-v4.png" alt="" fetchPriority="high" />
-          </div>
-          <div className="sceneLayer layer starsFarLayer" aria-hidden="true">
+        <div className="journeyViewport">
+          <div className="skyRail" aria-hidden="true" />
+          <div className="sunGlow" aria-hidden="true" />
+
+          <div className="nightStars" aria-hidden="true">
             <img src="/assets/scene-stars-far-v4.png" alt="" />
-          </div>
-          <div className="sceneLayer layer starsNearLayer" aria-hidden="true">
             <img src="/assets/scene-stars-near-v4.png" alt="" />
           </div>
-          <div className="sceneLayer layer planetsLayer" aria-hidden="true">
+          <div className="passingPlanets" aria-hidden="true">
             <img src="/assets/scene-planets-v4.png" alt="" />
           </div>
-          <div className="sceneLayer layer upperCloudLayer" aria-hidden="true">
-            <img src="/assets/scene-upper-cloud-v4.png" alt="" />
-          </div>
-          <div className="sceneLayer layer farHillsLayer" aria-hidden="true">
-            <img src="/assets/scene-far-hills-v3.png" alt="" />
-          </div>
-          <div className="sceneLayer layer midHillsLayer" aria-hidden="true">
-            <img src="/assets/scene-mid-hills-v3.png" alt="" />
-          </div>
-          <div className="sceneLayer layer nearRidgesLayer" aria-hidden="true">
-            <img src="/assets/scene-near-ridges-v3.png" alt="" />
-          </div>
-          <div className="sceneLayer layer treesLayer" aria-hidden="true">
-            <img src="/assets/scene-trees-v3.png" alt="" />
+          <div className="moonFocus" aria-hidden="true">
+            <div className="moonHalo" />
+            <img src="/assets/moon-v1.png" alt="" />
           </div>
 
-          <div className="heroShade" aria-hidden="true" />
-          <div className="cameraVignette" aria-hidden="true" />
-          <div className="ambientGlow layer glowLayer" aria-hidden="true" />
+          <div className="farLandscapeRail parallaxRail" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <img
+                key={`far-${index}`}
+                className={`seasonTone tone${index}`}
+                src="/assets/scene-far-hills-v3.png"
+                alt=""
+              />
+            ))}
+          </div>
+          <div className="midLandscapeRail parallaxRail" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <img
+                key={`mid-${index}`}
+                className={`seasonTone tone${index}`}
+                src="/assets/scene-mid-hills-v3.png"
+                alt=""
+              />
+            ))}
+          </div>
+          <div className="seasonalRail" aria-hidden="true">
+            <img src="/assets/seasonal-landscapes-v1.png" alt="" />
+          </div>
+          <div className="weatherCloudRail" aria-hidden="true">
+            <img src="/assets/weather-clouds-v1.png" alt="" />
+          </div>
 
-          <header className="nav shell">
+          <header className="topbar shell">
             <a className="brand" href="#inicio" aria-label="Dulce Universo, inicio">
               <span className="brandMark">✦</span>
               <span>Dulce<br />Universo</span>
             </a>
-            <nav aria-label="Actos de la experiencia">
-              <span>Encuentro</span>
-              <span>Apertura</span>
-              <span>Umbral</span>
-            </nav>
-            <div className="bag" aria-label="Once capas de profundidad">
-              <span>11</span> Capas
-            </div>
+            <p>Un viaje entre estaciones</p>
+            <span className="weatherStatus" aria-live="polite">
+              {chapters.map((chapter, index) => (
+                <i key={chapter} data-index={index}>{chapter}</i>
+              ))}
+            </span>
           </header>
 
-          <aside className="actIndicator" aria-hidden="true">
-            <span className="actNumber">01</span>
-            <div className="actTrack"><i /></div>
-            <div className="actNames">
-              <span>Encuentro</span>
-              <span>Apertura</span>
-              <span>Umbral</span>
-            </div>
-            <span className="actTotal">03</span>
-          </aside>
-
-          <div className="heroContent shell">
-            <div className="copy layer copyLayer">
-              <div className="copyEntrance">
-                <p className="eyebrow">Dulce Universo presenta</p>
-                <h1>
-                  Magic
-                  <br />
-                  Box
-                </h1>
-                <p className="tagline">Una pequeña caja. Un gran universo.</p>
-                <div className="actions" aria-label="Instrucciones de interacción">
-                  <span className="primaryButton">
-                    Explora con el cursor <span>↗</span>
-                  </span>
-                  <span className="textLink">Desliza para abrirla</span>
+          <div className="storyRail">
+            <article className="panel panelHero" id="inicio">
+              <div className="panelCopy heroCopy">
+                <p className="kicker">Dulce Universo presenta</p>
+                <h1>Magic<br />Box</h1>
+                <p className="lead">Una pequeña caja. Un viaje enorme.</p>
+                <div className="heroInstruction">
+                  <span>Desliza para comenzar</span>
+                  <i>→</i>
                 </div>
               </div>
-            </div>
-
-            <div className="productScene layer productLayer">
-              <div className="productEntrance">
-                <div className="productAura" aria-hidden="true" />
-                <div className="boxBeam" aria-hidden="true" />
-                <div className="boxPortal" aria-hidden="true" />
-
-                <div className="particleField" aria-hidden="true">
-                  {particles.map((particle, index) => (
-                    <span
-                      key={`${particle.dx}-${particle.dy}`}
-                      style={{
-                        "--dx": `${particle.dx}px`,
-                        "--dy": `${particle.dy}px`,
-                        "--size": `${particle.size}px`,
-                        "--delay": `${particle.delay}s`,
-                      } as CSSProperties}
-                    >
-                      <i>{particle.glyph}</i>
-                    </span>
-                  ))}
-                </div>
-
+              <div className="heroProduct">
+                <div className="productHalo" />
                 <img
-                  className="productImage"
                   src="/assets/magic-box-v2.png"
-                  alt="Caja rosa Magic Box abierta con luz y estrellas en su interior"
+                  alt="Caja rosa Magic Box abierta"
                   fetchPriority="high"
                 />
-                <div className="floatingNote">
-                  <span>Edición</span>
-                  <strong>Medianoche</strong>
-                </div>
-                <span className="spark sparkOne" aria-hidden="true">✦</span>
-                <span className="spark sparkTwo" aria-hidden="true">✦</span>
-                <span className="spark sparkThree" aria-hidden="true">·</span>
+                <span>Edición<br /><b>Medianoche</b></span>
               </div>
-            </div>
+            </article>
+
+            <article className="panel panelSpring">
+              <div className="panelCopy compactCopy">
+                <p className="kicker">01 · Primavera</p>
+                <h2>Todo vuelve<br /><em>a florecer.</em></h2>
+                <p className="bodyCopy">
+                  Pequeños rituales para bajar el ruido, recuperar la curiosidad
+                  y darle espacio a lo inesperado.
+                </p>
+              </div>
+              <div className="featureCards">
+                <div className="featureCard cardHigh">
+                  <span>01</span>
+                  <b>Curiosidad</b>
+                  <p>Una sorpresa distinta en cada recorrido.</p>
+                </div>
+                <div className="featureCard">
+                  <span>02</span>
+                  <b>Calma</b>
+                  <p>Texturas y colores diseñados para respirar.</p>
+                </div>
+                <div className="featureCard cardLow">
+                  <span>03</span>
+                  <b>Juego</b>
+                  <p>Sin reglas. Sólo abre, combina y descubre.</p>
+                </div>
+              </div>
+            </article>
+
+            <article className="panel panelSummer">
+              <div className="panelCopy collectionHeading">
+                <p className="kicker">02 · Verano</p>
+                <h2>Elige tu<br />universo.</h2>
+                <p className="bodyCopy">Tres atmósferas. La misma dosis de magia.</p>
+              </div>
+              <div className="productCards">
+                <div className="productCard roseCard">
+                  <span>01</span>
+                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <div><b>Aurora</b><small>Suave · Floral</small></div>
+                </div>
+                <div className="productCard coralCard">
+                  <span>02</span>
+                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <div><b>Solar</b><small>Cálida · Brillante</small></div>
+                </div>
+                <div className="productCard plumCard">
+                  <span>03</span>
+                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <div><b>Medianoche</b><small>Profunda · Cósmica</small></div>
+                </div>
+              </div>
+            </article>
+
+            <article className="panel panelAutumn">
+              <div className="weatherWord" aria-hidden="true">LLUVIA</div>
+              <div className="quoteBlock">
+                <p className="kicker">03 · Otoño</p>
+                <blockquote>
+                  “Algunas cosas bonitas sólo aparecen cuando dejamos de
+                  perseguirlas.”
+                </blockquote>
+                <span>— Manifiesto Dulce Universo</span>
+              </div>
+              <div className="storyCard">
+                <span>Una pausa también es avanzar.</span>
+                <p>
+                  Por eso cada caja propone un momento sin pantalla, sin prisa y
+                  sin una respuesta correcta.
+                </p>
+              </div>
+            </article>
+
+            <article className="panel panelWinter">
+              <div className="panelCopy winterCopy">
+                <p className="kicker">04 · Invierno</p>
+                <h2>Baja el ritmo.<br /><em>Sube la magia.</em></h2>
+              </div>
+              <div className="ritualCard">
+                <span className="ritualNumber">3</span>
+                <div>
+                  <b>minutos para volver</b>
+                  <p>Abre. Respira. Elige una pequeña sorpresa.</p>
+                </div>
+              </div>
+              <div className="testimonial">
+                <p>“Se siente como abrir una ventana a otro mundo.”</p>
+                <span>Marina · Exploradora 024</span>
+              </div>
+            </article>
+
+            <article className="panel panelNight">
+              <div className="nightCopy">
+                <p className="kicker">05 · Destino final</p>
+                <h2>Nos vemos<br />en la luna.</h2>
+                <p>
+                  La siguiente historia empieza dentro de tu propia Magic Box.
+                </p>
+                <a href="#inicio">
+                  Volver al amanecer <span>↖</span>
+                </a>
+              </div>
+            </article>
           </div>
 
-          <div className="chapterReveal shell">
-            <div>
-              <p>Capítulo I · El umbral</p>
-              <h2>
-                Lo imposible
-                <br />
-                <em>cabe aquí.</em>
-              </h2>
-              <span>La historia comienza donde termina la gravedad.</span>
-            </div>
+          <div className="rainLayer weatherLayer" aria-hidden="true">
+            {rainDrops.map((drop, index) => (
+              <i
+                key={`rain-${index}`}
+                style={{
+                  "--left": `${drop.left}%`,
+                  "--delay": `${drop.delay}s`,
+                  "--duration": `${drop.duration}s`,
+                  "--length": `${drop.length}px`,
+                } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="leafLayer weatherLayer" aria-hidden="true">
+            {leaves.map((leaf, index) => (
+              <i
+                key={`leaf-${index}`}
+                style={{
+                  "--left": `${leaf.left}%`,
+                  "--delay": `${leaf.delay}s`,
+                  "--duration": `${leaf.duration}s`,
+                  "--size": `${leaf.size}px`,
+                } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="snowLayer weatherLayer" aria-hidden="true">
+            {snowFlakes.map((flake, index) => (
+              <i
+                key={`snow-${index}`}
+                style={{
+                  "--left": `${flake.left}%`,
+                  "--delay": `${flake.delay}s`,
+                  "--duration": `${flake.duration}s`,
+                  "--size": `${flake.size}px`,
+                  "--drift": `${flake.drift}px`,
+                } as CSSProperties}
+              />
+            ))}
           </div>
 
-          <div className="sceneLayer layer cloudsLayer" aria-hidden="true">
-            <img src="/assets/scene-clouds-v3.png" alt="" />
+          <div className="foregroundCloudRail" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, index) => (
+              <img key={`cloud-${index}`} src="/assets/scene-clouds-v3.png" alt="" />
+            ))}
           </div>
 
-          <div className="scrollHint" aria-hidden="true">
-            <span>Desliza para entrar</span>
-            <i>↓</i>
-          </div>
+          <nav className="journeyProgress" aria-label="Progreso del viaje">
+            <div className="progressLine"><i /></div>
+            {chapters.map((chapter, index) => (
+              <span key={chapter} data-index={index}>
+                <b>{String(index + 1).padStart(2, "0")}</b>
+                <small>{chapter}</small>
+              </span>
+            ))}
+          </nav>
         </div>
       </section>
     </main>
