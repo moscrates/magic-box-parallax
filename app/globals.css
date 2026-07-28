@@ -37,9 +37,15 @@ img { display: block; }
   --s3: 0;
   --s4: 0;
   --s5: 0;
+  --ui-accent: #fff7e9;
   height: 860svh;
   background: var(--deep);
 }
+.journey[data-scene="1"] { --ui-accent: #ffe4b7; }
+.journey[data-scene="2"] { --ui-accent: #fff0a8; }
+.journey[data-scene="3"] { --ui-accent: #ffc5a8; }
+.journey[data-scene="4"] { --ui-accent: #eeeaff; }
+.journey[data-scene="5"] { --ui-accent: #ffd8dc; }
 .journeyViewport {
   position: sticky;
   top: 0;
@@ -149,6 +155,31 @@ img { display: block; }
   background: radial-gradient(circle, rgba(255,246,198,.42), transparent 68%);
   filter: blur(18px);
 }
+.sunOrb {
+  position: absolute;
+  z-index: 4;
+  left: 70vw;
+  top: 13vh;
+  width: clamp(92px, 9vw, 164px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: calc(var(--s0) * .96 + var(--s1) * .82 + var(--s2) * .56);
+  background:
+    radial-gradient(circle at 38% 34%, #fffde0 0 8%, #ffe59a 28%, #ffb96f 68%, #f47d73 100%);
+  box-shadow:
+    0 0 38px rgba(255,224,145,.82),
+    0 0 100px rgba(255,162,118,.46),
+    0 0 180px rgba(255,142,126,.28);
+  transform: translate3d(calc(var(--p) * -34vw), calc(var(--my) * -5px), 0);
+  will-change: transform, opacity;
+}
+.sunOrb i {
+  position: absolute;
+  inset: -24%;
+  border: 1px solid rgba(255,238,183,.18);
+  border-radius: 50%;
+  animation: sunBreath 5s ease-in-out infinite;
+}
 .nightStars {
   position: absolute;
   z-index: 3;
@@ -244,7 +275,7 @@ img { display: block; }
 }
 .cloudActors {
   position: absolute;
-  z-index: 25;
+  z-index: 13;
   inset: 0;
   pointer-events: none;
 }
@@ -302,6 +333,42 @@ img { display: block; }
 }
 .cloudActor4 img { left: -400%; }
 .cloudActor4 i { animation-delay: -4.1s; animation-duration: 8s; }
+.cloudActor5 {
+  left: 84vw;
+  top: 35vh;
+  width: 12vw;
+  transform: translate3d(calc(var(--p) * -430vw), calc(var(--my) * -7px), 0);
+  filter: saturate(.94) brightness(1.16);
+}
+.cloudActor5 img { left: 0; }
+.cloudActor5 i { animation-delay: -2.4s; animation-duration: 7.8s; }
+.cloudActor6 {
+  left: 270vw;
+  top: 11vh;
+  width: 16vw;
+  transform: translate3d(calc(var(--p) * -560vw), calc(var(--my) * -11px), 0);
+  filter: hue-rotate(-10deg) saturate(1.08) brightness(1.18);
+}
+.cloudActor6 img { left: -100%; }
+.cloudActor6 i { animation-delay: -4.8s; animation-duration: 6.1s; }
+.cloudActor7 {
+  left: 535vw;
+  top: 30vh;
+  width: 18vw;
+  transform: translate3d(calc(var(--p) * -700vw), calc(var(--my) * -15px), 0);
+  filter: hue-rotate(18deg) saturate(.62) brightness(.76);
+}
+.cloudActor7 img { left: -300%; }
+.cloudActor7 i { animation-delay: -1.2s; animation-duration: 8.6s; }
+.cloudActor8 {
+  left: 895vw;
+  top: 7vh;
+  width: 14vw;
+  transform: translate3d(calc(var(--p) * -950vw), calc(var(--my) * -21px), 0);
+  filter: grayscale(.3) hue-rotate(18deg) saturate(.42) brightness(.96);
+}
+.cloudActor8 img { left: -400%; }
+.cloudActor8 i { animation-delay: -5.2s; animation-duration: 9.2s; }
 
 .topbar {
   position: absolute;
@@ -347,8 +414,10 @@ img { display: block; }
   width: 110px;
   height: 36px;
   overflow: hidden;
-  border: 1px solid rgba(255,247,233,.3);
+  border: 1px solid color-mix(in srgb, var(--ui-accent) 38%, transparent);
   border-radius: 99px;
+  color: var(--ui-accent);
+  transition: color .6s ease, border-color .6s ease;
 }
 .weatherStatus i {
   position: absolute;
@@ -511,6 +580,12 @@ img { display: block; }
   align-items: center;
   gap: 6vw;
 }
+.panelSpring .kicker { color: #ffe9b7; opacity: 1; }
+.panelSpring .compactCopy h2 { color: #fff9e9; }
+.panelSpring .compactCopy h2 em {
+  color: #ffd3b7;
+  font-style: italic;
+}
 .compactCopy h2,
 .collectionHeading h2,
 .winterCopy h2,
@@ -574,6 +649,14 @@ img { display: block; }
   grid-template-columns: .55fr 1.45fr;
   align-items: center;
   gap: 5vw;
+}
+.panelSummer .kicker { color: #fff1a9; opacity: 1; }
+.panelSummer .collectionHeading h2 {
+  color: #fff0b8;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.055em;
 }
 .productCards {
   position: relative;
@@ -661,6 +744,8 @@ img { display: block; }
   font-size: clamp(46px, 5vw, 80px);
   line-height: 1;
   letter-spacing: -.05em;
+  color: #ffd0b6;
+  font-style: italic;
 }
 .quoteBlock > span {
   display: block;
@@ -695,6 +780,12 @@ img { display: block; }
   grid-template-columns: 1fr .55fr .55fr;
   align-items: center;
   gap: 28px;
+}
+.panelWinter .kicker { color: #e4e4ff; opacity: 1; }
+.panelWinter .winterCopy h2 {
+  color: #f3efff;
+  text-transform: uppercase;
+  letter-spacing: -.065em;
 }
 .winterCopy { max-width: 690px; }
 .ritualCard,
@@ -739,6 +830,14 @@ img { display: block; }
   margin-left: 4vw;
 }
 .nightCopy h2 { font-size: clamp(72px, 8vw, 132px); }
+.nightCopy .kicker { color: #e9c8ef; opacity: 1; }
+.nightCopy h2 {
+  color: #ffd8dc;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
 .nightCopy > p:not(.kicker) {
   max-width: 360px;
   margin: 28px 0 0;
@@ -815,7 +914,7 @@ img { display: block; }
 
 .foregroundCloudRail {
   position: absolute;
-  z-index: 40;
+  z-index: 14;
   left: -15vw;
   bottom: -19vh;
   display: flex;
@@ -877,8 +976,9 @@ img { display: block; }
   display: block;
   width: calc(var(--p) * 100%);
   height: 100%;
-  background: var(--cream);
-  box-shadow: 0 0 10px var(--cream);
+  background: var(--ui-accent);
+  box-shadow: 0 0 10px var(--ui-accent);
+  transition: background .6s ease, box-shadow .6s ease;
 }
 .journeyProgress > span {
   position: relative;
@@ -911,7 +1011,7 @@ img { display: block; }
 .journey[data-scene="2"] .journeyProgress span[data-index="2"],
 .journey[data-scene="3"] .journeyProgress span[data-index="3"],
 .journey[data-scene="4"] .journeyProgress span[data-index="4"],
-.journey[data-scene="5"] .journeyProgress span[data-index="5"] { color: var(--cream); }
+.journey[data-scene="5"] .journeyProgress span[data-index="5"] { color: var(--ui-accent); }
 
 .journey[data-hold="true"][data-scene="0"] .journeyProgress span[data-index="0"]::before,
 .journey[data-hold="true"][data-scene="1"] .journeyProgress span[data-index="1"]::before,
@@ -919,8 +1019,8 @@ img { display: block; }
 .journey[data-hold="true"][data-scene="3"] .journeyProgress span[data-index="3"]::before,
 .journey[data-hold="true"][data-scene="4"] .journeyProgress span[data-index="4"]::before,
 .journey[data-hold="true"][data-scene="5"] .journeyProgress span[data-index="5"]::before {
-  background: var(--cream);
-  box-shadow: 0 0 0 5px rgba(255,247,233,.14), 0 0 18px rgba(255,247,233,.72);
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 5px rgba(255,247,233,.14), 0 0 18px var(--ui-accent);
   transform: scale(1.35);
 }
 
@@ -940,6 +1040,9 @@ img { display: block; }
 }
 @keyframes cloudHover {
   50% { transform: translateY(-10px); }
+}
+@keyframes sunBreath {
+  50% { transform: scale(1.12); opacity: .35; }
 }
 @keyframes rainFall {
   to { transform: translate3d(-5vw, 125vh, 0) rotate(8deg); }
@@ -1077,6 +1180,11 @@ img { display: block; }
   .cloudActor2 { width: 38vw; }
   .cloudActor3 { width: 42vw; }
   .cloudActor4 { width: 34vw; }
+  .cloudActor5 { width: 22vw; }
+  .cloudActor6 { width: 28vw; }
+  .cloudActor7 { width: 32vw; }
+  .cloudActor8 { width: 25vw; }
+  .sunOrb { left: 76vw; width: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1097,6 +1205,7 @@ img { display: block; }
   .nightStars img,
   .heroProduct > img,
   .heroInstruction i,
+  .sunOrb i,
   .cloudActor i,
   .weatherLayer i { animation: none; }
 }

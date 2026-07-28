@@ -160,6 +160,9 @@ export default function Home() {
           </div>
           <div className="skyRail" aria-hidden="true" />
           <div className="sunGlow" aria-hidden="true" />
+          <div className="sunOrb" aria-hidden="true">
+            <i />
+          </div>
 
           <div className="nightStars" aria-hidden="true">
             <img src="/assets/scene-stars-far-v4.png" alt="" />
@@ -210,7 +213,7 @@ export default function Home() {
             ))}
           </div>
           <div className="cloudActors" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, index) => (
+            {Array.from({ length: 8 }, (_, index) => (
               <span
                 key={`cloud-actor-${index}`}
                 className={`cloudActor cloudActor${index + 1}`}
