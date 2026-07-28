@@ -12,6 +12,25 @@ const chapters = [
   "Luna",
 ];
 
+const upperClouds = [
+  "/assets/scene-upper-cloud-v4.png",
+  "/assets/scene-clouds-v3.png",
+  "/assets/scene-upper-cloud-v4.png",
+  "/assets/weather-clouds-v1.png",
+  "/assets/weather-clouds-v1.png",
+  "/assets/scene-upper-cloud-v4.png",
+];
+
+const foregroundClouds = [
+  "/assets/scene-clouds-v3.png",
+  "/assets/scene-clouds-v3.png",
+  "/assets/scene-upper-cloud-v4.png",
+  "/assets/weather-clouds-v1.png",
+  "/assets/weather-clouds-v1.png",
+  "/assets/scene-clouds-v3.png",
+  "/assets/scene-upper-cloud-v4.png",
+];
+
 const rainDrops = Array.from({ length: 38 }, (_, index) => ({
   left: (index * 37) % 101,
   delay: -((index * 0.17) % 1.8),
@@ -36,6 +55,23 @@ const leaves = Array.from({ length: 18 }, (_, index) => ({
 
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
+
+const chapterProgress = (rawProgress: number) => {
+  const segmentCount = chapters.length - 1;
+  if (rawProgress >= 1) return { progress: 1, holding: true };
+
+  const scaled = rawProgress * segmentCount;
+  const segment = Math.min(segmentCount - 1, Math.floor(scaled));
+  const local = scaled - segment;
+  const travelShare = 0.68;
+  const travel = Math.min(local / travelShare, 1);
+  const eased = travel * travel * (3 - 2 * travel);
+
+  return {
+    progress: (segment + eased) / segmentCount,
+    holding: local >= travelShare,
+  };
+};
 
 export default function Home() {
   const journeyRef = useRef<HTMLElement>(null);
@@ -71,10 +107,12 @@ export default function Home() {
       cancelAnimationFrame(scrollFrame);
       scrollFrame = requestAnimationFrame(() => {
         const travel = Math.max(journey.offsetHeight - window.innerHeight, 1);
-        const progress = Math.min(
+        const rawProgress = Math.min(
           Math.max(-journey.getBoundingClientRect().top / travel, 0),
           1,
         );
+        const mapped = chapterProgress(rawProgress);
+        const progress = mapped.progress;
         const rain =
           clampRange(progress, 0.45, 0.53) *
           (1 - clampRange(progress, 0.64, 0.72));
@@ -87,14 +125,21 @@ export default function Home() {
         const night = clampRange(progress, 0.7, 0.88);
         const moon = clampRange(progress, 0.82, 1);
         const scene = Math.min(5, Math.max(0, Math.round(progress * 5)));
+        const scenePosition = progress * 5;
 
+        journey.style.setProperty("--raw-p", rawProgress.toFixed(4));
         journey.style.setProperty("--p", progress.toFixed(4));
         journey.style.setProperty("--rain", rain.toFixed(4));
         journey.style.setProperty("--snow", snow.toFixed(4));
         journey.style.setProperty("--leaves", leavesOpacity.toFixed(4));
         journey.style.setProperty("--night", night.toFixed(4));
         journey.style.setProperty("--moon", moon.toFixed(4));
+        chapters.forEach((_, index) => {
+          const weight = Math.max(0, 1 - Math.abs(scenePosition - index));
+          journey.style.setProperty(`--s${index}`, weight.toFixed(4));
+        });
         journey.dataset.scene = String(scene);
+        journey.dataset.hold = String(mapped.holding);
       });
     };
 
@@ -124,6 +169,14 @@ export default function Home() {
         aria-label="Viaje horizontal de Magic Box por las estaciones"
       >
         <div className="journeyViewport">
+          <div className="seasonAtmospheres" aria-hidden="true">
+            <i className="seasonSky skyIntro" />
+            <i className="seasonSky skySpring" />
+            <i className="seasonSky skySummer" />
+            <i className="seasonSky skyAutumn" />
+            <i className="seasonSky skyWinter" />
+            <i className="seasonSky skyNight" />
+          </div>
           <div className="skyRail" aria-hidden="true" />
           <div className="sunGlow" aria-hidden="true" />
 
@@ -169,10 +222,10 @@ export default function Home() {
             ))}
           </div>
           <div className="weatherCloudRail" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, index) => (
+            {upperClouds.map((src, index) => (
               <img
                 key={`weather-clouds-${index}`}
-                src="/assets/weather-clouds-v1.png"
+                src={src}
                 alt=""
               />
             ))}
@@ -359,8 +412,8 @@ export default function Home() {
           </div>
 
           <div className="foregroundCloudRail" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, index) => (
-              <img key={`cloud-${index}`} src="/assets/scene-clouds-v3.png" alt="" />
+            {foregroundClouds.map((src, index) => (
+              <img key={`cloud-${index}`} src={src} alt="" />
             ))}
           </div>
 
