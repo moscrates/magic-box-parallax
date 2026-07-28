@@ -242,54 +242,66 @@ img { display: block; }
   height: 40vh;
   transform: translate3d(calc(var(--p) * -585vw), calc(var(--my) * -15px), 0) scale(1.05);
 }
-.weatherCloudRail {
+.cloudActors {
   position: absolute;
   z-index: 25;
-  left: 4vw;
-  top: -3vh;
-  width: max-content;
-  height: 58vh;
-  display: flex;
-  align-items: flex-start;
-  gap: 45vw;
+  inset: 0;
   pointer-events: none;
-  transform:
-    translate3d(calc(var(--p) * -680vw), calc(var(--my) * -18px), 0)
-    scale(1.04);
+}
+.cloudActor {
+  position: absolute;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
   will-change: transform;
 }
-.weatherCloudRail img {
-  width: auto;
-  height: 50vh;
-  flex: 0 0 auto;
-  object-fit: contain;
-  transition: filter .8s ease, opacity .8s ease;
+.cloudActor i {
+  position: absolute;
+  inset: 0;
+  animation: cloudHover 5.5s ease-in-out infinite;
 }
-.weatherCloudRail img:nth-child(odd) {
-  transform: translateY(2vh);
+.cloudActor img {
+  position: absolute;
+  top: -68.4%;
+  width: 500%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 22px 28px rgba(53,20,68,.13));
 }
-.weatherCloudRail img:nth-child(1) {
+.cloudActor1 {
+  left: 12vw;
+  top: 8vh;
+  width: 18vw;
+  transform: translate3d(calc(var(--p) * -360vw), calc(var(--my) * -5px), 0);
   filter: saturate(.9) brightness(1.12);
 }
-.weatherCloudRail img:nth-child(2) {
+.cloudActor1 img { left: 0; }
+.cloudActor2 {
+  left: 160vw;
+  top: 22vh;
+  width: 24vw;
+  transform: translate3d(calc(var(--p) * -500vw), calc(var(--my) * -9px), 0);
   filter: hue-rotate(-14deg) saturate(1.18) brightness(1.12);
 }
-.weatherCloudRail img:nth-child(3) {
-  filter: sepia(.12) saturate(1.15) brightness(1.22);
+.cloudActor2 img { left: -100%; }
+.cloudActor2 i { animation-delay: -1.8s; animation-duration: 6.5s; }
+.cloudActor3 {
+  left: 390vw;
+  top: 6vh;
+  width: 28vw;
+  transform: translate3d(calc(var(--p) * -630vw), calc(var(--my) * -13px), 0);
+  filter: hue-rotate(15deg) saturate(.72) brightness(.78);
 }
-.weatherCloudRail img:nth-child(4) {
-  filter: hue-rotate(18deg) saturate(.62) brightness(.72);
+.cloudActor3 img { left: -300%; }
+.cloudActor3 i { animation-delay: -3.2s; animation-duration: 7.2s; }
+.cloudActor4 {
+  left: 720vw;
+  top: 14vh;
+  width: 22vw;
+  transform: translate3d(calc(var(--p) * -820vw), calc(var(--my) * -18px), 0);
+  filter: grayscale(.24) saturate(.48) brightness(1.16);
 }
-.weatherCloudRail img:nth-child(5) {
-  filter: grayscale(.32) saturate(.38) brightness(1.3);
-}
-.weatherCloudRail img:nth-child(6) {
-  filter: hue-rotate(34deg) saturate(.42) brightness(.58);
-  opacity: .54;
-}
-.weatherCloudRail img:nth-child(even) {
-  transform: translateY(12vh) scale(.88);
-}
+.cloudActor4 img { left: -400%; }
+.cloudActor4 i { animation-delay: -4.1s; animation-duration: 8s; }
 
 .topbar {
   position: absolute;
@@ -926,6 +938,9 @@ img { display: block; }
 @keyframes starPulse {
   50% { opacity: .62; filter: brightness(1.25); }
 }
+@keyframes cloudHover {
+  50% { transform: translateY(-10px); }
+}
 @keyframes rainFall {
   to { transform: translate3d(-5vw, 125vh, 0) rotate(8deg); }
 }
@@ -1058,7 +1073,10 @@ img { display: block; }
   .moonFocus { right: -64vw; }
   .treeRail { height: 46vh; bottom: -6vh; }
   .nearLandscapeRail { height: 34vh; bottom: -6vh; }
-  .weatherCloudRail { top: 2vh; height: 58vh; }
+  .cloudActor1 { width: 30vw; }
+  .cloudActor2 { width: 38vw; }
+  .cloudActor3 { width: 42vw; }
+  .cloudActor4 { width: 34vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1070,7 +1088,7 @@ img { display: block; }
   .passingPlanets,
   .moonFocus,
   .parallaxRail,
-  .weatherCloudRail,
+  .cloudActor,
   .storyRail,
   .foregroundCloudRail,
   .heroProduct > img {
@@ -1079,5 +1097,6 @@ img { display: block; }
   .nightStars img,
   .heroProduct > img,
   .heroInstruction i,
+  .cloudActor i,
   .weatherLayer i { animation: none; }
 }

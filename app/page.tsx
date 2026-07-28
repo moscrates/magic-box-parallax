@@ -209,13 +209,16 @@ export default function Home() {
               />
             ))}
           </div>
-          <div className="weatherCloudRail" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, index) => (
-              <img
-                key={`weather-clouds-${index}`}
-                src="/assets/weather-clouds-v1.png"
-                alt=""
-              />
+          <div className="cloudActors" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, index) => (
+              <span
+                key={`cloud-actor-${index}`}
+                className={`cloudActor cloudActor${index + 1}`}
+              >
+                <i>
+                  <img src="/assets/weather-clouds-v1.png" alt="" />
+                </i>
+              </span>
             ))}
           </div>
 
