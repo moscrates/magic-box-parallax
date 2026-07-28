@@ -160,10 +160,22 @@ export default function Home() {
             ))}
           </div>
           <div className="seasonalRail" aria-hidden="true">
-            <img src="/assets/seasonal-landscapes-v1.png" alt="" />
+            {Array.from({ length: 4 }, (_, index) => (
+              <img
+                key={`seasonal-${index}`}
+                src="/assets/seasonal-landscapes-v1.png"
+                alt=""
+              />
+            ))}
           </div>
           <div className="weatherCloudRail" aria-hidden="true">
-            <img src="/assets/weather-clouds-v1.png" alt="" />
+            {Array.from({ length: 5 }, (_, index) => (
+              <img
+                key={`weather-clouds-${index}`}
+                src="/assets/weather-clouds-v1.png"
+                alt=""
+              />
+            ))}
           </div>
 
           <header className="topbar shell">
