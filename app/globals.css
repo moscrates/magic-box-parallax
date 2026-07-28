@@ -202,7 +202,7 @@ img { display: block; }
   position: absolute;
   left: 0;
   display: flex;
-  width: 600vw;
+  width: max-content;
   height: 100%;
   pointer-events: none;
   will-change: transform;
@@ -212,42 +212,35 @@ img { display: block; }
   width: 100vw;
   height: 100%;
   object-fit: cover;
+  object-position: center bottom;
+}
+.parallaxRail img:nth-child(even) {
+  transform: scaleX(-1);
 }
 .farLandscapeRail {
-  z-index: 5;
-  bottom: -5%;
-  transform: translate3d(calc(var(--p) * -270vw), calc(var(--my) * -3px), 0) scale(1.06);
+  z-index: 6;
+  bottom: -4vh;
+  height: 64vh;
+  opacity: .78;
+  transform: translate3d(calc(var(--p) * -220vw), calc(var(--my) * -3px), 0) scale(1.04);
 }
 .midLandscapeRail {
-  z-index: 7;
-  bottom: -8%;
-  transform: translate3d(calc(var(--p) * -390vw), calc(var(--my) * -7px), 0) scale(1.1);
+  z-index: 8;
+  bottom: -5vh;
+  height: 55vh;
+  transform: translate3d(calc(var(--p) * -350vw), calc(var(--my) * -7px), 0) scale(1.06);
 }
-.tone1 { filter: hue-rotate(-8deg) saturate(1.08) brightness(1.06); }
-.tone2 { filter: hue-rotate(-18deg) saturate(1.16) brightness(1.08); }
-.tone3 { filter: hue-rotate(12deg) saturate(.88) brightness(.88); }
-.tone4 { filter: hue-rotate(38deg) saturate(.6) brightness(.82); }
-.tone5 { filter: hue-rotate(42deg) saturate(.45) brightness(.5); }
-
-.seasonalRail {
-  position: absolute;
-  z-index: 9;
-  left: 62vw;
+.treeRail {
+  z-index: 10;
   bottom: -7vh;
-  width: max-content;
-  height: 64vh;
-  display: flex;
-  align-items: flex-end;
-  gap: 62vw;
-  pointer-events: none;
-  transform: translate3d(calc(var(--p) * -560vw), calc(var(--my) * -12px), 0);
-  will-change: transform;
+  height: 52vh;
+  transform: translate3d(calc(var(--p) * -500vw), calc(var(--my) * -12px), 0) scale(1.03);
 }
-.seasonalRail img {
-  width: auto;
-  height: 61vh;
-  flex: 0 0 auto;
-  object-fit: contain;
+.nearLandscapeRail {
+  z-index: 12;
+  bottom: -8vh;
+  height: 40vh;
+  transform: translate3d(calc(var(--p) * -585vw), calc(var(--my) * -15px), 0) scale(1.05);
 }
 .weatherCloudRail {
   position: absolute;
@@ -271,6 +264,9 @@ img { display: block; }
   flex: 0 0 auto;
   object-fit: contain;
   transition: filter .8s ease, opacity .8s ease;
+}
+.weatherCloudRail img:nth-child(odd) {
+  transform: translateY(2vh);
 }
 .weatherCloudRail img:nth-child(1) {
   filter: saturate(.9) brightness(1.12);
@@ -811,7 +807,7 @@ img { display: block; }
   left: -15vw;
   bottom: -19vh;
   display: flex;
-  width: 770vw;
+  width: max-content;
   height: 56vh;
   pointer-events: none;
   transform: translate3d(calc(var(--p) * -790vw), calc(var(--my) * -20px), 0) scale(1.12);
@@ -823,6 +819,9 @@ img { display: block; }
   height: 100%;
   object-fit: contain;
   transition: filter .8s ease, opacity .8s ease;
+}
+.foregroundCloudRail img:nth-child(even) {
+  transform: scaleX(-1);
 }
 .foregroundCloudRail img:nth-child(1),
 .foregroundCloudRail img:nth-child(2) {
@@ -1057,7 +1056,8 @@ img { display: block; }
   .nightCopy { width: 82vw; }
   .nightCopy h2 { font-size: 62px; }
   .moonFocus { right: -64vw; }
-  .seasonalRail { height: 60vh; }
+  .treeRail { height: 46vh; bottom: -6vh; }
+  .nearLandscapeRail { height: 34vh; bottom: -6vh; }
   .weatherCloudRail { top: 2vh; height: 58vh; }
 }
 
@@ -1070,7 +1070,6 @@ img { display: block; }
   .passingPlanets,
   .moonFocus,
   .parallaxRail,
-  .seasonalRail,
   .weatherCloudRail,
   .storyRail,
   .foregroundCloudRail,

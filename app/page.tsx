@@ -12,25 +12,6 @@ const chapters = [
   "Luna",
 ];
 
-const upperClouds = [
-  "/assets/scene-upper-cloud-v4.png",
-  "/assets/scene-clouds-v3.png",
-  "/assets/scene-upper-cloud-v4.png",
-  "/assets/weather-clouds-v1.png",
-  "/assets/weather-clouds-v1.png",
-  "/assets/scene-upper-cloud-v4.png",
-];
-
-const foregroundClouds = [
-  "/assets/scene-clouds-v3.png",
-  "/assets/scene-clouds-v3.png",
-  "/assets/scene-upper-cloud-v4.png",
-  "/assets/weather-clouds-v1.png",
-  "/assets/weather-clouds-v1.png",
-  "/assets/scene-clouds-v3.png",
-  "/assets/scene-upper-cloud-v4.png",
-];
-
 const rainDrops = Array.from({ length: 38 }, (_, index) => ({
   left: (index * 37) % 101,
   delay: -((index * 0.17) % 1.8),
@@ -196,7 +177,6 @@ export default function Home() {
             {Array.from({ length: 6 }, (_, index) => (
               <img
                 key={`far-${index}`}
-                className={`seasonTone tone${index}`}
                 src="/assets/scene-far-hills-v3.png"
                 alt=""
               />
@@ -206,26 +186,34 @@ export default function Home() {
             {Array.from({ length: 6 }, (_, index) => (
               <img
                 key={`mid-${index}`}
-                className={`seasonTone tone${index}`}
                 src="/assets/scene-mid-hills-v3.png"
                 alt=""
               />
             ))}
           </div>
-          <div className="seasonalRail" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, index) => (
+          <div className="treeRail parallaxRail" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, index) => (
               <img
-                key={`seasonal-${index}`}
-                src="/assets/seasonal-landscapes-v1.png"
+                key={`trees-${index}`}
+                src="/assets/scene-trees-v3.png"
+                alt=""
+              />
+            ))}
+          </div>
+          <div className="nearLandscapeRail parallaxRail" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, index) => (
+              <img
+                key={`near-${index}`}
+                src="/assets/scene-near-ridges-v3.png"
                 alt=""
               />
             ))}
           </div>
           <div className="weatherCloudRail" aria-hidden="true">
-            {upperClouds.map((src, index) => (
+            {Array.from({ length: 7 }, (_, index) => (
               <img
                 key={`weather-clouds-${index}`}
-                src={src}
+                src="/assets/weather-clouds-v1.png"
                 alt=""
               />
             ))}
@@ -412,8 +400,12 @@ export default function Home() {
           </div>
 
           <div className="foregroundCloudRail" aria-hidden="true">
-            {foregroundClouds.map((src, index) => (
-              <img key={`cloud-${index}`} src={src} alt="" />
+            {Array.from({ length: 8 }, (_, index) => (
+              <img
+                key={`cloud-${index}`}
+                src="/assets/scene-clouds-v3.png"
+                alt=""
+              />
             ))}
           </div>
 
