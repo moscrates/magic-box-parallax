@@ -1079,7 +1079,6 @@ img { display: block; }
 .heroProduct {
   position: relative;
   height: min(72vh, 740px);
-  perspective: 1200px;
 }
 .heroProduct > img {
   position: absolute;
@@ -1087,10 +1086,7 @@ img { display: block; }
   left: -4%;
   top: 49%;
   width: min(790px, 58vw);
-  transform:
-    translateY(-50%)
-    rotateX(calc(var(--my) * -3deg))
-    rotateY(calc(var(--mx) * 5deg));
+  transform: translateY(-50%);
   filter: drop-shadow(0 42px 30px rgba(27,6,34,.28));
   animation: boxFloat 5s ease-in-out infinite;
   will-change: transform, translate;
@@ -1107,15 +1103,15 @@ img { display: block; }
 .productHalo {
   position: absolute;
   z-index: 1;
-  left: 4%;
-  top: 22%;
-  width: 74%;
+  left: -1%;
+  top: 17%;
+  width: 84%;
   aspect-ratio: 1.25;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse, rgba(255,226,184,.3) 0 10%, transparent 38%),
-    radial-gradient(ellipse, rgba(255,107,153,.52) 0 22%, transparent 67%);
-  filter: blur(30px);
+    radial-gradient(ellipse, rgba(255,244,196,.52) 0 11%, transparent 39%),
+    radial-gradient(ellipse, rgba(255,85,148,.78) 0 24%, transparent 68%);
+  filter: blur(24px);
   animation:
     productHaloBreath 5.6s ease-in-out infinite,
     boxFloat 5s ease-in-out infinite;
@@ -1127,32 +1123,34 @@ img { display: block; }
   position: absolute;
   border-radius: 50%;
   inset: 13% 7%;
-  border: 1px solid rgba(255,223,192,.2);
-  box-shadow: 0 0 32px rgba(255,116,158,.2);
+  border: 1px solid rgba(255,229,191,.4);
+  box-shadow:
+    0 0 38px rgba(255,116,158,.38),
+    inset 0 0 32px rgba(255,157,174,.18);
 }
 .productHalo::after {
   inset: 24% 18%;
-  border-color: rgba(255,246,211,.23);
+  border-color: rgba(255,250,218,.48);
   filter: blur(2px);
 }
 .boxLightCore {
   position: absolute;
   z-index: 4;
-  left: 17%;
-  top: 42%;
-  width: 52%;
-  height: 14%;
+  left: 13%;
+  top: 39%;
+  width: 60%;
+  height: 19%;
   border-radius: 50%;
-  opacity: .72;
+  opacity: .9;
   background:
     radial-gradient(
       ellipse,
-      rgba(255,255,225,.9) 0 8%,
-      rgba(255,191,171,.76) 25%,
-      rgba(255,82,139,.42) 48%,
-      transparent 72%
+      rgba(255,255,232,1) 0 9%,
+      rgba(255,205,164,.96) 25%,
+      rgba(255,65,133,.68) 50%,
+      transparent 75%
     );
-  filter: blur(10px);
+  filter: blur(7px);
   mix-blend-mode: screen;
   transform: rotate(1deg);
   animation:
@@ -1167,18 +1165,18 @@ img { display: block; }
   right: 10%;
   bottom: 38%;
   height: 220%;
-  opacity: .32;
-  background: linear-gradient(0deg, rgba(255,174,165,.72), transparent 78%);
+  opacity: .56;
+  background: linear-gradient(0deg, rgba(255,186,151,.92), transparent 80%);
   clip-path: polygon(18% 100%, 78% 100%, 100% 0, 0 12%);
   filter: blur(9px);
 }
 .boxSparkles {
   position: absolute;
   z-index: 5;
-  left: 17%;
-  top: 18%;
-  width: 54%;
-  height: 35%;
+  left: 13%;
+  top: 11%;
+  width: 61%;
+  height: 43%;
   overflow: visible;
   pointer-events: none;
   animation: boxFloat 5s ease-in-out infinite;
@@ -1192,8 +1190,9 @@ img { display: block; }
   border-radius: 50%;
   background: #fff8d9;
   box-shadow:
-    0 0 7px rgba(255,248,217,.95),
-    0 0 16px rgba(255,116,155,.72);
+    0 0 9px rgba(255,252,219,1),
+    0 0 22px rgba(255,90,151,.94),
+    0 0 34px rgba(255,130,144,.46);
   animation:
     boxSparkRise
     var(--duration)
@@ -1833,12 +1832,12 @@ img { display: block; }
   50% { translate: 0 -12px; }
 }
 @keyframes productHaloBreath {
-  0%, 100% { opacity: .66; transform: scale(.94); }
+  0%, 100% { opacity: .82; transform: scale(.94); }
   50% { opacity: 1; transform: scale(1.08); }
 }
 @keyframes boxCorePulse {
-  0%, 100% { opacity: .58; scale: .92; }
-  50% { opacity: .88; scale: 1.08; }
+  0%, 100% { opacity: .76; scale: .92; }
+  50% { opacity: 1; scale: 1.1; }
 }
 @keyframes boxSparkRise {
   0% {
@@ -1846,8 +1845,8 @@ img { display: block; }
     translate: 0 4px;
     scale: .45;
   }
-  14% { opacity: 1; }
-  72% { opacity: .72; }
+  12% { opacity: 1; }
+  72% { opacity: .9; }
   100% {
     opacity: 0;
     translate: var(--drift) -18vh;
