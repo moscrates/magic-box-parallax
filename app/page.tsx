@@ -34,12 +34,12 @@ const leaves = Array.from({ length: 18 }, (_, index) => ({
   size: 8 + (index % 4) * 3,
 }));
 
-const windTrails = Array.from({ length: 14 }, (_, index) => ({
+const windTrails = Array.from({ length: 20 }, (_, index) => ({
   top: 7 + ((index * 19) % 34),
-  delay: -((index * 1.37) % 9),
-  duration: 4.8 + (index % 6) * 0.85,
-  length: 70 + (index % 5) * 42,
-  opacity: 0.18 + (index % 4) * 0.07,
+  delay: -((index * 1.13) % 11),
+  duration: 6.2 + (index % 6) * 0.95,
+  length: 110 + (index % 6) * 48,
+  opacity: 0.34 + (index % 4) * 0.1,
 }));
 
 const ridgeBlossoms = Array.from({ length: 54 }, (_, index) => ({

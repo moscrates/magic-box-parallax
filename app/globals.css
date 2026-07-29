@@ -581,7 +581,7 @@ img { display: block; }
   --cross-duration: 54s;
   --cross-delay: 0s;
   position: absolute;
-  left: -38vw;
+  left: 112vw;
   width: clamp(110px, var(--cloud-size), 470px);
   aspect-ratio: 1.275;
   opacity: 0;
@@ -645,27 +645,29 @@ img { display: block; }
 .movingCloud5 img { left: -200%; top: 0; }
 
 .introWind {
-  --ambient-opacity: calc(var(--s0) * .62);
+  --ambient-opacity: calc(var(--s0) * .84);
   z-index: 14;
   mix-blend-mode: screen;
 }
 .introWind i {
   position: absolute;
-  left: -20vw;
+  left: 112vw;
   top: var(--top);
   width: var(--length);
-  height: 1px;
+  height: 2px;
   border-radius: 999px;
   opacity: 0;
   background:
     linear-gradient(
       90deg,
       transparent,
-      rgba(255,247,229,.18) 24%,
-      rgba(255,247,229,.8) 72%,
+      rgba(255,247,229,.26) 20%,
+      rgba(255,247,229,.92) 70%,
       transparent
     );
-  box-shadow: 24px 0 9px rgba(255,238,219,.14);
+  box-shadow:
+    26px 0 10px rgba(255,238,219,.22),
+    54px 0 16px rgba(255,225,205,.12);
   animation: windSweep var(--duration) var(--delay) linear infinite;
   will-change: transform, opacity;
 }
@@ -1683,32 +1685,32 @@ img { display: block; }
 @keyframes introCloudCross {
   0% {
     opacity: 0;
-    translate: -10vw 0;
+    translate: 0 0;
     scale: .96;
   }
   8% { opacity: var(--cloud-opacity); }
   46% {
     opacity: var(--cloud-opacity);
-    translate: 82vw -1.4vh;
+    translate: -82vw -1.4vh;
     scale: 1;
   }
   88% { opacity: var(--cloud-opacity); }
   100% {
     opacity: 0;
-    translate: 178vw 1vh;
+    translate: -170vw 1vh;
     scale: 1.03;
   }
 }
 @keyframes windSweep {
   0% {
     opacity: 0;
-    transform: translate3d(-12vw, 0, 0) scaleX(.65);
+    transform: translate3d(0, 0, 0) scaleX(.65);
   }
   12% { opacity: var(--wind-opacity); }
   76% { opacity: var(--wind-opacity); }
   100% {
     opacity: 0;
-    transform: translate3d(145vw, -1.5vh, 0) scaleX(1.16);
+    transform: translate3d(-145vw, -1.5vh, 0) scaleX(1.16);
   }
 }
 @keyframes introProductIn {
