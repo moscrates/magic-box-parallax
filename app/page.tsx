@@ -308,32 +308,16 @@ export default function Home() {
             />
             <img
               className="springMidHills"
-              src="/assets/spring-mid-hills-v1.png"
+              src="/assets/spring-mid-hills-v2.png"
               alt=""
             />
-            <div className="springFlowerbeds">
-              {Array.from({ length: 8 }, (_, index) => (
-                <span
-                  key={`spring-flowerbed-${index}`}
-                  className={`springFlowerbed springFlowerbed${index + 1}`}
-                />
-              ))}
-            </div>
-            <div className="springGardens">
-              {Array.from({ length: 4 }, (_, index) => (
-                <span
-                  key={`spring-garden-${index}`}
-                  className={`springGarden springGarden${index + 1}`}
-                />
-              ))}
-            </div>
             <div className="springRabbits">
               <span className="springRabbit springRabbitLeft" />
               <span className="springRabbit springRabbitRight" />
             </div>
             <img
               className="springNearMeadow"
-              src="/assets/spring-near-meadow-v1.png"
+              src="/assets/spring-near-meadow-v2.png"
               alt=""
             />
           </div>
