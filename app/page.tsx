@@ -34,6 +34,20 @@ const leaves = Array.from({ length: 18 }, (_, index) => ({
   size: 8 + (index % 4) * 3,
 }));
 
+const ridgeBlossoms = Array.from({ length: 54 }, (_, index) => ({
+  left: (index * 137) % 690,
+  bottom: 8 + ((index * 47) % 68),
+  size: 4 + (index % 4) * 1.5,
+  delay: -((index * 0.23) % 4),
+}));
+
+const ridgeLeaves = Array.from({ length: 38 }, (_, index) => ({
+  left: (index * 173) % 690,
+  bottom: 7 + ((index * 31) % 64),
+  size: 5 + (index % 5) * 1.4,
+  rotate: (index * 47) % 180,
+}));
+
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
@@ -225,6 +239,41 @@ export default function Home() {
             {Array.from({ length: 7 }, (_, index) => (
               <img
                 key={`near-${index}`}
+                src="/assets/scene-near-ridges-v3.png"
+                alt=""
+              />
+            ))}
+          </div>
+          <div className="blossomRail mountainDetailRail" aria-hidden="true">
+            {ridgeBlossoms.map((blossom, index) => (
+              <i
+                key={`blossom-${index}`}
+                style={{
+                  "--left": `${blossom.left}vw`,
+                  "--bottom": `${blossom.bottom}%`,
+                  "--size": `${blossom.size}px`,
+                  "--delay": `${blossom.delay}s`,
+                } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="ridgeLeafRail mountainDetailRail" aria-hidden="true">
+            {ridgeLeaves.map((leaf, index) => (
+              <i
+                key={`ridge-leaf-${index}`}
+                style={{
+                  "--left": `${leaf.left}vw`,
+                  "--bottom": `${leaf.bottom}%`,
+                  "--size": `${leaf.size}px`,
+                  "--rotate": `${leaf.rotate}deg`,
+                } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="winterCapRail parallaxRail" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, index) => (
+              <img
+                key={`winter-cap-${index}`}
                 src="/assets/scene-near-ridges-v3.png"
                 alt=""
               />

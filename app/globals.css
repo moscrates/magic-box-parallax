@@ -276,6 +276,110 @@ img { display: block; }
   height: 40vh;
   transform: translate3d(calc(var(--p) * -660vw), calc(var(--my) * -8px), 0) scale(1.05);
 }
+.farLandscapeRail,
+.midLandscapeRail,
+.treeRail,
+.nearLandscapeRail {
+  transition: filter 1.15s ease, opacity 1.15s ease;
+}
+.journey[data-scene="1"] .farLandscapeRail,
+.journey[data-scene="1"] .midLandscapeRail,
+.journey[data-scene="1"] .nearLandscapeRail {
+  filter: hue-rotate(-12deg) saturate(1.18) brightness(1.1);
+}
+.journey[data-scene="1"] .treeRail {
+  filter: hue-rotate(-10deg) saturate(1.24) brightness(1.12);
+}
+.journey[data-scene="2"] .farLandscapeRail,
+.journey[data-scene="2"] .midLandscapeRail,
+.journey[data-scene="2"] .nearLandscapeRail,
+.journey[data-scene="2"] .treeRail {
+  filter: sepia(.08) saturate(1.15) brightness(1.1);
+}
+.journey[data-scene="3"] .farLandscapeRail,
+.journey[data-scene="3"] .midLandscapeRail,
+.journey[data-scene="3"] .nearLandscapeRail {
+  filter: sepia(.36) hue-rotate(-16deg) saturate(.92) brightness(.84);
+}
+.journey[data-scene="3"] .treeRail {
+  filter: sepia(.48) hue-rotate(-22deg) saturate(1.12) brightness(.78);
+}
+.journey[data-scene="4"] .farLandscapeRail,
+.journey[data-scene="4"] .midLandscapeRail,
+.journey[data-scene="4"] .nearLandscapeRail,
+.journey[data-scene="4"] .treeRail {
+  filter: grayscale(.44) hue-rotate(18deg) saturate(.46) brightness(1.18);
+}
+.journey[data-scene="5"] .farLandscapeRail,
+.journey[data-scene="5"] .midLandscapeRail,
+.journey[data-scene="5"] .nearLandscapeRail,
+.journey[data-scene="5"] .treeRail {
+  filter: hue-rotate(31deg) saturate(.52) brightness(.48);
+}
+
+.mountainDetailRail {
+  position: absolute;
+  z-index: 13;
+  left: 0;
+  bottom: -2vh;
+  width: 700vw;
+  height: 38vh;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.mountainDetailRail i {
+  position: absolute;
+  left: var(--left);
+  bottom: var(--bottom);
+  width: var(--size);
+  height: var(--size);
+}
+.blossomRail {
+  opacity: var(--s1);
+  transform: translate3d(calc(var(--p) * -690vw), calc(var(--my) * -9px), 0);
+}
+.blossomRail i {
+  border-radius: 50%;
+  background: #fff4df;
+  box-shadow:
+    calc(var(--size) * .78) 0 #ffb9d1,
+    calc(var(--size) * -.78) 0 #ffd2df,
+    0 calc(var(--size) * .78) #fff0cc,
+    0 calc(var(--size) * -.78) #ffc2d8;
+  animation: blossomTwinkle 3.8s var(--delay) ease-in-out infinite;
+}
+.ridgeLeafRail {
+  opacity: var(--s3);
+  transform: translate3d(calc(var(--p) * -635vw), calc(var(--my) * -7px), 0);
+}
+.ridgeLeafRail i {
+  border-radius: 90% 10% 90% 10%;
+  background: #cf725f;
+  box-shadow: 0 0 0 1px rgba(92,41,53,.18);
+  transform: rotate(var(--rotate));
+}
+.ridgeLeafRail i:nth-child(3n) { background: #a34c58; }
+.ridgeLeafRail i:nth-child(4n) { background: #e69a69; }
+
+.winterCapRail {
+  z-index: 13;
+  bottom: -8vh;
+  height: 40vh;
+  opacity: calc(var(--s4) * .9);
+  transform: translate3d(calc(var(--p) * -660vw), calc(var(--my) * -8px), 0) scale(1.05);
+}
+.winterCapRail img {
+  filter: brightness(0) invert(1) drop-shadow(0 -7px 12px rgba(225,226,255,.28));
+  opacity: .88;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 52%,
+    rgba(0,0,0,.96) 63%,
+    rgba(0,0,0,.76) 70%,
+    transparent 82%
+  );
+}
 .cloudActors {
   position: absolute;
   z-index: 13;
@@ -1051,6 +1155,9 @@ img { display: block; }
 @keyframes sunBreath {
   50% { transform: scale(1.12); opacity: .35; }
 }
+@keyframes blossomTwinkle {
+  50% { transform: scale(.72) rotate(20deg); opacity: .58; }
+}
 @keyframes rainFall {
   to { transform: translate3d(-5vw, 125vh, 0) rotate(8deg); }
 }
@@ -1203,6 +1310,7 @@ img { display: block; }
   .passingPlanets,
   .moonFocus,
   .parallaxRail,
+  .mountainDetailRail,
   .cloudActor,
   .storyRail,
   .foregroundCloudRail,
@@ -1213,6 +1321,7 @@ img { display: block; }
   .heroProduct > img,
   .heroInstruction i,
   .sunOrb i,
+  .blossomRail i,
   .cloudActor i,
   .weatherLayer i { animation: none; }
 }
