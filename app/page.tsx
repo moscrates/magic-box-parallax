@@ -154,6 +154,7 @@ export default function Home() {
         journey.style.setProperty("--leaves", leavesOpacity.toFixed(4));
         journey.style.setProperty("--night", night.toFixed(4));
         journey.style.setProperty("--moon", moon.toFixed(4));
+        journey.style.setProperty("--spring-p", (progress - 0.2).toFixed(4));
         chapters.forEach((_, index) => {
           const weight = Math.max(0, 1 - Math.abs(scenePosition - index));
           journey.style.setProperty(`--s${index}`, weight.toFixed(4));
@@ -277,6 +278,40 @@ export default function Home() {
             <img
               className="introNearRidge"
               src="/assets/intro-near-ridge-v1.png"
+              alt=""
+            />
+          </div>
+          <div className="springSkyBackdrop" aria-hidden="true" />
+          <div className="springClouds" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span
+                key={`spring-cloud-${index}`}
+                className={`springCloud springCloud${index + 1}`}
+              />
+            ))}
+          </div>
+          <div className="springLandscape" aria-hidden="true">
+            <img
+              className="springFarHills"
+              src="/assets/spring-far-hills-v1.png"
+              alt=""
+            />
+            <img
+              className="springMidHills"
+              src="/assets/spring-mid-hills-v1.png"
+              alt=""
+            />
+            <div className="springGardens">
+              {Array.from({ length: 4 }, (_, index) => (
+                <span
+                  key={`spring-garden-${index}`}
+                  className={`springGarden springGarden${index + 1}`}
+                />
+              ))}
+            </div>
+            <img
+              className="springNearMeadow"
+              src="/assets/spring-near-meadow-v1.png"
               alt=""
             />
           </div>
@@ -415,6 +450,7 @@ export default function Home() {
                   Pequeños rituales para bajar el ruido, recuperar la curiosidad
                   y darle espacio a lo inesperado.
                 </p>
+                <p className="springNote">Respira. La historia acaba de despertar.</p>
               </div>
               <div className="featureCards">
                 <div className="featureCard cardHigh">
