@@ -35,7 +35,7 @@ const leaves = Array.from({ length: 18 }, (_, index) => ({
 }));
 
 const windTrails = Array.from({ length: 14 }, (_, index) => ({
-  top: 9 + ((index * 23) % 58),
+  top: 7 + ((index * 19) % 34),
   delay: -((index * 1.37) % 9),
   duration: 4.8 + (index % 6) * 0.85,
   length: 70 + (index % 5) * 42,
@@ -279,18 +279,6 @@ export default function Home() {
               src="/assets/intro-near-ridge-v1.png"
               alt=""
             />
-          </div>
-          <div className="introClouds" aria-hidden="true">
-            {Array.from({ length: 6 }, (_, index) => (
-              <span
-                key={`intro-cloud-${index}`}
-                className={`introCloud introCloud${index + 1}`}
-              >
-                <i>
-                  <img src="/assets/intro-clouds-v1.png" alt="" />
-                </i>
-              </span>
-            ))}
           </div>
           <div className="movingCloudLayer" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => (

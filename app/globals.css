@@ -577,8 +577,8 @@ img { display: block; }
 }
 .movingCloud {
   --cloud-size: 18vw;
-  --cloud-opacity: .5;
-  --cross-duration: 24s;
+  --cloud-opacity: 1;
+  --cross-duration: 54s;
   --cross-delay: 0s;
   position: absolute;
   left: -38vw;
@@ -606,45 +606,40 @@ img { display: block; }
   height: 200%;
 }
 .movingCloud1 {
-  --cloud-size: 17vw;
-  --cloud-opacity: .38;
-  --cross-duration: 31s;
-  --cross-delay: -9s;
-  top: 13vh;
+  --cloud-size: 14vw;
+  --cross-duration: 58s;
+  --cross-delay: -18s;
+  top: 10vh;
 }
 .movingCloud1 img { left: 0; top: 0; }
 .movingCloud2 {
-  --cloud-size: 11vw;
-  --cloud-opacity: .46;
-  --cross-duration: 19s;
-  --cross-delay: -3s;
-  top: 31vh;
+  --cloud-size: 9vw;
+  --cross-duration: 46s;
+  --cross-delay: -7s;
+  top: 26vh;
 }
 .movingCloud2 img { left: -200%; top: -100%; }
 .movingCloud3 {
-  --cloud-size: 25vw;
-  --cloud-opacity: .25;
-  --cross-duration: 42s;
-  --cross-delay: -27s;
-  top: 4vh;
-  filter: blur(.4px) drop-shadow(0 18px 28px rgba(74,31,69,.06));
+  --cloud-size: 18vw;
+  --cross-duration: 78s;
+  --cross-delay: -43s;
+  top: 3vh;
+  filter: drop-shadow(0 18px 28px rgba(74,31,69,.08));
 }
 .movingCloud3 img { left: -100%; top: 0; }
 .movingCloud4 {
-  --cloud-size: 14vw;
-  --cloud-opacity: .34;
-  --cross-duration: 23s;
-  --cross-delay: -16s;
-  top: 45vh;
+  --cloud-size: 11vw;
+  --cross-duration: 52s;
+  --cross-delay: -31s;
+  top: 32vh;
 }
 .movingCloud4 img { left: 0; top: -100%; }
 .movingCloud5 {
-  --cloud-size: 30vw;
-  --cloud-opacity: .22;
-  --cross-duration: 52s;
-  --cross-delay: -38s;
-  top: 55vh;
-  filter: blur(.8px) drop-shadow(0 20px 32px rgba(74,31,69,.06));
+  --cloud-size: 16vw;
+  --cross-duration: 88s;
+  --cross-delay: -66s;
+  top: 15vh;
+  filter: drop-shadow(0 20px 32px rgba(74,31,69,.08));
 }
 .movingCloud5 img { left: -200%; top: 0; }
 
