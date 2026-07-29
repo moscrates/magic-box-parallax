@@ -383,6 +383,21 @@ export default function Home() {
               </div>
               <div className="heroProduct">
                 <div className="productHalo" />
+                <div className="boxLightCore" aria-hidden="true" />
+                <div className="boxSparkles" aria-hidden="true">
+                  {Array.from({ length: 16 }, (_, index) => (
+                    <i
+                      key={`box-spark-${index}`}
+                      style={{
+                        "--x": `${10 + ((index * 37) % 78)}%`,
+                        "--delay": `${-((index * 0.31) % 3.8)}s`,
+                        "--duration": `${2.6 + (index % 6) * 0.38}s`,
+                        "--size": `${2 + (index % 4) * 1.4}px`,
+                        "--drift": `${-34 + (index % 8) * 9}px`,
+                      } as CSSProperties}
+                    />
+                  ))}
+                </div>
                 <img
                   src="/assets/magic-box-v2.png"
                   alt="Caja rosa Magic Box abierta"
