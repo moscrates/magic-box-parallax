@@ -39,18 +39,30 @@ const clampRange = (value: number, start: number, end: number) =>
 
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
-  if (rawProgress >= 1) return { progress: 1, holding: true };
+  if (rawProgress >= 1) {
+    return {
+      progress: 1,
+      storyProgress: 1,
+      travelIntensity: 0,
+      holding: true,
+    };
+  }
 
   const scaled = rawProgress * segmentCount;
   const segment = Math.min(segmentCount - 1, Math.floor(scaled));
   const local = scaled - segment;
   const travelShare = 0.68;
-  const travel = Math.min(local / travelShare, 1);
-  const eased = travel * travel * (3 - 2 * travel);
+  const routeTravel = Math.min(local / travelShare, 1);
+  const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
+  const storyTravel = clampRange(local, 0.18, 0.61);
+  const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
+  const holding = local >= travelShare;
 
   return {
-    progress: (segment + eased) / segmentCount,
-    holding: local >= travelShare,
+    progress: (segment + easedRoute) / segmentCount,
+    storyProgress: (segment + easedStory) / segmentCount,
+    travelIntensity: holding ? 0 : Math.sin(routeTravel * Math.PI),
+    holding,
   };
 };
 
@@ -94,6 +106,8 @@ export default function Home() {
         );
         const mapped = chapterProgress(rawProgress);
         const progress = mapped.progress;
+        const storyProgress = mapped.storyProgress;
+        const copyAlpha = Math.pow(1 - mapped.travelIntensity, 1.8);
         const rain =
           clampRange(progress, 0.45, 0.53) *
           (1 - clampRange(progress, 0.64, 0.72));
@@ -105,11 +119,14 @@ export default function Home() {
           (1 - clampRange(progress, 0.64, 0.7));
         const night = clampRange(progress, 0.7, 0.88);
         const moon = clampRange(progress, 0.82, 1);
-        const scene = Math.min(5, Math.max(0, Math.round(progress * 5)));
+        const scene = Math.min(5, Math.max(0, Math.round(storyProgress * 5)));
         const scenePosition = progress * 5;
 
         journey.style.setProperty("--raw-p", rawProgress.toFixed(4));
         journey.style.setProperty("--p", progress.toFixed(4));
+        journey.style.setProperty("--story-p", storyProgress.toFixed(4));
+        journey.style.setProperty("--travel", mapped.travelIntensity.toFixed(4));
+        journey.style.setProperty("--copy-alpha", copyAlpha.toFixed(4));
         journey.style.setProperty("--rain", rain.toFixed(4));
         journey.style.setProperty("--snow", snow.toFixed(4));
         journey.style.setProperty("--leaves", leavesOpacity.toFixed(4));
@@ -121,6 +138,7 @@ export default function Home() {
         });
         journey.dataset.scene = String(scene);
         journey.dataset.hold = String(mapped.holding);
+        journey.dataset.traveling = String(mapped.travelIntensity > 0.02);
       });
     };
 

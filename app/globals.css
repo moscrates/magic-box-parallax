@@ -23,6 +23,9 @@ img { display: block; }
 
 .journey {
   --p: 0;
+  --story-p: 0;
+  --travel: 0;
+  --copy-alpha: 1;
   --raw-p: 0;
   --mx: 0;
   --my: 0;
@@ -130,7 +133,7 @@ img { display: block; }
   background: url("/assets/scene-sky-base-v4.png");
   background-size: 100vw 100%;
   background-repeat: repeat-x;
-  transform: translate3d(calc(var(--p) * -180vw), 0, 0);
+  transform: translate3d(calc(var(--p) * -95vw), 0, 0);
   will-change: transform;
 }
 .skyRail::before {
@@ -170,7 +173,7 @@ img { display: block; }
     0 0 38px rgba(255,224,145,.82),
     0 0 100px rgba(255,162,118,.46),
     0 0 180px rgba(255,142,126,.28);
-  transform: translate3d(calc(var(--p) * -34vw), calc(var(--my) * -5px), 0);
+  transform: translate3d(calc(var(--p) * -52vw), calc(var(--my) * -3px), 0);
   will-change: transform, opacity;
 }
 .sunOrb i {
@@ -185,7 +188,7 @@ img { display: block; }
   z-index: 3;
   inset: -8%;
   opacity: var(--night);
-  transform: translate3d(calc(var(--p) * -90vw), calc(var(--my) * -5px), 0) scale(1.12);
+  transform: translate3d(calc(var(--p) * -55vw), calc(var(--my) * -3px), 0) scale(1.12);
 }
 .nightStars img {
   position: absolute;
@@ -253,25 +256,25 @@ img { display: block; }
   bottom: -4vh;
   height: 64vh;
   opacity: .78;
-  transform: translate3d(calc(var(--p) * -220vw), calc(var(--my) * -3px), 0) scale(1.04);
+  transform: translate3d(calc(var(--p) * -150vw), calc(var(--my) * -2px), 0) scale(1.04);
 }
 .midLandscapeRail {
   z-index: 8;
   bottom: -5vh;
   height: 55vh;
-  transform: translate3d(calc(var(--p) * -350vw), calc(var(--my) * -7px), 0) scale(1.06);
+  transform: translate3d(calc(var(--p) * -320vw), calc(var(--my) * -4px), 0) scale(1.06);
 }
 .treeRail {
   z-index: 10;
   bottom: -7vh;
   height: 52vh;
-  transform: translate3d(calc(var(--p) * -500vw), calc(var(--my) * -12px), 0) scale(1.03);
+  transform: translate3d(calc(var(--p) * -520vw), calc(var(--my) * -6px), 0) scale(1.03);
 }
 .nearLandscapeRail {
   z-index: 12;
   bottom: -8vh;
   height: 40vh;
-  transform: translate3d(calc(var(--p) * -585vw), calc(var(--my) * -15px), 0) scale(1.05);
+  transform: translate3d(calc(var(--p) * -660vw), calc(var(--my) * -8px), 0) scale(1.05);
 }
 .cloudActors {
   position: absolute;
@@ -447,7 +450,7 @@ img { display: block; }
   display: flex;
   width: 600vw;
   height: 100%;
-  transform: translate3d(calc(var(--p) * -500vw), 0, 0);
+  transform: translate3d(calc(var(--story-p) * -500vw), 0, 0);
   will-change: transform;
 }
 .panel {
@@ -457,6 +460,10 @@ img { display: block; }
   height: 100%;
   overflow: hidden;
   padding: 110px max(6vw, 40px) 100px;
+}
+.storyRail > .panel > * {
+  opacity: var(--copy-alpha);
+  transition: opacity .12s linear;
 }
 .panelCopy { position: relative; z-index: 8; }
 .kicker {
@@ -921,7 +928,7 @@ img { display: block; }
   width: max-content;
   height: 56vh;
   pointer-events: none;
-  transform: translate3d(calc(var(--p) * -790vw), calc(var(--my) * -20px), 0) scale(1.12);
+  transform: translate3d(calc(var(--p) * -760vw), calc(var(--my) * -10px), 0) scale(1.12);
   will-change: transform;
 }
 .foregroundCloudRail img {
