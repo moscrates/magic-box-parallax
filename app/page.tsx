@@ -56,14 +56,6 @@ const ridgeLeaves = Array.from({ length: 38 }, (_, index) => ({
   rotate: (index * 47) % 180,
 }));
 
-const springPetals = Array.from({ length: 28 }, (_, index) => ({
-  left: 4 + ((index * 37) % 94),
-  delay: -((index * 0.47) % 8),
-  duration: 6.8 + (index % 7) * 0.72,
-  size: 5 + (index % 4) * 2,
-  drift: -48 + (index % 9) * 13,
-}));
-
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
@@ -298,19 +290,15 @@ export default function Home() {
               />
             ))}
           </div>
-          <div className="springPetals" aria-hidden="true">
-            {springPetals.map((petal, index) => (
-              <i
-                key={`spring-petal-${index}`}
-                style={{
-                  "--left": `${petal.left}%`,
-                  "--delay": `${petal.delay}s`,
-                  "--duration": `${petal.duration}s`,
-                  "--size": `${petal.size}px`,
-                  "--drift": `${petal.drift}px`,
-                } as CSSProperties}
-              />
-            ))}
+          <div className="springAirLife" aria-hidden="true">
+            <span className="springAirActor springLovebirds" />
+            <span className="springAirActor springFlock springFlock1" />
+            <span className="springAirActor springFlock springFlock2" />
+            <span className="springAirActor springButterflies" />
+            <span className="springAirActor springBee springBee1" />
+            <span className="springAirActor springBee springBee2" />
+            <span className="springAirActor springBee springBee3" />
+            <span className="springAirActor springBee springBee4" />
           </div>
           <div className="springLandscape" aria-hidden="true">
             <img
@@ -323,6 +311,14 @@ export default function Home() {
               src="/assets/spring-mid-hills-v1.png"
               alt=""
             />
+            <div className="springFlowerbeds">
+              {Array.from({ length: 8 }, (_, index) => (
+                <span
+                  key={`spring-flowerbed-${index}`}
+                  className={`springFlowerbed springFlowerbed${index + 1}`}
+                />
+              ))}
+            </div>
             <div className="springGardens">
               {Array.from({ length: 4 }, (_, index) => (
                 <span
@@ -330,6 +326,10 @@ export default function Home() {
                   className={`springGarden springGarden${index + 1}`}
                 />
               ))}
+            </div>
+            <div className="springRabbits">
+              <span className="springRabbit springRabbitLeft" />
+              <span className="springRabbit springRabbitRight" />
             </div>
             <img
               className="springNearMeadow"
