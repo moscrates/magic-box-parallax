@@ -592,7 +592,8 @@ img { display: block; }
     var(--cross-delay)
     linear
     infinite;
-  will-change: transform, opacity;
+  animation-direction: normal;
+  will-change: translate, opacity;
 }
 .movingCloud > i {
   position: absolute;
@@ -1085,12 +1086,12 @@ img { display: block; }
   top: 49%;
   width: min(790px, 58vw);
   transform:
-    translateX(calc(var(--p) * -80vw))
     translateY(-50%)
     rotateX(calc(var(--my) * -3deg))
     rotateY(calc(var(--mx) * 5deg));
   filter: drop-shadow(0 42px 30px rgba(27,6,34,.28));
   animation: boxFloat 5s ease-in-out infinite;
+  will-change: transform, translate;
 }
 .introNarrative {
   max-width: 310px;
@@ -1483,9 +1484,11 @@ img { display: block; }
   display: flex;
   width: max-content;
   height: 56vh;
+  opacity: calc(1 - var(--s0));
   pointer-events: none;
   transform: translate3d(calc(var(--p) * -760vw), calc(var(--my) * -10px), 0) scale(1.12);
-  will-change: transform;
+  transition: opacity .24s linear;
+  will-change: transform, opacity;
 }
 .foregroundCloudRail img {
   flex: 0 0 110vw;
@@ -1680,17 +1683,20 @@ img { display: block; }
 @keyframes introCloudCross {
   0% {
     opacity: 0;
-    transform: translate3d(-10vw, 0, 0) scale(.96);
+    translate: -10vw 0;
+    scale: .96;
   }
   8% { opacity: var(--cloud-opacity); }
   46% {
     opacity: var(--cloud-opacity);
-    transform: translate3d(82vw, -1.4vh, 0) scale(1);
+    translate: 82vw -1.4vh;
+    scale: 1;
   }
   88% { opacity: var(--cloud-opacity); }
   100% {
     opacity: 0;
-    transform: translate3d(178vw, 1vh, 0) scale(1.03);
+    translate: 178vw 1vh;
+    scale: 1.03;
   }
 }
 @keyframes windSweep {
@@ -1734,7 +1740,8 @@ img { display: block; }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 @keyframes boxFloat {
-  50% { margin-top: -12px; }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
 }
 @keyframes arrowNudge {
   50% { transform: translateX(5px); }
