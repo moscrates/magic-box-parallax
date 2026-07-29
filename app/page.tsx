@@ -56,6 +56,14 @@ const ridgeLeaves = Array.from({ length: 38 }, (_, index) => ({
   rotate: (index * 47) % 180,
 }));
 
+const springPetals = Array.from({ length: 28 }, (_, index) => ({
+  left: 4 + ((index * 37) % 94),
+  delay: -((index * 0.47) % 8),
+  duration: 6.8 + (index % 7) * 0.72,
+  size: 5 + (index % 4) * 2,
+  drift: -48 + (index % 9) * 13,
+}));
+
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
@@ -287,6 +295,20 @@ export default function Home() {
               <span
                 key={`spring-cloud-${index}`}
                 className={`springCloud springCloud${index + 1}`}
+              />
+            ))}
+          </div>
+          <div className="springPetals" aria-hidden="true">
+            {springPetals.map((petal, index) => (
+              <i
+                key={`spring-petal-${index}`}
+                style={{
+                  "--left": `${petal.left}%`,
+                  "--delay": `${petal.delay}s`,
+                  "--duration": `${petal.duration}s`,
+                  "--size": `${petal.size}px`,
+                  "--drift": `${petal.drift}px`,
+                } as CSSProperties}
               />
             ))}
           </div>
