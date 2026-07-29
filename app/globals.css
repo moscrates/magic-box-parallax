@@ -565,6 +565,126 @@ img { display: block; }
 .introCloud6 img { left: -200%; top: -100%; }
 .introCloud6 i { animation-delay: -5.2s; animation-duration: 8.2s; }
 
+.movingCloudLayer,
+.introWind {
+  --ambient-opacity: var(--s0);
+  position: absolute;
+  z-index: 14;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--ambient-opacity);
+  pointer-events: none;
+}
+.movingCloud {
+  --cloud-size: 18vw;
+  --cloud-opacity: .5;
+  --cross-duration: 24s;
+  --cross-delay: 0s;
+  position: absolute;
+  left: -38vw;
+  width: clamp(110px, var(--cloud-size), 470px);
+  aspect-ratio: 1.275;
+  opacity: 0;
+  filter: drop-shadow(0 18px 28px rgba(74,31,69,.08));
+  animation:
+    introCloudCross
+    var(--cross-duration)
+    var(--cross-delay)
+    linear
+    infinite;
+  will-change: transform, opacity;
+}
+.movingCloud > i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.movingCloud img {
+  position: absolute;
+  width: 300%;
+  max-width: none;
+  height: 200%;
+}
+.movingCloud1 {
+  --cloud-size: 17vw;
+  --cloud-opacity: .38;
+  --cross-duration: 31s;
+  --cross-delay: -9s;
+  top: 13vh;
+}
+.movingCloud1 img { left: 0; top: 0; }
+.movingCloud2 {
+  --cloud-size: 11vw;
+  --cloud-opacity: .46;
+  --cross-duration: 19s;
+  --cross-delay: -3s;
+  top: 31vh;
+}
+.movingCloud2 img { left: -200%; top: -100%; }
+.movingCloud3 {
+  --cloud-size: 25vw;
+  --cloud-opacity: .25;
+  --cross-duration: 42s;
+  --cross-delay: -27s;
+  top: 4vh;
+  filter: blur(.4px) drop-shadow(0 18px 28px rgba(74,31,69,.06));
+}
+.movingCloud3 img { left: -100%; top: 0; }
+.movingCloud4 {
+  --cloud-size: 14vw;
+  --cloud-opacity: .34;
+  --cross-duration: 23s;
+  --cross-delay: -16s;
+  top: 45vh;
+}
+.movingCloud4 img { left: 0; top: -100%; }
+.movingCloud5 {
+  --cloud-size: 30vw;
+  --cloud-opacity: .22;
+  --cross-duration: 52s;
+  --cross-delay: -38s;
+  top: 55vh;
+  filter: blur(.8px) drop-shadow(0 20px 32px rgba(74,31,69,.06));
+}
+.movingCloud5 img { left: -200%; top: 0; }
+
+.introWind {
+  --ambient-opacity: calc(var(--s0) * .62);
+  z-index: 14;
+  mix-blend-mode: screen;
+}
+.introWind i {
+  position: absolute;
+  left: -20vw;
+  top: var(--top);
+  width: var(--length);
+  height: 1px;
+  border-radius: 999px;
+  opacity: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,247,229,.18) 24%,
+      rgba(255,247,229,.8) 72%,
+      transparent
+    );
+  box-shadow: 24px 0 9px rgba(255,238,219,.14);
+  animation: windSweep var(--duration) var(--delay) linear infinite;
+  will-change: transform, opacity;
+}
+.introWind i::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,242,222,.7);
+  filter: blur(.5px);
+}
+
 .journey:not(.is-ready) .introSkyBackdrop,
 .journey:not(.is-ready) .sunGlow,
 .journey:not(.is-ready) .sunOrb,
@@ -573,6 +693,8 @@ img { display: block; }
 .journey:not(.is-ready) .introNearRidge,
 .journey:not(.is-ready) .introTree,
 .journey:not(.is-ready) .introCloud,
+.journey:not(.is-ready) .movingCloudLayer,
+.journey:not(.is-ready) .introWind,
 .journey:not(.is-ready) .panelHero .heroProduct,
 .journey:not(.is-ready) .panelHero .heroCopy > * {
   opacity: 0;
@@ -611,6 +733,10 @@ img { display: block; }
     var(--intro-delay)
     cubic-bezier(.18,.82,.3,1)
     both;
+}
+.journey.is-ready .movingCloudLayer,
+.journey.is-ready .introWind {
+  animation: introAmbientIn .9s 2.05s ease-out both;
 }
 .journey.is-ready .panelHero .heroProduct {
   animation: introProductIn 1s 2s cubic-bezier(.16,.82,.24,1.08) both;
@@ -1552,6 +1678,38 @@ img { display: block; }
     filter: blur(0);
   }
 }
+@keyframes introAmbientIn {
+  from { opacity: 0; }
+  to { opacity: var(--ambient-opacity); }
+}
+@keyframes introCloudCross {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10vw, 0, 0) scale(.96);
+  }
+  8% { opacity: var(--cloud-opacity); }
+  46% {
+    opacity: var(--cloud-opacity);
+    transform: translate3d(82vw, -1.4vh, 0) scale(1);
+  }
+  88% { opacity: var(--cloud-opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(178vw, 1vh, 0) scale(1.03);
+  }
+}
+@keyframes windSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 0, 0) scaleX(.65);
+  }
+  12% { opacity: var(--wind-opacity); }
+  76% { opacity: var(--wind-opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(145vw, -1.5vh, 0) scaleX(1.16);
+  }
+}
 @keyframes introProductIn {
   from {
     opacity: 0;
@@ -1764,6 +1922,8 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .journeyViewport::after { display: none; }
+  .movingCloudLayer,
+  .introWind { display: none; }
   .topbar {
     opacity: 1;
     animation: none !important;

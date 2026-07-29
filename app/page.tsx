@@ -34,6 +34,14 @@ const leaves = Array.from({ length: 18 }, (_, index) => ({
   size: 8 + (index % 4) * 3,
 }));
 
+const windTrails = Array.from({ length: 14 }, (_, index) => ({
+  top: 9 + ((index * 23) % 58),
+  delay: -((index * 1.37) % 9),
+  duration: 4.8 + (index % 6) * 0.85,
+  length: 70 + (index % 5) * 42,
+  opacity: 0.18 + (index % 4) * 0.07,
+}));
+
 const ridgeBlossoms = Array.from({ length: 54 }, (_, index) => ({
   left: (index * 137) % 690,
   bottom: 8 + ((index * 47) % 68),
@@ -282,6 +290,32 @@ export default function Home() {
                   <img src="/assets/intro-clouds-v1.png" alt="" />
                 </i>
               </span>
+            ))}
+          </div>
+          <div className="movingCloudLayer" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, index) => (
+              <span
+                key={`moving-cloud-${index}`}
+                className={`movingCloud movingCloud${index + 1}`}
+              >
+                <i>
+                  <img src="/assets/intro-clouds-v1.png" alt="" />
+                </i>
+              </span>
+            ))}
+          </div>
+          <div className="introWind" aria-hidden="true">
+            {windTrails.map((trail, index) => (
+              <i
+                key={`wind-${index}`}
+                style={{
+                  "--top": `${trail.top}%`,
+                  "--delay": `${trail.delay}s`,
+                  "--duration": `${trail.duration}s`,
+                  "--length": `${trail.length}px`,
+                  "--wind-opacity": trail.opacity,
+                } as CSSProperties}
+              />
             ))}
           </div>
           <div className="blossomRail mountainDetailRail" aria-hidden="true">
