@@ -190,6 +190,7 @@ export default function Home() {
             <i className="seasonSky skyWinter" />
             <i className="seasonSky skyNight" />
           </div>
+          <div className="introSkyBackdrop" aria-hidden="true" />
           <div className="skyRail" aria-hidden="true" />
           <div className="sunGlow" aria-hidden="true" />
           <div className="sunOrb" aria-hidden="true">
@@ -242,6 +243,45 @@ export default function Home() {
                 src="/assets/scene-near-ridges-v3.png"
                 alt=""
               />
+            ))}
+          </div>
+          <div className="introLandscape" aria-hidden="true">
+            <img
+              className="introFarHills"
+              src="/assets/intro-far-hills-v1.png"
+              alt=""
+            />
+            <img
+              className="introMidHills"
+              src="/assets/intro-mid-hills-v1.png"
+              alt=""
+            />
+            <div className="introTrees">
+              {Array.from({ length: 4 }, (_, index) => (
+                <span
+                  key={`intro-tree-${index}`}
+                  className={`introTree introTree${index + 1}`}
+                >
+                  <img src="/assets/intro-trees-v1.png" alt="" />
+                </span>
+              ))}
+            </div>
+            <img
+              className="introNearRidge"
+              src="/assets/intro-near-ridge-v1.png"
+              alt=""
+            />
+          </div>
+          <div className="introClouds" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span
+                key={`intro-cloud-${index}`}
+                className={`introCloud introCloud${index + 1}`}
+              >
+                <i>
+                  <img src="/assets/intro-clouds-v1.png" alt="" />
+                </i>
+              </span>
             ))}
           </div>
           <div className="blossomRail mountainDetailRail" aria-hidden="true">
@@ -311,6 +351,9 @@ export default function Home() {
                 <p className="kicker">Dulce Universo presenta</p>
                 <h1>Magic<br />Box</h1>
                 <p className="lead">Una pequeña caja. Un viaje enorme.</p>
+                <p className="introNarrative">
+                  Toda historia comienza con un poco de luz.
+                </p>
                 <div className="heroInstruction">
                   <span>Desliza para comenzar</span>
                   <i>→</i>

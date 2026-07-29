@@ -121,6 +121,18 @@ img { display: block; }
     linear-gradient(145deg, #402451 0%, #251534 50%, #10091f 100%);
 }
 
+.introSkyBackdrop {
+  position: absolute;
+  z-index: 1;
+  inset: -2%;
+  pointer-events: none;
+  opacity: var(--s0);
+  background: url("/assets/intro-sky-v1.png") center / cover no-repeat;
+  transform:
+    translate3d(calc(var(--p) * -8vw), calc(var(--my) * -1px), 0)
+    scale(1.04);
+  will-change: transform, opacity;
+}
 .skyRail {
   position: absolute;
   z-index: 1;
@@ -280,6 +292,7 @@ img { display: block; }
 .midLandscapeRail,
 .treeRail,
 .nearLandscapeRail {
+  opacity: calc(1 - var(--s0) * .94);
   transition: filter 1.15s ease, opacity 1.15s ease;
 }
 .journey[data-scene="1"] .farLandscapeRail,
@@ -316,6 +329,174 @@ img { display: block; }
 .journey[data-scene="5"] .treeRail {
   filter: hue-rotate(31deg) saturate(.52) brightness(.48);
 }
+
+.introLandscape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.introFarHills,
+.introMidHills,
+.introNearRidge {
+  position: absolute;
+  left: -10vw;
+  width: 120vw;
+  max-width: none;
+  height: auto;
+  opacity: var(--s0);
+  object-fit: fill;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+.introFarHills {
+  z-index: 7;
+  bottom: -4vh;
+  transform:
+    translate3d(calc(var(--p) * -72vw), calc(var(--my) * -2px), 0)
+    scale(1.03);
+}
+.introMidHills {
+  z-index: 9;
+  bottom: -8vh;
+  transform:
+    translate3d(calc(var(--p) * -138vw), calc(var(--my) * -4px), 0)
+    scale(1.05);
+}
+.introNearRidge {
+  z-index: 13;
+  bottom: -10vh;
+  transform:
+    translate3d(calc(var(--p) * -280vw), calc(var(--my) * -9px), 0)
+    scale(1.08);
+}
+.introTrees {
+  position: absolute;
+  z-index: 11;
+  inset: 0;
+  opacity: var(--s0);
+  pointer-events: none;
+}
+.introTree {
+  position: absolute;
+  bottom: 13vh;
+  width: 17vw;
+  aspect-ratio: .478;
+  overflow: hidden;
+  filter: drop-shadow(0 18px 18px rgba(70,24,52,.16));
+  will-change: transform;
+}
+.introTree img {
+  position: absolute;
+  top: 0;
+  width: 400%;
+  max-width: none;
+  height: 100%;
+}
+.introTree1 {
+  left: -2vw;
+  width: 21vw;
+  transform: translate3d(calc(var(--p) * -230vw), calc(var(--my) * -7px), 0);
+}
+.introTree1 img { left: 0; }
+.introTree2 {
+  left: 24vw;
+  bottom: 15vh;
+  width: 14vw;
+  transform: translate3d(calc(var(--p) * -300vw), calc(var(--my) * -10px), 0);
+}
+.introTree2 img { left: -100%; }
+.introTree3 {
+  left: 76vw;
+  bottom: 14vh;
+  width: 18vw;
+  transform: translate3d(calc(var(--p) * -360vw), calc(var(--my) * -12px), 0);
+}
+.introTree3 img { left: -200%; }
+.introTree4 {
+  left: 101vw;
+  bottom: 13vh;
+  width: 17vw;
+  transform: translate3d(calc(var(--p) * -430vw), calc(var(--my) * -15px), 0);
+}
+.introTree4 img { left: -300%; }
+
+.introClouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.introCloud {
+  position: absolute;
+  z-index: 14;
+  aspect-ratio: 1.275;
+  overflow: hidden;
+  opacity: calc(var(--s0) * .92);
+  filter: drop-shadow(0 18px 24px rgba(72,28,70,.1));
+  will-change: transform, opacity;
+}
+.introCloud i {
+  position: absolute;
+  inset: 0;
+  animation: cloudHover 6s ease-in-out infinite;
+}
+.introCloud img {
+  position: absolute;
+  width: 300%;
+  max-width: none;
+  height: 200%;
+}
+.introCloud1 {
+  left: 4vw;
+  top: 12vh;
+  width: 14vw;
+  opacity: calc(var(--s0) * .58);
+  transform: translate3d(calc(var(--p) * -390vw), calc(var(--my) * -4px), 0);
+}
+.introCloud1 img { left: 0; top: 0; }
+.introCloud2 {
+  left: 39vw;
+  top: 8vh;
+  width: 20vw;
+  opacity: calc(var(--s0) * .72);
+  transform: translate3d(calc(var(--p) * -520vw), calc(var(--my) * -7px), 0);
+}
+.introCloud2 img { left: -100%; top: 0; }
+.introCloud2 i { animation-delay: -2.1s; }
+.introCloud3 {
+  left: 88vw;
+  top: 18vh;
+  width: 28vw;
+  transform: translate3d(calc(var(--p) * -690vw), calc(var(--my) * -11px), 0);
+}
+.introCloud3 img { left: -200%; top: 0; }
+.introCloud3 i { animation-delay: -3.8s; animation-duration: 7.4s; }
+.introCloud4 {
+  left: 18vw;
+  top: 37vh;
+  width: 12vw;
+  opacity: calc(var(--s0) * .48);
+  transform: translate3d(calc(var(--p) * -610vw), calc(var(--my) * -9px), 0);
+}
+.introCloud4 img { left: 0; top: -100%; }
+.introCloud4 i { animation-delay: -4.6s; animation-duration: 5.4s; }
+.introCloud5 {
+  left: 67vw;
+  top: 32vh;
+  width: 19vw;
+  opacity: calc(var(--s0) * .78);
+  transform: translate3d(calc(var(--p) * -820vw), calc(var(--my) * -15px), 0);
+}
+.introCloud5 img { left: -100%; top: -100%; }
+.introCloud5 i { animation-delay: -1.4s; animation-duration: 6.8s; }
+.introCloud6 {
+  left: 119vw;
+  top: 7vh;
+  width: 16vw;
+  opacity: calc(var(--s0) * .68);
+  transform: translate3d(calc(var(--p) * -980vw), calc(var(--my) * -18px), 0);
+}
+.introCloud6 img { left: -200%; top: -100%; }
+.introCloud6 i { animation-delay: -5.2s; animation-duration: 8.2s; }
 
 .mountainDetailRail {
   position: absolute;
@@ -384,7 +565,9 @@ img { display: block; }
   position: absolute;
   z-index: 13;
   inset: 0;
+  opacity: calc(1 - var(--s0) * .9);
   pointer-events: none;
+  transition: opacity .25s linear;
 }
 .cloudActor {
   position: absolute;
@@ -607,6 +790,7 @@ img { display: block; }
   font-weight: 700;
   line-height: .72;
   letter-spacing: -.095em;
+  text-shadow: 0 16px 46px rgba(91,35,69,.12);
 }
 .heroInstruction {
   display: inline-flex;
@@ -643,11 +827,21 @@ img { display: block; }
   top: 49%;
   width: min(790px, 58vw);
   transform:
+    translateX(calc(var(--p) * -80vw))
     translateY(-50%)
     rotateX(calc(var(--my) * -3deg))
     rotateY(calc(var(--mx) * 5deg));
   filter: drop-shadow(0 42px 30px rgba(27,6,34,.28));
   animation: boxFloat 5s ease-in-out infinite;
+}
+.introNarrative {
+  max-width: 310px;
+  margin: 18px 0 0 6px;
+  color: rgba(255,247,233,.76);
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-style: italic;
+  line-height: 1.45;
 }
 .productHalo {
   position: absolute;
@@ -1208,6 +1402,26 @@ img { display: block; }
   }
   .heroProduct > img { left: 0; width: 102vw; }
   .heroProduct > span { display: none; }
+  .introNarrative { max-width: 250px; font-size: 13px; }
+  .introFarHills,
+  .introMidHills,
+  .introNearRidge {
+    left: -82vw;
+    width: 265vw;
+  }
+  .introFarHills { bottom: -2vh; }
+  .introMidHills { bottom: -4vh; }
+  .introNearRidge { bottom: -6vh; }
+  .introTree1 { left: -14vw; bottom: 11vh; width: 43vw; }
+  .introTree2 { left: 31vw; bottom: 13vh; width: 29vw; }
+  .introTree3 { left: 82vw; bottom: 12vh; width: 37vw; }
+  .introTree4 { left: 126vw; bottom: 10vh; width: 34vw; }
+  .introCloud1 { left: -5vw; width: 30vw; }
+  .introCloud2 { left: 48vw; width: 40vw; }
+  .introCloud3 { left: 98vw; width: 55vw; }
+  .introCloud4 { left: 20vw; top: 42vh; width: 26vw; }
+  .introCloud5 { left: 78vw; top: 35vh; width: 42vw; }
+  .introCloud6 { left: 142vw; width: 34vw; }
   .compactCopy,
   .collectionHeading,
   .winterCopy { padding-top: 4vh; }
@@ -1306,12 +1520,15 @@ img { display: block; }
   .journeyViewport::after { display: none; }
   .topbar { opacity: 1; }
   .skyRail,
+  .introSkyBackdrop,
   .nightStars,
   .passingPlanets,
   .moonFocus,
   .parallaxRail,
   .mountainDetailRail,
   .cloudActor,
+  .introCloud,
+  .introTree,
   .storyRail,
   .foregroundCloudRail,
   .heroProduct > img {
