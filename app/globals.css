@@ -1111,6 +1111,7 @@ img { display: block; }
   background-image: url("/assets/spring-rabbits-v1.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
+  clip-path: inset(0 0 34% 0);
   opacity: 0;
   filter: drop-shadow(0 15px 14px rgba(66,26,59,.13));
   transform-origin: center bottom;
@@ -1126,18 +1127,18 @@ img { display: block; }
 .rabbitChapterOne {
   z-index: 5;
   left: 16vw;
-  bottom: 2vh;
+  bottom: -1vh;
 }
 .rabbitChapterTwo {
   z-index: 3;
   left: 72vw;
-  bottom: 19vh;
+  bottom: 15vh;
   width: clamp(105px, 10vw, 205px);
 }
 .rabbitPairLeft,
 .rabbitPairRight {
   z-index: 5;
-  bottom: 5vh;
+  bottom: 1vh;
   width: clamp(92px, 9vw, 180px);
 }
 .rabbitPairLeft { left: 41vw; }
@@ -2861,16 +2862,16 @@ img { display: block; }
   }
   .rabbitChapterOne {
     left: 8vw;
-    bottom: 3vh;
+    bottom: 0;
   }
   .rabbitChapterTwo {
     left: 67vw;
-    bottom: 21vh;
+    bottom: 17vh;
     width: 25vw;
   }
   .rabbitPairLeft,
   .rabbitPairRight {
-    bottom: 6vh;
+    bottom: 2vh;
     width: 23vw;
   }
   .rabbitPairLeft { left: 29vw; }
