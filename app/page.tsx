@@ -201,6 +201,33 @@ export default function Home() {
           </div>
           <div className="introSkyBackdrop" aria-hidden="true" />
           <div className="skyRail" aria-hidden="true" />
+          <div className="introPanorama" aria-hidden="true">
+            <img
+              className="introPanoramaLayer introPanoramaSky"
+              src="/assets/intro-panorama-sky-v2.png"
+              alt=""
+            />
+            <img
+              className="introPanoramaLayer introPanoramaFar"
+              src="/assets/intro-panorama-far-v2.png"
+              alt=""
+            />
+            <img
+              className="introPanoramaMoon"
+              src="/assets/intro-panorama-moon-cutout-v2.png"
+              alt=""
+            />
+            <img
+              className="introPanoramaLayer introPanoramaJourney"
+              src="/assets/intro-panorama-journey-v2.png"
+              alt=""
+            />
+            <img
+              className="introPanoramaLayer introPanoramaClouds"
+              src="/assets/intro-panorama-clouds-v2.png"
+              alt=""
+            />
+          </div>
           <div className="sunGlow" aria-hidden="true" />
           <div className="sunOrb" aria-hidden="true">
             <i />
@@ -254,33 +281,6 @@ export default function Home() {
               />
             ))}
           </div>
-          <div className="introLandscape" aria-hidden="true">
-            <img
-              className="introFarHills"
-              src="/assets/intro-far-hills-v1.png"
-              alt=""
-            />
-            <img
-              className="introMidHills"
-              src="/assets/intro-mid-hills-v1.png"
-              alt=""
-            />
-            <div className="introTrees">
-              {Array.from({ length: 4 }, (_, index) => (
-                <span
-                  key={`intro-tree-${index}`}
-                  className={`introTree introTree${index + 1}`}
-                >
-                  <img src="/assets/intro-trees-v1.png" alt="" />
-                </span>
-              ))}
-            </div>
-            <img
-              className="introNearRidge"
-              src="/assets/intro-near-ridge-v1.png"
-              alt=""
-            />
-          </div>
           <div className="springSkyBackdrop" aria-hidden="true" />
           <div className="springClouds" aria-hidden="true">
             {Array.from({ length: 6 }, (_, index) => (
@@ -317,11 +317,11 @@ export default function Home() {
               alt=""
             />
             <div className="springDepthHills">
-              {Array.from({ length: 4 }, (_, index) => (
+              {["far", "mid-far", "mid-near", "near"].map((layer, index) => (
                 <img
-                  key={`spring-depth-${index}`}
+                  key={`spring-depth-${layer}`}
                   className={`springDepthLayer springDepthLayer${index + 1}`}
-                  src="/assets/spring-mid-hills-v2.png"
+                  src={`/assets/spring-depth-${layer}-v3.png`}
                   alt=""
                 />
               ))}
@@ -427,8 +427,8 @@ export default function Home() {
             <article className="panel panelHero" id="inicio">
               <div className="panelCopy heroCopy">
                 <p className="kicker">Dulce Universo presenta</p>
-                <h1>Magic<br />Box</h1>
-                <p className="lead">Una pequeña caja. Un viaje enorme.</p>
+                <h1>MAGIC<br />BOX</h1>
+                <p className="lead">Un viaje entre estaciones.</p>
                 <p className="introNarrative">
                   Toda historia comienza con un poco de luz.
                 </p>
@@ -455,11 +455,10 @@ export default function Home() {
                   ))}
                 </div>
                 <img
-                  src="/assets/magic-box-v2.png"
-                  alt="Caja rosa Magic Box abierta"
+                  src="/assets/intro-panorama-box-cutout-v2.png"
+                  alt="Caja rosa Magic Box con lazo"
                   fetchPriority="high"
                 />
-                <span>Edición<br /><b>Medianoche</b></span>
               </div>
             </article>
 
