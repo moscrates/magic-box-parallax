@@ -311,30 +311,20 @@ export default function Home() {
             <span className="springAirActor springBee springBee4" />
           </div>
           <div className="springLandscape" aria-hidden="true">
-            <img
-              className="springFarHills"
-              src="/assets/spring-far-hills-v1.png"
-              alt=""
-            />
             <div className="springDepthHills">
-              {["far", "mid-far", "mid-near", "near"].map((layer, index) => (
+              {["far", "rear", "mid", "front"].map((layer, index) => (
                 <img
                   key={`spring-depth-${layer}`}
                   className={`springDepthLayer springDepthLayer${index + 1}`}
-                  src={`/assets/spring-depth-${layer}-v3.png`}
+                  src={`/assets/spring-ridge-${layer}-v4.png`}
                   alt=""
                 />
               ))}
+              <div className="springRabbits">
+                <span className="springRabbit springRabbitLeft" />
+                <span className="springRabbit springRabbitRight" />
+              </div>
             </div>
-            <div className="springRabbits">
-              <span className="springRabbit springRabbitLeft" />
-              <span className="springRabbit springRabbitRight" />
-            </div>
-            <img
-              className="springNearMeadow"
-              src="/assets/spring-near-meadow-v2.png"
-              alt=""
-            />
           </div>
           <div className="movingCloudLayer" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => (
