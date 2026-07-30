@@ -1103,8 +1103,8 @@ img { display: block; }
     scale(1.05);
 }
 .springRabbit {
+  display: block;
   position: absolute;
-  bottom: -15vh;
   width: clamp(118px, 12vw, 236px);
   height: auto;
   aspect-ratio: .89;
@@ -1124,20 +1124,20 @@ img { display: block; }
   background-position: 100% 0;
 }
 .rabbitChapterOne {
-  z-index: 3;
+  z-index: 5;
   left: 16vw;
-  bottom: -12vh;
+  bottom: 2vh;
 }
 .rabbitChapterTwo {
-  z-index: 5;
+  z-index: 3;
   left: 72vw;
-  bottom: -18vh;
+  bottom: 19vh;
   width: clamp(105px, 10vw, 205px);
 }
 .rabbitPairLeft,
 .rabbitPairRight {
-  z-index: 3;
-  bottom: -18vh;
+  z-index: 5;
+  bottom: 5vh;
   width: clamp(92px, 9vw, 180px);
 }
 .rabbitPairLeft { left: 41vw; }
@@ -2861,16 +2861,16 @@ img { display: block; }
   }
   .rabbitChapterOne {
     left: 8vw;
-    bottom: -10vh;
+    bottom: 3vh;
   }
   .rabbitChapterTwo {
     left: 67vw;
-    bottom: -16vh;
+    bottom: 21vh;
     width: 25vw;
   }
   .rabbitPairLeft,
   .rabbitPairRight {
-    bottom: -17vh;
+    bottom: 6vh;
     width: 23vw;
   }
   .rabbitPairLeft { left: 29vw; }
@@ -3036,4 +3036,13 @@ img { display: block; }
   .blossomRail i,
   .cloudActor i,
   .weatherLayer i { animation: none; }
+  .rabbitChapterOne {
+    opacity: .94;
+    transform: none;
+  }
+  .rabbitChapterTwo,
+  .rabbitPairLeft,
+  .rabbitPairRight {
+    display: none;
+  }
 }
