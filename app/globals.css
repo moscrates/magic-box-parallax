@@ -1102,32 +1102,57 @@ img { display: block; }
     )
     scale(1.05);
 }
-.springRabbits {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-}
 .springRabbit {
   position: absolute;
-  bottom: -5vh;
-  width: clamp(160px, 18vw, 350px);
-  height: min(46vh, 510px);
+  bottom: -15vh;
+  width: clamp(118px, 12vw, 236px);
+  height: auto;
+  aspect-ratio: .89;
   background-image: url("/assets/spring-rabbits-v1.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
-  filter: drop-shadow(0 22px 20px rgba(66,26,59,.17));
+  opacity: 0;
+  filter: drop-shadow(0 15px 14px rgba(66,26,59,.13));
   transform-origin: center bottom;
-  will-change: transform, translate;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
-.springRabbitLeft {
-  left: 27vw;
+.springRabbitA {
   background-position: 0 0;
-  transform: translate3d(calc((1 - var(--s1)) * -8vw), 0, 0);
 }
-.springRabbitRight {
-  left: 50vw;
+.springRabbitB {
   background-position: 100% 0;
-  transform: translate3d(calc((1 - var(--s1)) * 8vw), 0, 0);
+}
+.rabbitChapterOne {
+  z-index: 3;
+  left: 16vw;
+  bottom: -12vh;
+}
+.rabbitChapterTwo {
+  z-index: 5;
+  left: 72vw;
+  bottom: -18vh;
+  width: clamp(105px, 10vw, 205px);
+}
+.rabbitPairLeft,
+.rabbitPairRight {
+  z-index: 3;
+  bottom: -18vh;
+  width: clamp(92px, 9vw, 180px);
+}
+.rabbitPairLeft { left: 41vw; }
+.rabbitPairRight { left: 53vw; }
+.journey[data-scene="1"] .rabbitChapterOne {
+  animation: rabbitChapterOne 18s cubic-bezier(.22,.78,.23,1) infinite;
+}
+.journey[data-scene="1"] .rabbitChapterTwo {
+  animation: rabbitChapterTwo 18s cubic-bezier(.22,.78,.23,1) infinite;
+}
+.journey[data-scene="1"] .rabbitPairLeft {
+  animation: rabbitPairLeft 18s cubic-bezier(.22,.78,.23,1) infinite;
+}
+.journey[data-scene="1"] .rabbitPairRight {
+  animation: rabbitPairRight 18s cubic-bezier(.22,.78,.23,1) infinite;
 }
 .movingCloudLayer,
 .introWind {
@@ -2644,6 +2669,94 @@ img { display: block; }
 @keyframes snowFall {
   to { transform: translate3d(var(--drift), 118vh, 0) rotate(240deg); }
 }
+@keyframes rabbitChapterOne {
+  0%, 3% {
+    opacity: 0;
+    transform: translate3d(0, 38%, 0) scale(.94) rotate(-2deg);
+  }
+  6% {
+    opacity: 1;
+    transform: translate3d(0, 9%, 0) scale(.98) rotate(-1deg);
+  }
+  9%, 17% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0);
+  }
+  19% {
+    opacity: 1;
+    transform: translate3d(1.2vw, -2%, 0) scale(1) rotate(1deg);
+  }
+  23%, 100% {
+    opacity: 0;
+    transform: translate3d(1.8vw, 40%, 0) scale(.96) rotate(2deg);
+  }
+}
+@keyframes rabbitChapterTwo {
+  0%, 26% {
+    opacity: 0;
+    transform: translate3d(0, 40%, 0) scale(.92) rotate(2deg);
+  }
+  29% {
+    opacity: 1;
+    transform: translate3d(0, 10%, 0) scale(.97) rotate(1deg);
+  }
+  32%, 39% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(-1vw, -2%, 0) scale(1) rotate(-1deg);
+  }
+  46%, 100% {
+    opacity: 0;
+    transform: translate3d(-1.8vw, 42%, 0) scale(.95) rotate(-2deg);
+  }
+}
+@keyframes rabbitPairLeft {
+  0%, 52% {
+    opacity: 0;
+    transform: translate3d(-1vw, 42%, 0) scale(.9) rotate(-2deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(-.4vw, 12%, 0) scale(.96) rotate(-1deg);
+  }
+  59%, 69% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(.8vw, -2%, 0) scale(1.02) rotate(1deg);
+  }
+  77%, 100% {
+    opacity: 0;
+    transform: translate3d(1.4vw, 43%, 0) scale(.94) rotate(2deg);
+  }
+}
+@keyframes rabbitPairRight {
+  0%, 54% {
+    opacity: 0;
+    transform: translate3d(1vw, 44%, 0) scale(.9) rotate(2deg);
+  }
+  57% {
+    opacity: 1;
+    transform: translate3d(.4vw, 13%, 0) scale(.96) rotate(1deg);
+  }
+  61%, 70% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0);
+  }
+  73% {
+    opacity: 1;
+    transform: translate3d(-.7vw, -2%, 0) scale(1.02) rotate(-1deg);
+  }
+  78%, 100% {
+    opacity: 0;
+    transform: translate3d(-1.3vw, 44%, 0) scale(.94) rotate(-2deg);
+  }
+}
 
 @media (max-width: 1050px) {
   .shell { width: min(100% - 48px, 1320px); }
@@ -2744,12 +2857,24 @@ img { display: block; }
   .springBee3 { left: 75vw; top: 54vh; width: 16vw; }
   .springBee4 { left: 96vw; top: 65vh; width: 12vw; }
   .springRabbit {
-    bottom: -4vh;
-    width: 37vw;
-    height: 42vh;
+    width: 28vw;
   }
-  .springRabbitLeft { left: 12vw; }
-  .springRabbitRight { left: 56vw; }
+  .rabbitChapterOne {
+    left: 8vw;
+    bottom: -10vh;
+  }
+  .rabbitChapterTwo {
+    left: 67vw;
+    bottom: -16vh;
+    width: 25vw;
+  }
+  .rabbitPairLeft,
+  .rabbitPairRight {
+    bottom: -17vh;
+    width: 23vw;
+  }
+  .rabbitPairLeft { left: 29vw; }
+  .rabbitPairRight { left: 52vw; }
   .compactCopy,
   .collectionHeading,
   .winterCopy { padding-top: 4vh; }

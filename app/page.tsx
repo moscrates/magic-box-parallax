@@ -320,10 +320,10 @@ export default function Home() {
                   alt=""
                 />
               ))}
-              <div className="springRabbits">
-                <span className="springRabbit springRabbitLeft" />
-                <span className="springRabbit springRabbitRight" />
-              </div>
+              <span className="springRabbit springRabbitA rabbitChapterOne" />
+              <span className="springRabbit springRabbitB rabbitChapterTwo" />
+              <span className="springRabbit springRabbitA rabbitPairLeft" />
+              <span className="springRabbit springRabbitB rabbitPairRight" />
             </div>
           </div>
           <div className="movingCloudLayer" aria-hidden="true">
