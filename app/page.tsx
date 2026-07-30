@@ -312,11 +312,11 @@ export default function Home() {
           </div>
           <div className="springLandscape" aria-hidden="true">
             <div className="springDepthHills">
-              {["front", "mid", "rear", "far"].map((layer, index) => (
+              {["far", "rear", "mid", "front"].map((layer, index) => (
                 <img
                   key={`spring-depth-${layer}`}
                   className={`springDepthLayer springDepthLayer${index + 1}`}
-                  src={`/assets/spring-ridge-${layer}-v4.png`}
+                  src={`/assets/spring-ridge-${layer}-v5.png`}
                   alt=""
                 />
               ))}

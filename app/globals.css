@@ -1054,8 +1054,8 @@ img { display: block; }
 .springDepthLayer1 {
   z-index: 1;
   bottom: -8vh;
-  opacity: .78;
-  filter: hue-rotate(14deg) saturate(.52) brightness(1.22) contrast(.9);
+  opacity: .88;
+  filter: saturate(.84) brightness(1.06) contrast(.94);
   transform:
     translate3d(
       calc(var(--spring-p) * -52vw),
@@ -1067,8 +1067,8 @@ img { display: block; }
 .springDepthLayer2 {
   z-index: 2;
   bottom: -12vh;
-  opacity: .9;
-  filter: hue-rotate(-9deg) saturate(.7) brightness(1.08) contrast(.94);
+  opacity: .95;
+  filter: saturate(.9) brightness(1.02) contrast(.97);
   transform:
     translate3d(
       calc(var(--spring-p) * -138vw),
@@ -1080,8 +1080,8 @@ img { display: block; }
 .springDepthLayer3 {
   z-index: 4;
   bottom: -18vh;
-  opacity: .97;
-  filter: hue-rotate(7deg) saturate(.9) brightness(.91) contrast(1.02);
+  opacity: .98;
+  filter: saturate(.94) brightness(.97) contrast(1.01);
   transform:
     translate3d(
       calc(var(--spring-p) * -248vw),
@@ -1093,7 +1093,7 @@ img { display: block; }
 .springDepthLayer4 {
   z-index: 6;
   bottom: -24vh;
-  filter: hue-rotate(16deg) saturate(1.08) brightness(.73) contrast(1.08);
+  filter: saturate(.92) brightness(.88) contrast(1.05);
   transform:
     translate3d(
       calc(var(--spring-p) * -410vw),
