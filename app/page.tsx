@@ -291,10 +291,20 @@ export default function Home() {
             ))}
           </div>
           <div className="springAirLife" aria-hidden="true">
-            <span className="springAirActor springLovebirds" />
-            <span className="springAirActor springFlock springFlock1" />
-            <span className="springAirActor springFlock springFlock2" />
-            <span className="springAirActor springButterflies" />
+            {Array.from({ length: 8 }, (_, index) => (
+              <span
+                key={`spring-bird-${index}`}
+                className={`springBird springBird${index + 1}`}
+              />
+            ))}
+            {Array.from({ length: 5 }, (_, index) => (
+              <span
+                key={`spring-butterfly-${index}`}
+                className={`springButterfly springButterfly${index + 1}`}
+              >
+                <i />
+              </span>
+            ))}
             <span className="springAirActor springBee springBee1" />
             <span className="springAirActor springBee springBee2" />
             <span className="springAirActor springBee springBee3" />

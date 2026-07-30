@@ -708,43 +708,180 @@ img { display: block; }
   filter: drop-shadow(0 12px 16px rgba(67,27,65,.14));
   will-change: translate, rotate, opacity;
 }
-.springLovebirds {
-  left: 80vw;
-  top: 43vh;
-  width: clamp(150px, 18vw, 350px);
-  background-position: 0 0;
-  transform: translate3d(calc(var(--spring-p) * -220vw), 0, 0);
-  animation: springBirdCuddle 5.8s ease-in-out infinite;
-}
-.springFlock {
+.springBird {
+  --bird-facing: 1;
+  --bird-position: 0 0;
+  position: absolute;
+  left: -15vw;
+  width: clamp(68px, 7vw, 138px);
+  aspect-ratio: 1.185;
   opacity: 0;
-  filter: drop-shadow(0 8px 10px rgba(80,42,92,.08));
-  animation: springFlockCross 46s linear infinite;
+  animation: springBirdCrossRight 52s linear infinite;
+  will-change: translate, opacity;
 }
-.springFlock1 {
-  left: -28vw;
+.springBird::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/spring-birds-v2.png");
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  background-position: var(--bird-position);
+  filter: drop-shadow(0 8px 9px rgba(72,35,76,.12));
+  transform: scaleX(var(--bird-facing));
+}
+.springBird1 {
+  --bird-position: 0 0;
+  top: 9vh;
+  width: clamp(78px, 8vw, 154px);
+  animation-delay: -9s;
+  animation-duration: 47s;
+}
+.springBird2 {
+  --bird-facing: -1;
+  --bird-position: 50% 0;
+  left: 108vw;
+  top: 18vh;
+  width: clamp(58px, 5.7vw, 112px);
+  animation-name: springBirdCrossLeft;
+  animation-delay: -31s;
+  animation-duration: 61s;
+}
+.springBird3 {
+  --bird-position: 100% 0;
+  left: -18vw;
+  top: 27vh;
+  width: clamp(52px, 5.2vw, 102px);
+  animation-delay: -38s;
+  animation-duration: 69s;
+}
+.springBird4 {
+  --bird-facing: -1;
+  --bird-position: 0 100%;
+  left: 110vw;
   top: 7vh;
-  width: clamp(160px, 22vw, 430px);
-  background-position: 50% 0;
-  animation-delay: -18s;
-  animation-name: springFlockCrossRight;
+  width: clamp(68px, 6.7vw, 132px);
+  animation-name: springBirdCrossLeft;
+  animation-delay: -16s;
+  animation-duration: 54s;
+}
+.springBird5 {
+  --bird-position: 50% 100%;
+  left: -13vw;
+  top: 35vh;
+  width: clamp(46px, 4.7vw, 92px);
+  animation-delay: -55s;
+  animation-duration: 76s;
+}
+.springBird6 {
+  --bird-facing: -1;
+  --bird-position: 100% 100%;
+  left: 107vw;
+  top: 29vh;
+  width: clamp(72px, 7.3vw, 144px);
+  animation-name: springBirdCrossLeft;
+  animation-delay: -44s;
+  animation-duration: 66s;
+}
+.springBird7 {
+  --bird-position: 50% 0;
+  left: -20vw;
+  top: 20vh;
+  width: clamp(55px, 5.6vw, 110px);
+  animation-delay: -23s;
   animation-duration: 58s;
 }
-.springFlock2 {
-  left: 108vw;
-  top: 19vh;
-  width: clamp(130px, 19vw, 370px);
-  background-position: 100% 0;
-  animation-delay: -36s;
-  animation-duration: 62s;
+.springBird8 {
+  --bird-facing: -1;
+  --bird-position: 50% 100%;
+  left: 109vw;
+  top: 39vh;
+  width: clamp(48px, 4.8vw, 96px);
+  animation-name: springBirdCrossLeft;
+  animation-delay: -62s;
+  animation-duration: 73s;
 }
-.springButterflies {
-  left: 61vw;
-  top: 25vh;
-  width: clamp(110px, 14vw, 270px);
-  background-position: 0 100%;
-  transform: translate3d(calc(var(--spring-p) * -182vw), 0, 0);
-  animation: springButterflyFloat 8.8s ease-in-out infinite;
+.springButterfly {
+  --butterfly-position: 0 50%;
+  position: absolute;
+  width: clamp(58px, 6.4vw, 126px);
+  aspect-ratio: 1.32;
+  perspective: 440px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 9px 12px rgba(91,42,79,.14));
+  animation: springButterflyFlight 8.8s ease-in-out infinite;
+  will-change: translate, rotate;
+}
+.springButterfly::before,
+.springButterfly::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/spring-butterflies-v2.png");
+  background-repeat: no-repeat;
+  background-size: 400% auto;
+  background-position: var(--butterfly-position);
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+}
+.springButterfly::before {
+  clip-path: polygon(0 0, 50.6% 0, 50.6% 100%, 0 100%);
+  transform-origin: 50% 50%;
+  animation: springButterflyWingLeft .23s ease-in-out infinite alternate;
+}
+.springButterfly::after {
+  clip-path: polygon(49.4% 0, 100% 0, 100% 100%, 49.4% 100%);
+  transform-origin: 50% 50%;
+  animation: springButterflyWingRight .23s ease-in-out infinite alternate;
+}
+.springButterfly > i {
+  position: absolute;
+  z-index: 3;
+  left: 49%;
+  top: 28%;
+  width: 2%;
+  height: 45%;
+  border-radius: 999px;
+  background: rgba(100,48,76,.24);
+  box-shadow: 0 0 5px rgba(255,241,220,.38);
+}
+.springButterfly1 {
+  --butterfly-position: 0 50%;
+  left: 14vw;
+  top: 34vh;
+  animation-delay: -2.4s;
+}
+.springButterfly2 {
+  --butterfly-position: 33.333% 50%;
+  left: 37vw;
+  top: 22vh;
+  width: clamp(45px, 5vw, 98px);
+  animation-delay: -6.8s;
+  animation-duration: 10.7s;
+}
+.springButterfly3 {
+  --butterfly-position: 66.666% 50%;
+  left: 59vw;
+  top: 43vh;
+  width: clamp(64px, 7vw, 138px);
+  animation-delay: -4.3s;
+  animation-duration: 9.5s;
+}
+.springButterfly4 {
+  --butterfly-position: 100% 50%;
+  left: 78vw;
+  top: 28vh;
+  width: clamp(50px, 5.6vw, 110px);
+  animation-delay: -8.5s;
+  animation-duration: 11.8s;
+}
+.springButterfly5 {
+  --butterfly-position: 0 50%;
+  left: 91vw;
+  top: 49vh;
+  width: clamp(42px, 4.7vw, 92px);
+  animation-delay: -5.5s;
+  animation-duration: 12.4s;
 }
 .springBee {
   width: clamp(64px, 7vw, 135px);
@@ -859,14 +996,14 @@ img { display: block; }
 }
 .springRabbits {
   position: absolute;
-  z-index: 14;
+  z-index: 12;
   inset: 0;
 }
 .springRabbit {
   position: absolute;
-  bottom: -2vh;
-  width: clamp(190px, 22vw, 430px);
-  height: min(52vh, 570px);
+  bottom: -5vh;
+  width: clamp(160px, 18vw, 350px);
+  height: min(46vh, 510px);
   background-image: url("/assets/spring-rabbits-v1.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
@@ -2302,26 +2439,35 @@ img { display: block; }
   0% { rotate: -2deg; opacity: .22; }
   100% { rotate: 5deg; opacity: .48; }
 }
-@keyframes springBirdCuddle {
-  0%, 100% { translate: 0 1px; rotate: -.3deg; }
-  50% { translate: -3px -5px; rotate: .45deg; }
+@keyframes springBirdCrossRight {
+  0% { opacity: 0; translate: 0 1vh; }
+  7% { opacity: .9; }
+  30% { translate: 38vw -1.5vh; }
+  58% { translate: 77vw 1.2vh; }
+  91% { opacity: .82; }
+  100% { opacity: 0; translate: 126vw -2vh; }
 }
-@keyframes springFlockCross {
+@keyframes springBirdCrossLeft {
   0% { opacity: 0; translate: 0 0; }
-  8% { opacity: .88; }
-  88% { opacity: .72; }
-  100% { opacity: 0; translate: -142vw -4vh; }
+  7% { opacity: .88; }
+  32% { translate: -39vw -1vh; }
+  61% { translate: -81vw 1.4vh; }
+  91% { opacity: .78; }
+  100% { opacity: 0; translate: -127vw -2.3vh; }
 }
-@keyframes springFlockCrossRight {
-  0% { opacity: 0; translate: 0 0; }
-  8% { opacity: .84; }
-  88% { opacity: .7; }
-  100% { opacity: 0; translate: 142vw -3vh; }
+@keyframes springButterflyFlight {
+  0%, 100% { translate: -7px 8px; rotate: -4deg; }
+  22% { translate: 19px -12px; rotate: 5deg; }
+  48% { translate: 4px -24px; rotate: -1deg; }
+  73% { translate: -18px -8px; rotate: -6deg; }
 }
-@keyframes springButterflyFloat {
-  0%, 100% { translate: -5px 7px; rotate: -2deg; }
-  35% { translate: 18px -13px; rotate: 4deg; }
-  70% { translate: -12px -4px; rotate: -3deg; }
+@keyframes springButterflyWingLeft {
+  from { transform: rotateY(-68deg) scaleX(.8); filter: brightness(.86); }
+  to { transform: rotateY(-3deg) scaleX(1); filter: brightness(1.06); }
+}
+@keyframes springButterflyWingRight {
+  from { transform: rotateY(68deg) scaleX(.8); filter: brightness(.86); }
+  to { transform: rotateY(3deg) scaleX(1); filter: brightness(1.06); }
 }
 @keyframes springBeeFlight {
   0%, 100% { translate: -5px 5px; rotate: -4deg; }
@@ -2432,19 +2578,31 @@ img { display: block; }
   .springCloud4 { left: 8vw; top: 37vh; width: 22vw; }
   .springCloud5 { left: 55vw; top: 33vh; width: 45vw; }
   .springCloud6 { left: 106vw; top: 27vh; width: 36vw; }
-  .springLovebirds { left: 73vw; top: 44vh; width: 35vw; }
-  .springButterflies { left: 62vw; top: 25vh; width: 28vw; }
+  .springBird { width: clamp(48px, 13vw, 76px); }
+  .springBird1,
+  .springBird4 { width: clamp(58px, 16vw, 92px); }
+  .springBird3,
+  .springBird5,
+  .springBird8 { width: clamp(40px, 11vw, 64px); }
+  .springButterfly { width: clamp(46px, 13vw, 72px); }
+  .springButterfly2,
+  .springButterfly5 { width: clamp(36px, 10vw, 58px); }
+  .springButterfly1 { left: 9vw; top: 37vh; }
+  .springButterfly2 { left: 34vw; top: 26vh; }
+  .springButterfly3 { left: 61vw; top: 44vh; }
+  .springButterfly4 { left: 82vw; top: 31vh; }
+  .springButterfly5 { left: 94vw; top: 51vh; }
   .springBee1 { left: 8vw; top: 57vh; width: 16vw; }
   .springBee2 { left: 43vw; top: 63vh; width: 13vw; }
   .springBee3 { left: 75vw; top: 54vh; width: 16vw; }
   .springBee4 { left: 96vw; top: 65vh; width: 12vw; }
   .springRabbit {
-    bottom: -1vh;
-    width: 45vw;
-    height: 49vh;
+    bottom: -4vh;
+    width: 37vw;
+    height: 42vh;
   }
-  .springRabbitLeft { left: 8vw; }
-  .springRabbitRight { left: 50vw; }
+  .springRabbitLeft { left: 12vw; }
+  .springRabbitRight { left: 56vw; }
   .compactCopy,
   .collectionHeading,
   .winterCopy { padding-top: 4vh; }
@@ -2549,7 +2707,7 @@ img { display: block; }
   .journeyViewport::after { display: none; }
   .movingCloudLayer,
   .introWind,
-  .springFlock { display: none; }
+  .springBird { display: none; }
   .boxSparkles { display: none; }
   .topbar {
     opacity: 1;
@@ -2562,6 +2720,7 @@ img { display: block; }
   .springFarHills,
   .springMidHills,
   .springAirActor,
+  .springButterfly,
   .springRabbit,
   .springNearMeadow,
   .nightStars,
@@ -2588,6 +2747,8 @@ img { display: block; }
     animation: none !important;
   }
   .springSkyBackdrop::before,
+  .springButterfly::before,
+  .springButterfly::after,
   .springBee::before,
   .springBee::after,
   .featureCard {
