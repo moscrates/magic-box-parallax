@@ -316,11 +316,16 @@ export default function Home() {
               src="/assets/spring-far-hills-v1.png"
               alt=""
             />
-            <img
-              className="springMidHills"
-              src="/assets/spring-mid-hills-v2.png"
-              alt=""
-            />
+            <div className="springDepthHills">
+              {Array.from({ length: 4 }, (_, index) => (
+                <img
+                  key={`spring-depth-${index}`}
+                  className={`springDepthLayer springDepthLayer${index + 1}`}
+                  src="/assets/spring-mid-hills-v2.png"
+                  alt=""
+                />
+              ))}
+            </div>
             <div className="springRabbits">
               <span className="springRabbit springRabbitLeft" />
               <span className="springRabbit springRabbitRight" />

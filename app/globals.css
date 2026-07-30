@@ -958,7 +958,7 @@ img { display: block; }
   transition: opacity .18s linear;
 }
 .springFarHills,
-.springMidHills,
+.springDepthLayer,
 .springNearMeadow {
   position: absolute;
   left: -6vw;
@@ -969,6 +969,12 @@ img { display: block; }
   object-position: center bottom;
   transform-origin: center bottom;
   will-change: transform;
+}
+.springDepthHills {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  filter: drop-shadow(0 -18px 30px rgba(103,45,95,.08));
 }
 .springFarHills {
   z-index: 6;
@@ -982,17 +988,71 @@ img { display: block; }
     )
     scale(1.025);
 }
-.springMidHills {
-  z-index: 8;
+.springDepthLayer {
   bottom: -26vh;
-  filter: drop-shadow(0 -18px 30px rgba(103,45,95,.08));
+  transform-origin: center bottom;
+}
+.springDepthLayer1 {
+  z-index: 1;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% 62%, 90% 58%, 80% 64%, 70% 59%, 60% 62%,
+    50% 58%, 40% 62%, 30% 59%, 20% 64%, 10% 57%, 0 59%
+  );
   transform:
     translate3d(
-      calc(var(--spring-p) * -88vw),
-      calc(var(--my) * -4px),
+      calc(var(--spring-p) * -58vw),
+      calc(var(--my) * -2.5px),
       0
     )
-    scale(1.035);
+    scale(1.025);
+}
+.springDepthLayer2 {
+  z-index: 2;
+  clip-path: polygon(
+    0 58%, 10% 56%, 20% 63%, 30% 58%, 40% 61%, 50% 57%,
+    60% 61%, 70% 58%, 80% 63%, 90% 57%, 100% 61%,
+    100% 73%, 90% 75%, 80% 71%, 70% 78%, 60% 72%, 50% 75%,
+    40% 70%, 30% 77%, 20% 71%, 10% 74%, 0 70%
+  );
+  transform:
+    translate3d(
+      calc(var(--spring-p) * -76vw),
+      calc(var(--my) * -3.5px),
+      0
+    )
+    scale(1.03);
+}
+.springDepthLayer3 {
+  z-index: 3;
+  clip-path: polygon(
+    0 69%, 10% 73%, 20% 70%, 30% 76%, 40% 69%, 50% 74%,
+    60% 71%, 70% 77%, 80% 70%, 90% 74%, 100% 72%,
+    100% 84%, 90% 81%, 80% 88%, 70% 80%, 60% 86%, 50% 82%,
+    40% 87%, 30% 80%, 20% 86%, 10% 78%, 0 82%
+  );
+  transform:
+    translate3d(
+      calc(var(--spring-p) * -96vw),
+      calc(var(--my) * -4.8px),
+      0
+    )
+    scale(1.037);
+}
+.springDepthLayer4 {
+  z-index: 4;
+  clip-path: polygon(
+    0 81%, 10% 77%, 20% 85%, 30% 79%, 40% 86%, 50% 81%,
+    60% 85%, 70% 79%, 80% 87%, 90% 80%, 100% 83%,
+    100% 100%, 0 100%
+  );
+  transform:
+    translate3d(
+      calc(var(--spring-p) * -118vw),
+      calc(var(--my) * -6.2px),
+      0
+    )
+    scale(1.045);
 }
 .springRabbits {
   position: absolute;
@@ -2564,13 +2624,13 @@ img { display: block; }
   .introCloud6 { left: 142vw; width: 34vw; }
   .springSkyBackdrop { background-position: 52% center; }
   .springFarHills,
-  .springMidHills,
+  .springDepthLayer,
   .springNearMeadow {
     left: -84vw;
     width: 268vw;
   }
   .springFarHills { bottom: -10vh; }
-  .springMidHills { bottom: -21vh; }
+  .springDepthLayer { bottom: -21vh; }
   .springNearMeadow { bottom: -18vh; }
   .springCloud1 { left: -10vw; top: 14vh; width: 33vw; }
   .springCloud2 { left: 34vw; top: 9vh; width: 42vw; }
@@ -2718,7 +2778,7 @@ img { display: block; }
   .springSkyBackdrop,
   .springCloud,
   .springFarHills,
-  .springMidHills,
+  .springDepthLayer,
   .springAirActor,
   .springButterfly,
   .springRabbit,
