@@ -1033,51 +1033,55 @@ img { display: block; }
 }
 .springDepthLayer {
   position: absolute;
-  left: -8vw;
-  width: 116vw;
+  left: -10vw;
+  width: 120vw;
   max-width: none;
   height: auto;
   object-fit: contain;
   object-position: center bottom;
   transform-origin: center bottom;
-  will-change: transform;
+  will-change: transform, filter, opacity;
 }
 .springDepthHills {
   position: absolute;
   z-index: 8;
   inset: 0;
-  filter: drop-shadow(0 -16px 26px rgba(103,45,95,.09));
+  filter: drop-shadow(0 -14px 22px rgba(76,38,92,.1));
 }
 .springDepthLayer {
   transform-origin: center bottom;
 }
 .springDepthLayer1 {
   z-index: 1;
-  bottom: -2vh;
-  filter: saturate(.82) brightness(.92);
+  bottom: -8vh;
+  opacity: .78;
+  filter: hue-rotate(14deg) saturate(.52) brightness(1.22) contrast(.9);
   transform:
     translate3d(
       calc(var(--spring-p) * -52vw),
       calc(var(--my) * -1.5px),
       0
     )
-    scale(1.015);
+    scale(1.01);
 }
 .springDepthLayer2 {
   z-index: 2;
-  bottom: -8vh;
-  filter: saturate(.93) brightness(.98);
+  bottom: -12vh;
+  opacity: .9;
+  filter: hue-rotate(-9deg) saturate(.7) brightness(1.08) contrast(.94);
   transform:
     translate3d(
       calc(var(--spring-p) * -138vw),
       calc(var(--my) * -3px),
       0
     )
-    scale(1.025);
+    scale(1.02);
 }
 .springDepthLayer3 {
   z-index: 4;
-  bottom: -15vh;
+  bottom: -18vh;
+  opacity: .97;
+  filter: hue-rotate(7deg) saturate(.9) brightness(.91) contrast(1.02);
   transform:
     translate3d(
       calc(var(--spring-p) * -248vw),
@@ -1088,7 +1092,8 @@ img { display: block; }
 }
 .springDepthLayer4 {
   z-index: 6;
-  bottom: -23vh;
+  bottom: -24vh;
+  filter: hue-rotate(16deg) saturate(1.08) brightness(.73) contrast(1.08);
   transform:
     translate3d(
       calc(var(--spring-p) * -410vw),
@@ -2710,10 +2715,10 @@ img { display: block; }
     left: -84vw;
     width: 268vw;
   }
-  .springDepthLayer1 { bottom: -1vh; }
-  .springDepthLayer2 { bottom: -8vh; }
-  .springDepthLayer3 { bottom: -16vh; }
-  .springDepthLayer4 { bottom: -25vh; }
+  .springDepthLayer1 { bottom: -9vh; }
+  .springDepthLayer2 { bottom: -14vh; }
+  .springDepthLayer3 { bottom: -21vh; }
+  .springDepthLayer4 { bottom: -28vh; }
   .springCloud1 { left: -10vw; top: 14vh; width: 33vw; }
   .springCloud2 { left: 34vw; top: 9vh; width: 42vw; }
   .springCloud3 { left: 82vw; top: 19vh; width: 34vw; }
