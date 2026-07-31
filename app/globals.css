@@ -1137,7 +1137,7 @@ img { display: block; }
 .rabbitPairLeft,
 .rabbitPairRight {
   z-index: 5;
-  bottom: -7vh;
+  bottom: -1vh;
   width: clamp(92px, 9vw, 180px);
 }
 .rabbitPairLeft { left: 41vw; }
