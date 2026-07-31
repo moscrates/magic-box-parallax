@@ -225,7 +225,7 @@ img { display: block; }
   --intro-enter-x: 10vw;
   --intro-enter-y: 13vh;
   --intro-delay: .82s;
-  z-index: 7;
+  z-index: 10;
 }
 .introPanoramaClouds {
   --intro-scroll-x: calc(var(--p) * -174vw);
@@ -234,7 +234,7 @@ img { display: block; }
   --intro-enter-x: 18vw;
   --intro-enter-y: 16vh;
   --intro-delay: 1.04s;
-  z-index: 10;
+  z-index: 7;
 }
 .sunGlow {
   position: absolute;
