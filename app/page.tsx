@@ -213,11 +213,6 @@ export default function Home() {
               alt=""
             />
             <img
-              className="introPanoramaLayer introHorizonTerrain"
-              src="/assets/intro-horizon-terrain-v3.png"
-              alt=""
-            />
-            <img
               className="introPanoramaMoon"
               src="/assets/intro-panorama-moon-cutout-v2.png"
               alt=""
@@ -228,8 +223,8 @@ export default function Home() {
               alt=""
             />
             <img
-              className="introPanoramaLayer introIslandTerrain"
-              src="/assets/intro-island-terrain-v3.png"
+              className="introPanoramaLayer introEarthUnified"
+              src="/assets/intro-earth-unified-v4.png"
               alt=""
             />
             <img
