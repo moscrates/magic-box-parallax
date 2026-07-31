@@ -218,13 +218,8 @@ export default function Home() {
               alt=""
             />
             <img
-              className="introPanoramaLayer introIslandClouds"
-              src="/assets/intro-island-clouds-lowered-v4.png"
-              alt=""
-            />
-            <img
               className="introPanoramaLayer introEarthUnified"
-              src="/assets/intro-earth-unified-v6.png"
+              src="/assets/intro-earth-cloud-unified-v7.png"
               alt=""
             />
             <img

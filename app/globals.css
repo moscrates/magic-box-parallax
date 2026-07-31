@@ -218,15 +218,6 @@ img { display: block; }
     );
   will-change: transform, opacity;
 }
-.introIslandClouds {
-  --intro-scroll-x: calc(var(--p) * -98vw);
-  --intro-pointer-y: calc(var(--my) * -3.5px);
-  --intro-scale: 1.005;
-  --intro-enter-x: 8vw;
-  --intro-enter-y: 12vh;
-  --intro-delay: .78s;
-  z-index: 8;
-}
 .introEarthUnified {
   --intro-scroll-x: calc(var(--p) * -112vw);
   --intro-pointer-y: calc(var(--my) * -4.5px);
@@ -1307,7 +1298,6 @@ img { display: block; }
   animation: introSkyIn 1s .12s cubic-bezier(.2,.72,.2,1) both;
 }
 .journey.is-ready .introHorizonClouds,
-.journey.is-ready .introIslandClouds,
 .journey.is-ready .introEarthUnified,
 .journey.is-ready .introPanoramaClouds {
   animation:
