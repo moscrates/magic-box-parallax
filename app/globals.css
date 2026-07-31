@@ -168,15 +168,15 @@ img { display: block; }
 .introPanoramaLayer {
   --intro-scroll-x: 0px;
   --intro-pointer-y: 0px;
-  --intro-scale: 1.025;
+  --intro-scale: 1;
   --intro-enter-x: 5vw;
   --intro-enter-y: 8vh;
   --intro-delay: .35s;
   position: absolute;
-  left: -2vw;
-  top: -2vh;
-  width: 104vw;
-  height: 104vh;
+  left: -1vw;
+  top: -1vh;
+  width: 102vw;
+  height: 102vh;
   max-width: none;
   object-fit: cover;
   opacity: var(--s0);
@@ -189,23 +189,24 @@ img { display: block; }
 .introPanoramaSky {
   --intro-scroll-x: calc(var(--p) * -8vw);
   --intro-pointer-y: calc(var(--my) * -1px);
-  --intro-scale: 1.035;
+  --intro-scale: 1.012;
   z-index: 1;
 }
 .introPanoramaFar {
   --intro-scroll-x: calc(var(--p) * -44vw);
   --intro-pointer-y: calc(var(--my) * -2px);
+  --intro-scale: 1.005;
   --intro-enter-x: -4vw;
   --intro-enter-y: 10vh;
   --intro-delay: .58s;
-  z-index: 6;
+  z-index: 2;
 }
 .introPanoramaMoon {
   position: absolute;
-  z-index: 5;
-  right: -2vw;
-  top: 6vh;
-  width: clamp(250px, 30vw, 590px);
+  z-index: 4;
+  right: .5vw;
+  top: 8.5vh;
+  width: clamp(220px, 21vw, 420px);
   max-width: none;
   opacity: var(--s0);
   filter: drop-shadow(0 0 42px rgba(255,211,192,.38));
@@ -220,18 +221,20 @@ img { display: block; }
 .introPanoramaJourney {
   --intro-scroll-x: calc(var(--p) * -112vw);
   --intro-pointer-y: calc(var(--my) * -4px);
+  --intro-scale: 1.005;
   --intro-enter-x: 10vw;
   --intro-enter-y: 13vh;
   --intro-delay: .82s;
-  z-index: 9;
+  z-index: 7;
 }
 .introPanoramaClouds {
   --intro-scroll-x: calc(var(--p) * -174vw);
   --intro-pointer-y: calc(var(--my) * -7px);
+  --intro-scale: 1.005;
   --intro-enter-x: 18vw;
   --intro-enter-y: 16vh;
   --intro-delay: 1.04s;
-  z-index: 13;
+  z-index: 10;
 }
 .sunGlow {
   position: absolute;
@@ -1698,8 +1701,8 @@ img { display: block; }
   position: absolute;
   z-index: 3;
   left: 8%;
-  top: 53%;
-  width: min(460px, 31vw);
+  top: 59%;
+  width: min(400px, 26vw);
   transform: translateY(-50%);
   filter:
     drop-shadow(0 42px 30px rgba(27,6,34,.3))
