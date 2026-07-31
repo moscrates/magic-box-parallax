@@ -227,13 +227,22 @@ img { display: block; }
     );
   will-change: transform, opacity;
 }
-.introPanoramaJourney {
-  --intro-scroll-x: calc(var(--p) * -112vw);
-  --intro-pointer-y: calc(var(--my) * -4px);
+.introIslandClouds {
+  --intro-scroll-x: calc(var(--p) * -98vw);
+  --intro-pointer-y: calc(var(--my) * -3.5px);
   --intro-scale: 1.005;
-  --intro-enter-x: 10vw;
-  --intro-enter-y: 13vh;
-  --intro-delay: .82s;
+  --intro-enter-x: 8vw;
+  --intro-enter-y: 12vh;
+  --intro-delay: .78s;
+  z-index: 8;
+}
+.introIslandTerrain {
+  --intro-scroll-x: calc(var(--p) * -122vw);
+  --intro-pointer-y: calc(var(--my) * -4.5px);
+  --intro-scale: 1.005;
+  --intro-enter-x: 11vw;
+  --intro-enter-y: 14vh;
+  --intro-delay: .88s;
   z-index: 10;
 }
 .introPanoramaClouds {
@@ -1308,7 +1317,8 @@ img { display: block; }
 }
 .journey.is-ready .introHorizonClouds,
 .journey.is-ready .introHorizonTerrain,
-.journey.is-ready .introPanoramaJourney,
+.journey.is-ready .introIslandClouds,
+.journey.is-ready .introIslandTerrain,
 .journey.is-ready .introPanoramaClouds {
   animation:
     introLandscapeIn
