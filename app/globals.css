@@ -192,14 +192,23 @@ img { display: block; }
   --intro-scale: 1.012;
   z-index: 1;
 }
-.introPanoramaFar {
-  --intro-scroll-x: calc(var(--p) * -44vw);
-  --intro-pointer-y: calc(var(--my) * -2px);
+.introHorizonClouds {
+  --intro-scroll-x: calc(var(--p) * -30vw);
+  --intro-pointer-y: calc(var(--my) * -1.5px);
   --intro-scale: 1.005;
-  --intro-enter-x: -4vw;
-  --intro-enter-y: 10vh;
-  --intro-delay: .58s;
+  --intro-enter-x: -2vw;
+  --intro-enter-y: 7vh;
+  --intro-delay: .5s;
   z-index: 2;
+}
+.introHorizonTerrain {
+  --intro-scroll-x: calc(var(--p) * -54vw);
+  --intro-pointer-y: calc(var(--my) * -2.5px);
+  --intro-scale: 1.005;
+  --intro-enter-x: -5vw;
+  --intro-enter-y: 11vh;
+  --intro-delay: .66s;
+  z-index: 3;
 }
 .introPanoramaMoon {
   position: absolute;
@@ -1297,7 +1306,8 @@ img { display: block; }
 .journey.is-ready .introPanoramaSky {
   animation: introSkyIn 1s .12s cubic-bezier(.2,.72,.2,1) both;
 }
-.journey.is-ready .introPanoramaFar,
+.journey.is-ready .introHorizonClouds,
+.journey.is-ready .introHorizonTerrain,
 .journey.is-ready .introPanoramaJourney,
 .journey.is-ready .introPanoramaClouds {
   animation:
