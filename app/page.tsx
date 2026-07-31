@@ -224,7 +224,7 @@ export default function Home() {
             />
             <img
               className="introPanoramaLayer introEarthUnified"
-              src="/assets/intro-earth-unified-v5.png"
+              src="/assets/intro-earth-unified-v6.png"
               alt=""
             />
             <img
