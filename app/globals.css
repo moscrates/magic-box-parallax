@@ -297,7 +297,7 @@ img { display: block; }
   z-index: 7;
 }
 .introPanoramaClouds[data-layer="CAPA_06_NUBES_ISLA"] {
-  top: 7vh;
+  top: 15vh;
 }
 .sunGlow {
   position: absolute;
