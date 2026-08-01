@@ -41,8 +41,25 @@ img { display: block; }
   --s3: 0;
   --s4: 0;
   --s5: 0;
+  --intro-spring: 0;
+  --intro-sky-alpha: 1;
+  --intro-stars-alpha: 1;
+  --intro-horizon-alpha: 1;
+  --intro-moon-alpha: 1;
+  --intro-cloud-alpha: 1;
+  --intro-earth-alpha: 1;
+  --intro-moving-alpha: 1;
+  --spring-sky-alpha: 0;
+  --spring-cloud-alpha: 0;
+  --spring-far: 0;
+  --spring-rear: 0;
+  --spring-mid: 0;
+  --spring-front: 0;
+  --spring-bird-alpha: 0;
+  --spring-life-alpha: 0;
+  --box-alpha: 1;
   --ui-accent: #fff7e9;
-  height: 860svh;
+  height: 1280svh;
   background: var(--deep);
 }
 .journey[data-scene="1"] { --ui-accent: #ffe4b7; }
@@ -166,6 +183,7 @@ img { display: block; }
   pointer-events: none;
 }
 .introPanoramaLayer {
+  --intro-opacity: var(--s0);
   --intro-scroll-x: 0px;
   --intro-pointer-y: 0px;
   --intro-scale: 1;
@@ -179,7 +197,7 @@ img { display: block; }
   height: 102vh;
   max-width: none;
   object-fit: cover;
-  opacity: var(--s0);
+  opacity: var(--intro-opacity);
   transform:
     translate3d(var(--intro-scroll-x), var(--intro-pointer-y), 0)
     scale(var(--intro-scale));
@@ -187,6 +205,7 @@ img { display: block; }
   will-change: transform, opacity;
 }
 .introPanoramaSky {
+  --intro-opacity: var(--intro-sky-alpha);
   --intro-scroll-x: calc(var(--p) * -8vw);
   --intro-pointer-y: calc(var(--my) * -1px);
   --intro-scale: 1.012;
@@ -197,7 +216,7 @@ img { display: block; }
   z-index: 2;
   inset: 0;
   overflow: hidden;
-  opacity: var(--s0);
+  opacity: var(--intro-stars-alpha);
   transform: translate3d(calc(var(--p) * -11vw), calc(var(--my) * -1.25px), 0);
   will-change: transform, opacity;
 }
@@ -235,6 +254,7 @@ img { display: block; }
   background: linear-gradient(180deg, transparent, rgba(255,250,224,.95), transparent);
 }
 .introHorizonClouds {
+  --intro-opacity: var(--intro-horizon-alpha);
   --intro-scroll-x: calc(var(--p) * -30vw);
   --intro-pointer-y: calc(var(--my) * -1.5px);
   --intro-scale: 1.005;
@@ -268,7 +288,7 @@ img { display: block; }
   top: 8.5vh;
   width: clamp(220px, 21vw, 420px);
   max-width: none;
-  opacity: var(--s0);
+  opacity: var(--intro-moon-alpha);
   filter: drop-shadow(0 0 42px rgba(255,211,192,.38));
   transform:
     translate3d(
@@ -279,6 +299,7 @@ img { display: block; }
   will-change: transform, opacity;
 }
 .introEarthUnified {
+  --intro-opacity: var(--intro-earth-alpha);
   --intro-scroll-x: calc(var(--p) * -112vw);
   --intro-pointer-y: calc(var(--my) * -4.5px);
   --intro-scale: 1.005;
@@ -288,6 +309,7 @@ img { display: block; }
   z-index: 10;
 }
 .introPanoramaClouds {
+  --intro-opacity: var(--intro-cloud-alpha);
   --intro-scroll-x: calc(var(--p) * -174vw);
   --intro-pointer-y: calc(var(--my) * -7px);
   --intro-scale: 1.005;
@@ -710,7 +732,7 @@ img { display: block; }
   position: absolute;
   z-index: 1;
   inset: -3%;
-  opacity: var(--s1);
+  opacity: var(--spring-sky-alpha);
   pointer-events: none;
   background: url("/assets/spring-sky-v1.png") center / cover no-repeat;
   transform:
@@ -731,7 +753,7 @@ img { display: block; }
   top: -16%;
   width: 74%;
   height: 108%;
-  opacity: calc(var(--s1) * .38);
+  opacity: calc(var(--spring-sky-alpha) * .38);
   background: repeating-conic-gradient(
     from 82deg at 18% 18%,
     rgba(255,252,220,.36) 0deg 5deg,
@@ -753,7 +775,7 @@ img { display: block; }
   position: absolute;
   z-index: 5;
   inset: 0;
-  opacity: var(--s1);
+  opacity: var(--spring-cloud-alpha);
   overflow: hidden;
   pointer-events: none;
   transition: opacity .18s linear;
@@ -834,7 +856,7 @@ img { display: block; }
   z-index: 14;
   inset: 0;
   overflow: hidden;
-  opacity: var(--s1);
+  opacity: 1;
   pointer-events: none;
   transition: opacity .18s linear;
 }
@@ -858,6 +880,10 @@ img { display: block; }
   opacity: 0;
   animation: springBirdCrossRight 52s linear infinite;
   will-change: translate, opacity;
+}
+.springButterfly,
+.springBee {
+  opacity: var(--spring-life-alpha);
 }
 .springBird::before {
   content: "";
@@ -1092,7 +1118,7 @@ img { display: block; }
   position: absolute;
   z-index: 6;
   inset: 0;
-  opacity: var(--s1);
+  opacity: 1;
   overflow: hidden;
   pointer-events: none;
   transition: opacity .18s linear;
@@ -1120,7 +1146,7 @@ img { display: block; }
 .springDepthLayer1 {
   z-index: 1;
   bottom: -8vh;
-  opacity: .88;
+  opacity: calc(var(--spring-far) * .88);
   filter: saturate(.84) brightness(1.06) contrast(.94);
   transform:
     translate3d(
@@ -1133,7 +1159,7 @@ img { display: block; }
 .springDepthLayer2 {
   z-index: 2;
   bottom: -12vh;
-  opacity: .95;
+  opacity: calc(var(--spring-rear) * .95);
   filter: saturate(.9) brightness(1.02) contrast(.97);
   transform:
     translate3d(
@@ -1146,7 +1172,7 @@ img { display: block; }
 .springDepthLayer3 {
   z-index: 4;
   bottom: -18vh;
-  opacity: .98;
+  opacity: calc(var(--spring-mid) * .98);
   filter: saturate(.94) brightness(.97) contrast(1.01);
   transform:
     translate3d(
@@ -1159,6 +1185,7 @@ img { display: block; }
 .springDepthLayer4 {
   z-index: 6;
   bottom: -24vh;
+  opacity: var(--spring-front);
   filter: saturate(.92) brightness(.88) contrast(1.05);
   transform:
     translate3d(
@@ -1222,7 +1249,7 @@ img { display: block; }
 }
 .movingCloudLayer,
 .introWind {
-  --ambient-opacity: var(--s0);
+  --ambient-opacity: var(--intro-moving-alpha);
   position: absolute;
   z-index: 14;
   inset: 0;
@@ -1685,6 +1712,9 @@ img { display: block; }
 .storyRail > .panel > * {
   opacity: var(--copy-alpha);
   transition: opacity .12s linear;
+}
+.storyRail > .panelHero > .heroProduct {
+  opacity: var(--box-alpha);
 }
 .panelCopy { position: relative; z-index: 8; }
 .kicker {
@@ -2465,7 +2495,7 @@ img { display: block; }
 @keyframes revealJourney { to { opacity: 0; } }
 @keyframes introSkyIn {
   from { opacity: 0; filter: saturate(.65) brightness(.72) blur(10px); }
-  to { opacity: var(--s0); filter: saturate(1) brightness(1) blur(0); }
+  to { opacity: var(--intro-sky-alpha); filter: saturate(1) brightness(1) blur(0); }
 }
 @keyframes introLightIn {
   from { opacity: 0; transform: scale(.35); }
@@ -2507,7 +2537,7 @@ img { display: block; }
     filter: blur(9px);
   }
   to {
-    opacity: var(--s0);
+    opacity: var(--intro-moon-alpha);
     transform:
       translate3d(calc(var(--p) * -30vw), calc(var(--my) * -2px), 0)
       scale(1);
@@ -2526,7 +2556,7 @@ img { display: block; }
       scale(.94);
   }
   to {
-    opacity: var(--s0);
+    opacity: var(--intro-opacity);
     transform:
       translate3d(var(--intro-scroll-x), var(--intro-pointer-y), 0)
       scale(var(--intro-scale));
@@ -2610,7 +2640,7 @@ img { display: block; }
     filter: blur(8px);
   }
   to {
-    opacity: var(--copy-alpha);
+    opacity: var(--box-alpha);
     transform: translate3d(0, 0, 0) scale(1) rotate(0);
     filter: blur(0);
   }
@@ -2675,18 +2705,18 @@ img { display: block; }
 }
 @keyframes springBirdCrossRight {
   0% { opacity: 0; translate: 0 1vh; }
-  7% { opacity: .9; }
+  7% { opacity: calc(var(--spring-bird-alpha) * .9); }
   30% { translate: 38vw -1.5vh; }
   58% { translate: 77vw 1.2vh; }
-  91% { opacity: .82; }
+  91% { opacity: calc(var(--spring-bird-alpha) * .82); }
   100% { opacity: 0; translate: 126vw -2vh; }
 }
 @keyframes springBirdCrossLeft {
   0% { opacity: 0; translate: 0 0; }
-  7% { opacity: .88; }
+  7% { opacity: calc(var(--spring-bird-alpha) * .88); }
   32% { translate: -39vw -1vh; }
   61% { translate: -81vw 1.4vh; }
-  91% { opacity: .78; }
+  91% { opacity: calc(var(--spring-bird-alpha) * .78); }
   100% { opacity: 0; translate: -127vw -2.3vh; }
 }
 @keyframes springButterflyFlight {
@@ -2839,7 +2869,7 @@ img { display: block; }
 }
 
 @media (max-width: 780px) {
-  .journey { height: 680svh; }
+  .journey { height: 1080svh; }
   .journeyViewport { min-height: 680px; max-height: none; }
   .topbar { height: 82px; }
   .topbar > p { display: none; }

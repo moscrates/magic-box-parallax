@@ -67,24 +67,54 @@ const ridgeLeaves = Array.from({ length: 38 }, (_, index) => ({
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
+const smoothRange = (value: number, start: number, end: number) => {
+  const ranged = clampRange(value, start, end);
+  return ranged * ranged * (3 - 2 * ranged);
+};
+
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
+  const segmentWeights = [4, 1, 1, 1, 1];
+  const totalWeight = segmentWeights.reduce((total, weight) => total + weight, 0);
+
   if (rawProgress >= 1) {
     return {
       progress: 1,
       storyProgress: 1,
       travelIntensity: 0,
       holding: true,
+      segment: segmentCount - 1,
+      local: 1,
+      routeProgress: 1,
     };
   }
 
-  const scaled = rawProgress * segmentCount;
-  const segment = Math.min(segmentCount - 1, Math.floor(scaled));
-  const local = scaled - segment;
-  const travelShare = 0.68;
+  const weightedPosition = rawProgress * totalWeight;
+  let segment = 0;
+  let segmentStart = 0;
+
+  while (
+    segment < segmentCount - 1 &&
+    weightedPosition >= segmentStart + segmentWeights[segment]
+  ) {
+    segmentStart += segmentWeights[segment];
+    segment += 1;
+  }
+
+  const local = Math.min(
+    Math.max(
+      (weightedPosition - segmentStart) / segmentWeights[segment],
+      0,
+    ),
+    1,
+  );
+  const travelShare = segment === 0 ? 0.82 : 0.68;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
-  const storyTravel = clampRange(local, 0.18, 0.61);
+  const storyTravel =
+    segment === 0
+      ? clampRange(local, 0.68, 0.92)
+      : clampRange(local, 0.18, 0.61);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
 
@@ -93,6 +123,9 @@ const chapterProgress = (rawProgress: number) => {
     storyProgress: (segment + easedStory) / segmentCount,
     travelIntensity: holding ? 0 : Math.sin(routeTravel * Math.PI),
     holding,
+    segment,
+    local,
+    routeProgress: easedRoute,
   };
 };
 
@@ -151,6 +184,50 @@ export default function Home() {
         const moon = clampRange(progress, 0.82, 1);
         const scene = Math.min(5, Math.max(0, Math.round(storyProgress * 5)));
         const scenePosition = progress * 5;
+        const introSpring = mapped.segment === 0 ? mapped.routeProgress : 1;
+        const sceneWeights = chapters.map((_, index) =>
+          Math.max(0, 1 - Math.abs(scenePosition - index)),
+        );
+
+        if (mapped.segment === 0) {
+          sceneWeights[0] = 1 - smoothRange(introSpring, 0.3, 0.94);
+          sceneWeights[1] = smoothRange(introSpring, 0.08, 0.88);
+        }
+
+        const springSceneWeight = sceneWeights[1];
+        const springFar =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.1, 0.32)
+            : springSceneWeight;
+        const springRear =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.24, 0.5)
+            : springSceneWeight;
+        const springMid =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.42, 0.7)
+            : springSceneWeight;
+        const springFront =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.62, 0.9)
+            : springSceneWeight;
+        const springSkyAlpha =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.12, 0.74)
+            : springSceneWeight;
+        const springCloudAlpha =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.3, 0.82)
+            : springSceneWeight;
+        const springBirdAlpha =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.52, 0.8)
+            : springSceneWeight;
+        const springLifeAlpha =
+          mapped.segment === 0
+            ? smoothRange(introSpring, 0.7, 0.94)
+            : springSceneWeight;
+        const boxAlpha = 1 - smoothRange(introSpring, 0.76, 0.98);
 
         journey.style.setProperty("--raw-p", rawProgress.toFixed(4));
         journey.style.setProperty("--p", progress.toFixed(4));
@@ -163,9 +240,49 @@ export default function Home() {
         journey.style.setProperty("--night", night.toFixed(4));
         journey.style.setProperty("--moon", moon.toFixed(4));
         journey.style.setProperty("--spring-p", (progress - 0.2).toFixed(4));
+        journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
+        journey.style.setProperty(
+          "--intro-sky-alpha",
+          (1 - smoothRange(introSpring, 0.42, 0.98)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-stars-alpha",
+          (1 - smoothRange(introSpring, 0.1, 0.5)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-horizon-alpha",
+          (1 - smoothRange(introSpring, 0.22, 0.72)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-moon-alpha",
+          (1 - smoothRange(introSpring, 0.28, 0.78)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-cloud-alpha",
+          (1 - smoothRange(introSpring, 0.4, 0.86)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-earth-alpha",
+          (1 - smoothRange(introSpring, 0.54, 0.98)).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-moving-alpha",
+          (1 - smoothRange(introSpring, 0.38, 0.88)).toFixed(4),
+        );
+        journey.style.setProperty("--spring-sky-alpha", springSkyAlpha.toFixed(4));
+        journey.style.setProperty(
+          "--spring-cloud-alpha",
+          springCloudAlpha.toFixed(4),
+        );
+        journey.style.setProperty("--spring-far", springFar.toFixed(4));
+        journey.style.setProperty("--spring-rear", springRear.toFixed(4));
+        journey.style.setProperty("--spring-mid", springMid.toFixed(4));
+        journey.style.setProperty("--spring-front", springFront.toFixed(4));
+        journey.style.setProperty("--spring-bird-alpha", springBirdAlpha.toFixed(4));
+        journey.style.setProperty("--spring-life-alpha", springLifeAlpha.toFixed(4));
+        journey.style.setProperty("--box-alpha", boxAlpha.toFixed(4));
         chapters.forEach((_, index) => {
-          const weight = Math.max(0, 1 - Math.abs(scenePosition - index));
-          journey.style.setProperty(`--s${index}`, weight.toFixed(4));
+          journey.style.setProperty(`--s${index}`, sceneWeights[index].toFixed(4));
         });
         journey.dataset.scene = String(scene);
         journey.dataset.hold = String(mapped.holding);
