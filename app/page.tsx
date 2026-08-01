@@ -42,6 +42,14 @@ const windTrails = Array.from({ length: 20 }, (_, index) => ({
   opacity: 0.34 + (index % 4) * 0.1,
 }));
 
+const introStarGlints = Array.from({ length: 22 }, (_, index) => ({
+  left: 49 + ((index * 31) % 48),
+  top: 4 + ((index * 23) % 52),
+  size: 3 + (index % 6) * 1.25,
+  delay: -((index * 0.73) % 7.2),
+  duration: 3.4 + (index % 7) * 0.62,
+}));
+
 const ridgeBlossoms = Array.from({ length: 54 }, (_, index) => ({
   left: (index * 137) % 690,
   bottom: 8 + ((index * 47) % 68),
@@ -207,6 +215,20 @@ export default function Home() {
               src="/assets/intro-panorama-sky-v2.png"
               alt=""
             />
+            <div className="introStarGlints">
+              {introStarGlints.map((star, index) => (
+                <i
+                  key={`intro-star-${index}`}
+                  style={{
+                    "--star-x": `${star.left}%`,
+                    "--star-y": `${star.top}%`,
+                    "--star-size": `${star.size}px`,
+                    "--star-delay": `${star.delay}s`,
+                    "--star-duration": `${star.duration}s`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
             <img
               className="introPanoramaLayer introHorizonClouds"
               src="/assets/intro-horizon-clouds-v3.png"

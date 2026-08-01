@@ -192,6 +192,48 @@ img { display: block; }
   --intro-scale: 1.012;
   z-index: 1;
 }
+.introStarGlints {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--s0);
+  transform: translate3d(calc(var(--p) * -11vw), calc(var(--my) * -1.25px), 0);
+  will-change: transform, opacity;
+}
+.introStarGlints i {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: #fff8d8;
+  box-shadow:
+    0 0 5px rgba(255,244,191,.95),
+    0 0 13px rgba(255,198,153,.72),
+    0 0 28px rgba(255,164,181,.42);
+  animation: introStarTwinkle var(--star-duration) var(--star-delay) ease-in-out infinite;
+}
+.introStarGlints i::before,
+.introStarGlints i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255,250,224,.95), transparent);
+  transform: translate(-50%, -50%);
+}
+.introStarGlints i::before {
+  width: calc(var(--star-size) * 5.2);
+  height: 1px;
+}
+.introStarGlints i::after {
+  width: 1px;
+  height: calc(var(--star-size) * 5.2);
+  background: linear-gradient(180deg, transparent, rgba(255,250,224,.95), transparent);
+}
 .introHorizonClouds {
   --intro-scroll-x: calc(var(--p) * -30vw);
   --intro-pointer-y: calc(var(--my) * -1.5px);
@@ -200,6 +242,24 @@ img { display: block; }
   --intro-enter-y: 7vh;
   --intro-delay: .5s;
   z-index: 2;
+}
+
+@keyframes introStarTwinkle {
+  0%, 68%, 100% {
+    opacity: .2;
+    transform: scale(.55) rotate(0deg);
+    filter: brightness(.8);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(1.55) rotate(12deg);
+    filter: brightness(1.45);
+  }
+  80% {
+    opacity: .42;
+    transform: scale(.82) rotate(18deg);
+    filter: brightness(1);
+  }
 }
 .introPanoramaMoon {
   position: absolute;
@@ -3033,6 +3093,7 @@ img { display: block; }
     animation: none !important;
   }
   .nightStars img,
+  .introStarGlints i,
   .heroProduct > img,
   .heroInstruction i,
   .sunOrb i,
