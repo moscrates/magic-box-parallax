@@ -294,6 +294,7 @@ img { display: block; }
   --intro-enter-x: 18vw;
   --intro-enter-y: 16vh;
   --intro-delay: 1.04s;
+  top: 3vh;
   z-index: 7;
 }
 .sunGlow {
