@@ -231,6 +231,7 @@ export default function Home() {
             </div>
             <img
               className="introPanoramaLayer introHorizonClouds"
+              data-layer="CAPA_04_NUBES_HORIZONTE"
               src="/assets/intro-horizon-clouds-v3.png"
               alt=""
             />
@@ -246,6 +247,7 @@ export default function Home() {
             />
             <img
               className="introPanoramaLayer introPanoramaClouds"
+              data-layer="CAPA_06_NUBES_ISLA"
               src="/assets/intro-panorama-clouds-v2.png"
               alt=""
             />
