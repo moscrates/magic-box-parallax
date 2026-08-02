@@ -50,6 +50,25 @@ const introStarGlints = Array.from({ length: 22 }, (_, index) => ({
   duration: 3.4 + (index % 7) * 0.62,
 }));
 
+const transitionClouds = Array.from({ length: 14 }, (_, index) => ({
+  top: 5 + ((index * 17) % 38),
+  start: 112 + index * 27,
+  distance: -(500 + (index % 5) * 58),
+  size: 8 + (index % 5) * 2.4,
+  rise: -5 + (index % 4) * 3.5,
+  rotate: -3 + (index % 5) * 1.5,
+  sprite: (index % 6) + 1,
+  spring: index >= 8,
+}));
+
+const timeSparks = Array.from({ length: 28 }, (_, index) => ({
+  top: 6 + ((index * 29) % 52),
+  start: 104 + index * 15,
+  distance: -(360 + (index % 7) * 54),
+  width: 34 + (index % 6) * 18,
+  delay: -((index * 0.19) % 2.6),
+}));
+
 const ridgeBlossoms = Array.from({ length: 54 }, (_, index) => ({
   left: (index * 137) % 690,
   bottom: 8 + ((index * 47) % 68),
@@ -74,7 +93,7 @@ const smoothRange = (value: number, start: number, end: number) => {
 
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
-  const segmentWeights = [4, 1, 1, 1, 1];
+  const segmentWeights = [5, 1, 1, 1, 1];
   const totalWeight = segmentWeights.reduce((total, weight) => total + weight, 0);
 
   if (rawProgress >= 1) {
@@ -108,12 +127,12 @@ const chapterProgress = (rawProgress: number) => {
     ),
     1,
   );
-  const travelShare = segment === 0 ? 0.82 : 0.68;
+  const travelShare = segment === 0 ? 0.88 : 0.68;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
   const storyTravel =
     segment === 0
-      ? clampRange(local, 0.68, 0.92)
+      ? clampRange(local, 0.78, 0.95)
       : clampRange(local, 0.18, 0.61);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
@@ -190,44 +209,57 @@ export default function Home() {
         );
 
         if (mapped.segment === 0) {
-          sceneWeights[0] = 1 - smoothRange(introSpring, 0.3, 0.94);
-          sceneWeights[1] = smoothRange(introSpring, 0.08, 0.88);
+          sceneWeights[0] = 1 - smoothRange(introSpring, 0.38, 0.96);
+          sceneWeights[1] = smoothRange(introSpring, 0.34, 0.94);
         }
 
         const springSceneWeight = sceneWeights[1];
         const springFar =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.1, 0.32)
+            ? smoothRange(introSpring, 0.48, 0.64)
             : springSceneWeight;
         const springRear =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.24, 0.5)
+            ? smoothRange(introSpring, 0.59, 0.73)
             : springSceneWeight;
         const springMid =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.42, 0.7)
+            ? smoothRange(introSpring, 0.69, 0.83)
             : springSceneWeight;
         const springFront =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.62, 0.9)
+            ? smoothRange(introSpring, 0.79, 0.92)
             : springSceneWeight;
         const springSkyAlpha =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.12, 0.74)
+            ? smoothRange(introSpring, 0.34, 0.84)
             : springSceneWeight;
         const springCloudAlpha =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.3, 0.82)
+            ? smoothRange(introSpring, 0.58, 0.9)
             : springSceneWeight;
         const springBirdAlpha =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.52, 0.8)
+            ? smoothRange(introSpring, 0.84, 0.96)
             : springSceneWeight;
         const springLifeAlpha =
           mapped.segment === 0
-            ? smoothRange(introSpring, 0.7, 0.94)
+            ? smoothRange(introSpring, 0.9, 0.99)
             : springSceneWeight;
-        const boxAlpha = 1 - smoothRange(introSpring, 0.76, 0.98);
+        const introCopyExit = smoothRange(introSpring, 0.02, 0.14);
+        const boxExit = smoothRange(introSpring, 0.14, 0.38);
+        const earthExit = smoothRange(introSpring, 0.22, 0.48);
+        const horizonExit = smoothRange(introSpring, 0.36, 0.62);
+        const islandCloudExit = smoothRange(introSpring, 0.44, 0.7);
+        const moonExit = smoothRange(introSpring, 0.28, 0.58);
+        const starExit = smoothRange(introSpring, 0.2, 0.74);
+        const transitionCloudAlpha =
+          smoothRange(introSpring, 0.07, 0.16) *
+          (1 - smoothRange(introSpring, 0.84, 0.96));
+        const timeSparkAlpha =
+          smoothRange(introSpring, 0.2, 0.3) *
+          (1 - smoothRange(introSpring, 0.76, 0.91));
+        const boxAlpha = 1 - smoothRange(introSpring, 0.31, 0.41);
 
         journey.style.setProperty("--raw-p", rawProgress.toFixed(4));
         journey.style.setProperty("--p", progress.toFixed(4));
@@ -242,32 +274,80 @@ export default function Home() {
         journey.style.setProperty("--spring-p", (progress - 0.2).toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
+          "--intro-copy-alpha",
+          (1 - introCopyExit).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-copy-x",
+          `${(-72 * introCopyExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--box-exit-x",
+          `${(-138 * boxExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--box-exit-y",
+          `${(8 * boxExit).toFixed(2)}vh`,
+        );
+        journey.style.setProperty(
+          "--box-exit-scale",
+          (1 - boxExit * 0.16).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--intro-earth-x",
+          `${(-148 * earthExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--intro-horizon-x",
+          `${(-112 * horizonExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--intro-island-cloud-x",
+          `${(-182 * islandCloudExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--intro-moon-x",
+          `${(-96 * moonExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--intro-star-x",
+          `${(-136 * starExit).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--transition-cloud-alpha",
+          transitionCloudAlpha.toFixed(4),
+        );
+        journey.style.setProperty(
+          "--time-spark-alpha",
+          timeSparkAlpha.toFixed(4),
+        );
+        journey.style.setProperty(
           "--intro-sky-alpha",
-          (1 - smoothRange(introSpring, 0.42, 0.98)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.76, 0.99)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-stars-alpha",
-          (1 - smoothRange(introSpring, 0.1, 0.5)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.66, 0.88)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-horizon-alpha",
-          (1 - smoothRange(introSpring, 0.22, 0.72)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.58, 0.71)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-moon-alpha",
-          (1 - smoothRange(introSpring, 0.28, 0.78)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.46, 0.64)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-cloud-alpha",
-          (1 - smoothRange(introSpring, 0.4, 0.86)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.62, 0.74)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-earth-alpha",
-          (1 - smoothRange(introSpring, 0.54, 0.98)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.43, 0.56)).toFixed(4),
         );
         journey.style.setProperty(
           "--intro-moving-alpha",
-          (1 - smoothRange(introSpring, 0.38, 0.88)).toFixed(4),
+          (1 - smoothRange(introSpring, 0.16, 0.42)).toFixed(4),
         );
         journey.style.setProperty("--spring-sky-alpha", springSkyAlpha.toFixed(4));
         journey.style.setProperty(
@@ -368,6 +448,38 @@ export default function Home() {
               src="/assets/intro-panorama-clouds-v2.png"
               alt=""
             />
+          </div>
+          <div className="timePassage" aria-hidden="true">
+            {timeSparks.map((spark, index) => (
+              <i
+                key={`time-spark-${index}`}
+                style={{
+                  "--time-top": `${spark.top}vh`,
+                  "--time-start": `${spark.start}vw`,
+                  "--time-distance": `${spark.distance}vw`,
+                  "--time-width": `${spark.width}px`,
+                  "--time-delay": `${spark.delay}s`,
+                } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="transitionCloudStream" aria-hidden="true">
+            {transitionClouds.map((cloud, index) => (
+              <i
+                key={`transition-cloud-${index}`}
+                className={`transitionCloud transitionCloud${cloud.sprite} ${
+                  cloud.spring ? "transitionCloudSpring" : "transitionCloudIntro"
+                }`}
+                style={{
+                  "--tc-top": `${cloud.top}vh`,
+                  "--tc-start": `${cloud.start}vw`,
+                  "--tc-distance": `${cloud.distance}vw`,
+                  "--tc-size": `${cloud.size}vw`,
+                  "--tc-rise": `${cloud.rise}vh`,
+                  "--tc-rotate": `${cloud.rotate}deg`,
+                } as CSSProperties}
+              />
+            ))}
           </div>
           <div className="sunGlow" aria-hidden="true" />
           <div className="sunOrb" aria-hidden="true">
