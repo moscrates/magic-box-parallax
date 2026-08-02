@@ -237,37 +237,37 @@ export default function Home() {
           mapped.segment === 0
             ? smoothRange(introSpring, 0.48, 0.64)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.56, 0.86)
+              ? 1 - smoothRange(springSummer, 0.78, 0.91)
             : springSceneWeight;
         const springRear =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.59, 0.73)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.43, 0.77)
+              ? 1 - smoothRange(springSummer, 0.68, 0.84)
             : springSceneWeight;
         const springMid =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.69, 0.83)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.29, 0.66)
+              ? 1 - smoothRange(springSummer, 0.56, 0.73)
             : springSceneWeight;
         const springFront =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.79, 0.92)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.15, 0.53)
+              ? 1 - smoothRange(springSummer, 0.43, 0.61)
             : springSceneWeight;
         const springSkyAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.34, 0.84)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.3, 0.82)
+              ? 1 - smoothRange(springSummer, 0.58, 0.89)
             : springSceneWeight;
         const springCloudAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.58, 0.9)
             : mapped.segment === 1
-              ? 1 - smoothRange(springSummer, 0.1, 0.72)
+              ? 1 - smoothRange(springSummer, 0.26, 0.7)
             : springSceneWeight;
         const springBirdAlpha =
           mapped.segment === 0
@@ -341,7 +341,10 @@ export default function Home() {
           "--spring-p",
           (mapped.segment === 0 ? progress - 0.2 : 0).toFixed(4),
         );
-        journey.style.setProperty("--summer-p", (progress - 0.4).toFixed(4));
+        journey.style.setProperty(
+          "--summer-p",
+          (mapped.segment === 1 ? 0 : progress - 0.4).toFixed(4),
+        );
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
@@ -433,31 +436,35 @@ export default function Home() {
         journey.style.setProperty("--spring-life-alpha", springLifeAlpha.toFixed(4));
         journey.style.setProperty(
           "--spring-cloud-exit-slow",
-          `${(-58 * smoothRange(springSummer, 0.12, 0.72)).toFixed(2)}vw`,
+          `${(-34 * smoothRange(springSummer, 0.14, 0.7)).toFixed(2)}vw`,
         );
         journey.style.setProperty(
           "--spring-cloud-exit-mid",
-          `${(-94 * smoothRange(springSummer, 0.09, 0.67)).toFixed(2)}vw`,
+          `${(12 * smoothRange(springSummer, 0.11, 0.66)).toFixed(2)}vw`,
         );
         journey.style.setProperty(
           "--spring-cloud-exit-fast",
-          `${(-146 * smoothRange(springSummer, 0.06, 0.61)).toFixed(2)}vw`,
+          `${(46 * smoothRange(springSummer, 0.08, 0.61)).toFixed(2)}vw`,
         );
         journey.style.setProperty(
-          "--spring-far-exit-x",
-          `${(-64 * smoothRange(springSummer, 0.54, 0.88)).toFixed(2)}vw`,
+          "--spring-cloud-zoom",
+          smoothRange(springSummer, 0.08, 0.7).toFixed(4),
         );
         journey.style.setProperty(
-          "--spring-rear-exit-x",
-          `${(-108 * smoothRange(springSummer, 0.4, 0.79)).toFixed(2)}vw`,
+          "--spring-far-dolly",
+          smoothRange(springSummer, 0.42, 0.9).toFixed(4),
         );
         journey.style.setProperty(
-          "--spring-mid-exit-x",
-          `${(-154 * smoothRange(springSummer, 0.27, 0.68)).toFixed(2)}vw`,
+          "--spring-rear-dolly",
+          smoothRange(springSummer, 0.32, 0.83).toFixed(4),
         );
         journey.style.setProperty(
-          "--spring-front-exit-x",
-          `${(-208 * smoothRange(springSummer, 0.14, 0.55)).toFixed(2)}vw`,
+          "--spring-mid-dolly",
+          smoothRange(springSummer, 0.22, 0.72).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-front-dolly",
+          smoothRange(springSummer, 0.12, 0.61).toFixed(4),
         );
         journey.style.setProperty("--summer-scene-alpha", summerSceneAlpha.toFixed(4));
         journey.style.setProperty("--summer-base-alpha", summerBaseAlpha.toFixed(4));
@@ -467,20 +474,20 @@ export default function Home() {
         journey.style.setProperty("--summer-water-alpha", summerWaterAlpha.toFixed(4));
         journey.style.setProperty("--summer-life-alpha", summerLifeAlpha.toFixed(4));
         journey.style.setProperty(
-          "--summer-base-enter-x",
-          `${(52 * (1 - smoothRange(springSummer, 0.3, 0.67))).toFixed(2)}vw`,
+          "--summer-sea-reveal-top",
+          `${(54 - 66 * smoothRange(springSummer, 0.3, 0.67)).toFixed(2)}%`,
         );
         journey.style.setProperty(
-          "--summer-mid-enter-x",
-          `${(76 * (1 - smoothRange(springSummer, 0.44, 0.76))).toFixed(2)}vw`,
+          "--summer-mid-rise",
+          smoothRange(springSummer, 0.47, 0.76).toFixed(4),
         );
         journey.style.setProperty(
-          "--summer-near-enter-x",
-          `${(104 * (1 - smoothRange(springSummer, 0.55, 0.87))).toFixed(2)}vw`,
+          "--summer-near-rise",
+          smoothRange(springSummer, 0.57, 0.87).toFixed(4),
         );
         journey.style.setProperty(
-          "--summer-front-enter-x",
-          `${(132 * (1 - smoothRange(springSummer, 0.65, 0.95))).toFixed(2)}vw`,
+          "--summer-front-rise",
+          smoothRange(springSummer, 0.68, 0.95).toFixed(4),
         );
         journey.style.setProperty(
           "--season-bridge-alpha",
