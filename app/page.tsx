@@ -629,11 +629,26 @@ export default function Home() {
               src="/assets/summer-cliffs-mid-v1.png"
               alt=""
             />
+            <div className="summerMidBeachLife">
+              <span className="summerCrab summerCrabOne summerCrabMid">
+                <img src="/assets/summer-crab-orange-v1.png" alt="" />
+              </span>
+            </div>
             <img
               className="summerSeaLayer summerCliffsNear"
               src="/assets/summer-cliffs-near-v1.png"
               alt=""
             />
+            <div className="summerBeachLife">
+              <span className="summerCrab summerCrabTwo">
+                <img src="/assets/summer-crab-pink-v1.png" alt="" />
+              </span>
+              <img
+                className="summerShellCluster"
+                src="/assets/summer-shells-v1.png"
+                alt=""
+              />
+            </div>
             <img
               className="summerSeaLayer summerCoastFront"
               src="/assets/summer-coast-front-v1.png"
@@ -648,19 +663,6 @@ export default function Home() {
               <img
                 className="summerBreezePatch summerBreezePatchRight"
                 src="/assets/summer-coast-front-v1.png"
-                alt=""
-              />
-            </div>
-            <div className="summerBeachLife">
-              <span className="summerCrab summerCrabOne">
-                <img src="/assets/summer-crab-orange-v1.png" alt="" />
-              </span>
-              <span className="summerCrab summerCrabTwo">
-                <img src="/assets/summer-crab-pink-v1.png" alt="" />
-              </span>
-              <img
-                className="summerShellCluster"
-                src="/assets/summer-shells-v1.png"
                 alt=""
               />
             </div>

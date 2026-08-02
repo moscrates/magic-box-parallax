@@ -1624,6 +1624,24 @@ img { display: block; }
     )
     scale(1.07);
 }
+.summerMidBeachLife {
+  position: absolute;
+  z-index: 4;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -16vw + var(--mx) * -4px),
+      calc(var(--my) * -2.5px),
+      0
+    )
+    scale(1.045);
+  transform-origin: center bottom;
+  pointer-events: none;
+  will-change: transform;
+}
 .summerBreezeLayer {
   position: absolute;
   z-index: 6;
@@ -1664,9 +1682,19 @@ img { display: block; }
 }
 .summerBeachLife {
   position: absolute;
-  z-index: 6;
-  inset: 0;
-  transform: translate3d(calc(var(--summer-p) * -58vw), 0, 0);
+  z-index: 5;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--my) * -8px),
+      0
+    )
+    scale(1.07);
+  transform-origin: center bottom;
   pointer-events: none;
   will-change: transform;
 }
@@ -1709,14 +1737,27 @@ img { display: block; }
 .summerCrab {
   position: absolute;
   display: block;
+  isolation: isolate;
   transform-origin: center bottom;
-  filter: drop-shadow(0 10px 10px rgba(98,48,66,.22));
   will-change: translate, opacity;
+}
+.summerCrab::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 16%;
+  right: 14%;
+  bottom: 1%;
+  height: 13%;
+  border-radius: 50%;
+  background: rgba(82,45,65,.34);
+  filter: blur(5px);
+  transform: scaleX(.9);
 }
 .summerCrab::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   left: 14%;
   bottom: -5px;
   width: 72%;
@@ -1739,11 +1780,22 @@ img { display: block; }
   width: 100%;
   height: auto;
 }
+.summerCrab img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 7px 7px rgba(98,48,66,.14));
+}
 .summerCrabOne {
   left: 6vw;
   bottom: 10.5vh;
   width: clamp(74px, 7.4vw, 142px);
   animation: summerCrabIdleOne 7.2s ease-in-out infinite alternate;
+}
+.summerCrabMid {
+  left: 15vw;
+  bottom: 23vh;
+  width: clamp(56px, 5.2vw, 100px);
+  filter: saturate(.9) brightness(.98);
 }
 .summerCrabTwo {
   right: 7vw;
