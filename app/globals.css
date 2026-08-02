@@ -1388,6 +1388,20 @@ img { display: block; }
     )
     scale(1.055);
 }
+.summerHeatHaze {
+  position: absolute;
+  z-index: 2;
+  left: 14%;
+  right: 14%;
+  top: 28%;
+  height: 19%;
+  opacity: .28;
+  backdrop-filter: blur(1.2px) saturate(1.08);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 66%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 66%, transparent);
+  animation: summerHeatHaze 7s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
 .summerWaterMotion {
   position: absolute;
   z-index: 2;
@@ -1440,6 +1454,63 @@ img { display: block; }
   clip-path: inset(68% 0 1% 0);
   opacity: .56;
   animation: summerWaterNear 6s ease-in-out -1.5s infinite alternate;
+}
+.summerSunReflection {
+  position: absolute;
+  z-index: 2;
+  left: 42%;
+  top: 31%;
+  width: 18%;
+  height: 54%;
+  opacity: .72;
+  transform: translate3d(calc(var(--summer-p) * -4vw), 0, 0);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 82%, transparent 100%);
+  pointer-events: none;
+}
+.summerSunReflection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(42% 0, 58% 0, 87% 100%, 10% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255,245,195,.1),
+    rgba(255,237,178,.42) 36%,
+    rgba(255,251,226,.62) 72%,
+    rgba(255,224,166,.1)
+  );
+  filter: blur(7px);
+  animation: summerSunPath 6.8s ease-in-out infinite alternate;
+}
+.summerSunReflection i {
+  position: absolute;
+  left: calc(22% + var(--reflection-offset, 0%));
+  top: var(--reflection-top, 28%);
+  width: var(--reflection-width, 58%);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,235,.9), transparent);
+  box-shadow: 0 0 10px rgba(255,235,184,.75);
+  animation: summerReflectionSpark 3.6s ease-in-out infinite alternate;
+}
+.summerSunReflection i:nth-child(1) {
+  --reflection-top: 29%;
+  --reflection-width: 55%;
+  animation-delay: -1.2s;
+}
+.summerSunReflection i:nth-child(2) {
+  --reflection-top: 51%;
+  --reflection-width: 72%;
+  --reflection-offset: -9%;
+  animation-delay: -2.5s;
+}
+.summerSunReflection i:nth-child(3) {
+  --reflection-top: 73%;
+  --reflection-width: 86%;
+  --reflection-offset: -15%;
+  animation-delay: -.4s;
 }
 .summerDolphinStage {
   position: absolute;
@@ -1553,6 +1624,44 @@ img { display: block; }
     )
     scale(1.07);
 }
+.summerBreezeLayer {
+  position: absolute;
+  z-index: 6;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--my) * -8px),
+      0
+    )
+    scale(1.07);
+  transform-origin: center bottom;
+  pointer-events: none;
+  will-change: transform;
+}
+.summerBreezePatch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  opacity: .7;
+  transform-origin: center bottom;
+  will-change: translate, rotate;
+}
+.summerBreezePatchLeft {
+  clip-path: polygon(0 28%, 22% 29%, 30% 73%, 0 84%);
+  animation: summerBreezeLeft 5.6s ease-in-out infinite alternate;
+}
+.summerBreezePatchRight {
+  clip-path: polygon(76% 27%, 100% 24%, 100% 86%, 69% 73%);
+  animation: summerBreezeRight 6.4s -2s ease-in-out infinite alternate;
+}
 .summerBeachLife {
   position: absolute;
   z-index: 6;
@@ -1561,12 +1670,67 @@ img { display: block; }
   pointer-events: none;
   will-change: transform;
 }
+.summerTideFoam {
+  position: absolute;
+  z-index: 0;
+  left: 23vw;
+  right: 20vw;
+  bottom: 17vh;
+  height: 24px;
+  opacity: .82;
+  transform-origin: center center;
+  animation: summerTideBreath 6.2s ease-in-out infinite;
+}
+.summerTideFoam::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  top: 9px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,250,232,.62) 18%, rgba(255,255,244,.9) 52%, rgba(255,243,220,.54) 82%, transparent);
+  filter: blur(2px);
+}
+.summerTideFoam i {
+  position: absolute;
+  top: var(--foam-top, 6px);
+  left: var(--foam-left, 0%);
+  width: var(--foam-width, 39%);
+  height: 12px;
+  border-top: 2px solid rgba(255,253,239,.9);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px rgba(255,232,208,.58));
+}
+.summerTideFoam i:nth-child(1) { --foam-left: 2%; --foam-width: 34%; --foam-top: 8px; }
+.summerTideFoam i:nth-child(2) { --foam-left: 31%; --foam-width: 42%; --foam-top: 4px; }
+.summerTideFoam i:nth-child(3) { --foam-left: 67%; --foam-width: 29%; --foam-top: 9px; }
 .summerCrab {
   position: absolute;
   display: block;
   transform-origin: center bottom;
   filter: drop-shadow(0 10px 10px rgba(98,48,66,.22));
   will-change: translate, opacity;
+}
+.summerCrab::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 14%;
+  bottom: -5px;
+  width: 72%;
+  height: 13px;
+  opacity: .32;
+  background:
+    radial-gradient(circle at 6px 4px, rgba(108,61,76,.48) 0 1.4px, transparent 1.8px) 0 0 / 14px 7px repeat-x,
+    radial-gradient(circle at 6px 4px, rgba(108,61,76,.38) 0 1.2px, transparent 1.7px) 7px 6px / 14px 7px repeat-x;
+  transform: rotate(-4deg);
+  animation: summerCrabTracks 7.2s ease-in-out infinite alternate;
+}
+.summerCrabTwo::after {
+  transform: rotate(4deg);
+  animation-duration: 8.4s;
+  animation-delay: -2.6s;
 }
 .summerCrab img,
 .summerShellCluster {
@@ -3286,6 +3450,34 @@ img { display: block; }
   from { transform: translate3d(-1vw, 0, 0) scale(1.06); }
   to { transform: translate3d(1.2vw, 3px, 0) scale(1.07); }
 }
+@keyframes summerHeatHaze {
+  from { opacity: .2; transform: translate3d(-.2vw, 0, 0) scaleX(1); }
+  to { opacity: .34; transform: translate3d(.25vw, -1px, 0) scaleX(1.012); }
+}
+@keyframes summerSunPath {
+  from { transform: translate3d(-.35vw, 0, 0) skewX(-1.5deg); opacity: .62; }
+  to { transform: translate3d(.45vw, 2px, 0) skewX(1.5deg); opacity: .92; }
+}
+@keyframes summerReflectionSpark {
+  from { opacity: .28; transform: translateX(-.4vw) scaleX(.72); }
+  to { opacity: .92; transform: translateX(.55vw) scaleX(1.12); }
+}
+@keyframes summerBreezeLeft {
+  from { translate: -1px 0; rotate: -.12deg; }
+  to { translate: 2px 0; rotate: .16deg; }
+}
+@keyframes summerBreezeRight {
+  from { translate: 1px 0; rotate: .12deg; }
+  to { translate: -2px 0; rotate: -.18deg; }
+}
+@keyframes summerTideBreath {
+  0%, 100% { opacity: .55; transform: translate3d(-.5vw, 5px, 0) scaleX(.96); }
+  50% { opacity: .9; transform: translate3d(.35vw, -3px, 0) scaleX(1.035); }
+}
+@keyframes summerCrabTracks {
+  from { opacity: .2; translate: -2px 0; }
+  to { opacity: .4; translate: 2px 0; }
+}
 @keyframes summerDolphinLeap {
   0%, 55% {
     opacity: 0;
@@ -3689,6 +3881,12 @@ img { display: block; }
   .summerSeaLayer,
   .summerWaterBand,
   .summerSeaGlints i,
+  .summerHeatHaze,
+  .summerSunReflection::before,
+  .summerSunReflection i,
+  .summerBreezePatch,
+  .summerTideFoam,
+  .summerCrab::after,
   .summerDolphin,
   .summerDolphinSplash,
   .summerBeachLife,
