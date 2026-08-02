@@ -586,6 +586,11 @@ export default function Home() {
               src="/assets/summer-sea-base-v1.png"
               alt=""
             />
+            <div className="summerWaterMotion">
+              <i className="summerWaterBand summerWaterBandFar" />
+              <i className="summerWaterBand summerWaterBandMid" />
+              <i className="summerWaterBand summerWaterBandNear" />
+            </div>
             <div className="summerSeaGlints">
               {Array.from({ length: 18 }, (_, index) => (
                 <i
@@ -614,6 +619,19 @@ export default function Home() {
               src="/assets/summer-coast-front-v1.png"
               alt=""
             />
+            <div className="summerBeachLife">
+              <span className="summerCrab summerCrabOne">
+                <img src="/assets/summer-crab-orange-v1.png" alt="" />
+              </span>
+              <span className="summerCrab summerCrabTwo">
+                <img src="/assets/summer-crab-pink-v1.png" alt="" />
+              </span>
+              <img
+                className="summerShellCluster"
+                src="/assets/summer-shells-v1.png"
+                alt=""
+              />
+            </div>
             <div className="summerBirds">
               <i className="summerBird summerBird1" />
               <i className="summerBird summerBird2" />
