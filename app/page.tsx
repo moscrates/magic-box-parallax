@@ -83,6 +83,16 @@ const ridgeLeaves = Array.from({ length: 38 }, (_, index) => ({
   rotate: (index * 47) % 180,
 }));
 
+const seasonBridgeMotes = Array.from({ length: 34 }, (_, index) => ({
+  left: 4 + ((index * 31) % 104),
+  top: 9 + ((index * 23) % 68),
+  size: 3 + (index % 5) * 1.5,
+  delay: -((index * 0.37) % 5.8),
+  duration: 5.8 + (index % 7) * 0.72,
+  lift: -18 + (index % 9) * 5,
+  kind: index % 3,
+}));
+
 const clampRange = (value: number, start: number, end: number) =>
   Math.min(Math.max((value - start) / (end - start), 0), 1);
 
@@ -93,7 +103,7 @@ const smoothRange = (value: number, start: number, end: number) => {
 
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
-  const segmentWeights = [5, 1, 1, 1, 1];
+  const segmentWeights = [5, 4, 1, 1, 1];
   const totalWeight = segmentWeights.reduce((total, weight) => total + weight, 0);
 
   if (rawProgress >= 1) {
@@ -127,13 +137,15 @@ const chapterProgress = (rawProgress: number) => {
     ),
     1,
   );
-  const travelShare = segment === 0 ? 0.88 : 0.68;
+  const travelShare = segment === 0 ? 0.88 : segment === 1 ? 0.93 : 0.68;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
   const storyTravel =
     segment === 0
       ? clampRange(local, 0.78, 0.95)
-      : clampRange(local, 0.18, 0.61);
+      : segment === 1
+        ? clampRange(local, 0.58, 0.82)
+        : clampRange(local, 0.18, 0.61);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
 
@@ -204,6 +216,8 @@ export default function Home() {
         const scene = Math.min(5, Math.max(0, Math.round(storyProgress * 5)));
         const scenePosition = progress * 5;
         const introSpring = mapped.segment === 0 ? mapped.routeProgress : 1;
+        const springSummer =
+          mapped.segment < 1 ? 0 : mapped.segment === 1 ? mapped.local : 1;
         const sceneWeights = chapters.map((_, index) =>
           Math.max(0, 1 - Math.abs(scenePosition - index)),
         );
@@ -213,39 +227,91 @@ export default function Home() {
           sceneWeights[1] = smoothRange(introSpring, 0.34, 0.94);
         }
 
+        if (mapped.segment === 1) {
+          sceneWeights[1] = 1 - smoothRange(springSummer, 0.62, 0.94);
+          sceneWeights[2] = smoothRange(springSummer, 0.43, 0.93);
+        }
+
         const springSceneWeight = sceneWeights[1];
         const springFar =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.48, 0.64)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.56, 0.86)
             : springSceneWeight;
         const springRear =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.59, 0.73)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.43, 0.77)
             : springSceneWeight;
         const springMid =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.69, 0.83)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.29, 0.66)
             : springSceneWeight;
         const springFront =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.79, 0.92)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.15, 0.53)
             : springSceneWeight;
         const springSkyAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.34, 0.84)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.3, 0.82)
             : springSceneWeight;
         const springCloudAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.58, 0.9)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.1, 0.72)
             : springSceneWeight;
         const springBirdAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.84, 0.96)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.04, 0.31)
             : springSceneWeight;
         const springLifeAlpha =
           mapped.segment === 0
             ? smoothRange(introSpring, 0.9, 0.99)
+            : mapped.segment === 1
+              ? 1 - smoothRange(springSummer, 0.03, 0.27)
             : springSceneWeight;
+        const summerSceneWeight = sceneWeights[2];
+        const summerSceneAlpha =
+          mapped.segment < 1
+            ? 0
+            : mapped.segment === 1
+              ? smoothRange(springSummer, 0.28, 0.43)
+              : summerSceneWeight;
+        const summerBaseAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.32, 0.66)
+            : summerSceneWeight;
+        const summerMidAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.47, 0.75)
+            : summerSceneWeight;
+        const summerNearAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.57, 0.86)
+            : summerSceneWeight;
+        const summerFrontAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.68, 0.94)
+            : summerSceneWeight;
+        const summerWaterAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.42, 0.82)
+            : summerSceneWeight;
+        const summerLifeAlpha =
+          mapped.segment === 1
+            ? smoothRange(springSummer, 0.84, 0.98)
+            : summerSceneWeight;
         const introCopyExit = smoothRange(introSpring, 0.02, 0.14);
         const boxExit = smoothRange(introSpring, 0.14, 0.38);
         const earthExit = smoothRange(introSpring, 0.22, 0.48);
@@ -271,8 +337,12 @@ export default function Home() {
         journey.style.setProperty("--leaves", leavesOpacity.toFixed(4));
         journey.style.setProperty("--night", night.toFixed(4));
         journey.style.setProperty("--moon", moon.toFixed(4));
-        journey.style.setProperty("--spring-p", (progress - 0.2).toFixed(4));
+        journey.style.setProperty(
+          "--spring-p",
+          (mapped.segment === 0 ? progress - 0.2 : 0).toFixed(4),
+        );
         journey.style.setProperty("--summer-p", (progress - 0.4).toFixed(4));
+        journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",
@@ -361,11 +431,106 @@ export default function Home() {
         journey.style.setProperty("--spring-front", springFront.toFixed(4));
         journey.style.setProperty("--spring-bird-alpha", springBirdAlpha.toFixed(4));
         journey.style.setProperty("--spring-life-alpha", springLifeAlpha.toFixed(4));
+        journey.style.setProperty(
+          "--spring-cloud-exit-slow",
+          `${(-58 * smoothRange(springSummer, 0.12, 0.72)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-cloud-exit-mid",
+          `${(-94 * smoothRange(springSummer, 0.09, 0.67)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-cloud-exit-fast",
+          `${(-146 * smoothRange(springSummer, 0.06, 0.61)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-far-exit-x",
+          `${(-64 * smoothRange(springSummer, 0.54, 0.88)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-rear-exit-x",
+          `${(-108 * smoothRange(springSummer, 0.4, 0.79)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-mid-exit-x",
+          `${(-154 * smoothRange(springSummer, 0.27, 0.68)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--spring-front-exit-x",
+          `${(-208 * smoothRange(springSummer, 0.14, 0.55)).toFixed(2)}vw`,
+        );
+        journey.style.setProperty("--summer-scene-alpha", summerSceneAlpha.toFixed(4));
+        journey.style.setProperty("--summer-base-alpha", summerBaseAlpha.toFixed(4));
+        journey.style.setProperty("--summer-mid-alpha", summerMidAlpha.toFixed(4));
+        journey.style.setProperty("--summer-near-alpha", summerNearAlpha.toFixed(4));
+        journey.style.setProperty("--summer-front-alpha", summerFrontAlpha.toFixed(4));
+        journey.style.setProperty("--summer-water-alpha", summerWaterAlpha.toFixed(4));
+        journey.style.setProperty("--summer-life-alpha", summerLifeAlpha.toFixed(4));
+        journey.style.setProperty(
+          "--summer-base-enter-x",
+          `${(52 * (1 - smoothRange(springSummer, 0.3, 0.67))).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--summer-mid-enter-x",
+          `${(76 * (1 - smoothRange(springSummer, 0.44, 0.76))).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--summer-near-enter-x",
+          `${(104 * (1 - smoothRange(springSummer, 0.55, 0.87))).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--summer-front-enter-x",
+          `${(132 * (1 - smoothRange(springSummer, 0.65, 0.95))).toFixed(2)}vw`,
+        );
+        journey.style.setProperty(
+          "--season-bridge-alpha",
+          (
+            smoothRange(springSummer, 0.1, 0.22) *
+            (1 - smoothRange(springSummer, 0.84, 0.97))
+          ).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-play-exit",
+          smoothRange(springSummer, 0.03, 0.12).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-calm-exit",
+          smoothRange(springSummer, 0.09, 0.18).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-curiosity-exit",
+          smoothRange(springSummer, 0.15, 0.25).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-main-exit",
+          smoothRange(springSummer, 0.24, 0.39).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--spring-rabbit-exit",
+          smoothRange(springSummer, 0.05, 0.3).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-main-enter",
+          smoothRange(springSummer, 0.77, 0.91).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-card-one-enter",
+          smoothRange(springSummer, 0.82, 0.92).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-card-two-enter",
+          smoothRange(springSummer, 0.86, 0.96).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-card-three-enter",
+          smoothRange(springSummer, 0.9, 0.99).toFixed(4),
+        );
         journey.style.setProperty("--box-alpha", boxAlpha.toFixed(4));
         chapters.forEach((_, index) => {
           journey.style.setProperty(`--s${index}`, sceneWeights[index].toFixed(4));
         });
         journey.dataset.scene = String(scene);
+        journey.dataset.segment = String(mapped.segment);
         journey.dataset.hold = String(mapped.holding);
         journey.dataset.traveling = String(mapped.travelIntensity > 0.02);
       });
@@ -579,6 +744,22 @@ export default function Home() {
               <span className="springRabbit springRabbitA rabbitPairLeft" />
               <span className="springRabbit springRabbitB rabbitPairRight" />
             </div>
+          </div>
+          <div className="seasonBridge" aria-hidden="true">
+            {seasonBridgeMotes.map((mote, index) => (
+              <i
+                key={`season-bridge-${index}`}
+                data-kind={mote.kind}
+                style={{
+                  "--bridge-left": `${mote.left}vw`,
+                  "--bridge-top": `${mote.top}vh`,
+                  "--bridge-size": `${mote.size}px`,
+                  "--bridge-delay": `${mote.delay}s`,
+                  "--bridge-duration": `${mote.duration}s`,
+                  "--bridge-lift": `${mote.lift}px`,
+                } as CSSProperties}
+              />
+            ))}
           </div>
           <div className="summerSeascape" aria-hidden="true">
             <img

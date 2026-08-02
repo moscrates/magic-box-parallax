@@ -70,9 +70,38 @@ img { display: block; }
   --spring-front: 0;
   --spring-bird-alpha: 0;
   --spring-life-alpha: 0;
+  --spring-summer: 0;
+  --spring-cloud-exit-slow: 0vw;
+  --spring-cloud-exit-mid: 0vw;
+  --spring-cloud-exit-fast: 0vw;
+  --spring-far-exit-x: 0vw;
+  --spring-rear-exit-x: 0vw;
+  --spring-mid-exit-x: 0vw;
+  --spring-front-exit-x: 0vw;
+  --summer-scene-alpha: 0;
+  --summer-base-alpha: 0;
+  --summer-mid-alpha: 0;
+  --summer-near-alpha: 0;
+  --summer-front-alpha: 0;
+  --summer-water-alpha: 0;
+  --summer-life-alpha: 0;
+  --summer-base-enter-x: 52vw;
+  --summer-mid-enter-x: 76vw;
+  --summer-near-enter-x: 104vw;
+  --summer-front-enter-x: 132vw;
+  --season-bridge-alpha: 0;
+  --spring-play-exit: 0;
+  --spring-calm-exit: 0;
+  --spring-curiosity-exit: 0;
+  --spring-main-exit: 0;
+  --spring-rabbit-exit: 0;
+  --summer-main-enter: 0;
+  --summer-card-one-enter: 0;
+  --summer-card-two-enter: 0;
+  --summer-card-three-enter: 0;
   --box-alpha: 1;
   --ui-accent: #fff7e9;
-  height: 1500svh;
+  height: 2000svh;
   background: var(--deep);
 }
 .journey[data-scene="1"] { --ui-accent: #ffe4b7; }
@@ -891,6 +920,7 @@ img { display: block; }
 }
 .springCloud {
   --spring-cloud-x: 0vw;
+  --spring-cloud-depart: var(--spring-cloud-exit-slow);
   position: absolute;
   width: clamp(105px, 17vw, 330px);
   aspect-ratio: 1.25;
@@ -901,7 +931,7 @@ img { display: block; }
   filter: drop-shadow(0 18px 24px rgba(93,48,94,.12));
   transform:
     translate3d(
-      calc(var(--spring-p) * var(--spring-cloud-x)),
+      calc(var(--spring-p) * var(--spring-cloud-x) + var(--spring-cloud-depart)),
       calc(var(--my) * -2px),
       0
     );
@@ -916,6 +946,7 @@ img { display: block; }
   background-position: 0 0;
 }
 .springCloud2 {
+  --spring-cloud-depart: var(--spring-cloud-exit-mid);
   --spring-cloud-x: -116vw;
   left: 31vw;
   top: 7vh;
@@ -925,6 +956,7 @@ img { display: block; }
   animation-duration: 8.4s;
 }
 .springCloud3 {
+  --spring-cloud-depart: var(--spring-cloud-exit-fast);
   --spring-cloud-x: -164vw;
   left: 77vw;
   top: 17vh;
@@ -934,6 +966,7 @@ img { display: block; }
   animation-duration: 6.6s;
 }
 .springCloud4 {
+  --spring-cloud-depart: var(--spring-cloud-exit-slow);
   --spring-cloud-x: -92vw;
   left: 15vw;
   top: 36vh;
@@ -943,6 +976,7 @@ img { display: block; }
   animation-duration: 9s;
 }
 .springCloud5 {
+  --spring-cloud-depart: var(--spring-cloud-exit-mid);
   --spring-cloud-x: -142vw;
   left: 53vw;
   top: 31vh;
@@ -952,6 +986,7 @@ img { display: block; }
   animation-duration: 7.7s;
 }
 .springCloud6 {
+  --spring-cloud-depart: var(--spring-cloud-exit-fast);
   --spring-cloud-x: -196vw;
   left: 87vw;
   top: 28vh;
@@ -1259,7 +1294,7 @@ img { display: block; }
   filter: saturate(.84) brightness(1.06) contrast(.94);
   transform:
     translate3d(
-      calc(var(--spring-p) * -52vw),
+      calc(var(--spring-p) * -52vw + var(--spring-far-exit-x)),
       calc(var(--my) * -1.5px),
       0
     )
@@ -1272,7 +1307,7 @@ img { display: block; }
   filter: saturate(.9) brightness(1.02) contrast(.97);
   transform:
     translate3d(
-      calc(var(--spring-p) * -138vw),
+      calc(var(--spring-p) * -138vw + var(--spring-rear-exit-x)),
       calc(var(--my) * -3px),
       0
     )
@@ -1285,7 +1320,7 @@ img { display: block; }
   filter: saturate(.94) brightness(.97) contrast(1.01);
   transform:
     translate3d(
-      calc(var(--spring-p) * -248vw),
+      calc(var(--spring-p) * -248vw + var(--spring-mid-exit-x)),
       calc(var(--my) * -5px),
       0
     )
@@ -1298,7 +1333,7 @@ img { display: block; }
   filter: saturate(.92) brightness(.88) contrast(1.05);
   transform:
     translate3d(
-      calc(var(--spring-p) * -410vw),
+      calc(var(--spring-p) * -410vw + var(--spring-front-exit-x)),
       calc(var(--my) * -8px),
       0
     )
@@ -1356,12 +1391,52 @@ img { display: block; }
 .journey[data-scene="1"] .rabbitPairRight {
   animation: rabbitPairRight 18s cubic-bezier(.22,.78,.23,1) infinite;
 }
+.journey[data-segment="1"] .springRabbit {
+  filter:
+    opacity(calc(1 - var(--spring-rabbit-exit)))
+    drop-shadow(0 15px 14px rgba(66,26,59,.13));
+}
+.seasonBridge {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--season-bridge-alpha);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.seasonBridge i {
+  position: absolute;
+  left: var(--bridge-left);
+  top: var(--bridge-top);
+  width: var(--bridge-size);
+  height: var(--bridge-size);
+  border-radius: 50%;
+  background: #fff0ad;
+  box-shadow:
+    0 0 7px rgba(255,225,133,.9),
+    0 0 15px rgba(255,247,218,.5);
+  animation: seasonBridgeDrift var(--bridge-duration) var(--bridge-delay) linear infinite;
+  will-change: transform, opacity;
+}
+.seasonBridge i[data-kind="1"] {
+  border: 1px solid rgba(255,255,239,.9);
+  background: rgba(255,250,221,.34);
+  box-shadow: 0 0 9px rgba(255,255,239,.72);
+}
+.seasonBridge i[data-kind="2"] {
+  width: calc(var(--bridge-size) * 2.6);
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff8d7, transparent);
+}
 .summerSeascape {
   position: absolute;
   z-index: 4;
   inset: 0;
   overflow: hidden;
-  opacity: var(--s2);
+  opacity: var(--summer-scene-alpha);
   pointer-events: none;
   transition: opacity .2s linear;
   will-change: opacity;
@@ -1380,9 +1455,10 @@ img { display: block; }
 }
 .summerSeaBase {
   z-index: 1;
+  opacity: var(--summer-base-alpha);
   transform:
     translate3d(
-      calc(var(--summer-p) * -7vw + var(--mx) * -2px),
+      calc(var(--summer-p) * -7vw + var(--summer-base-enter-x) + var(--mx) * -2px),
       calc(var(--my) * -1px),
       0
     )
@@ -1395,7 +1471,7 @@ img { display: block; }
   right: 14%;
   top: 28%;
   height: 19%;
-  opacity: .28;
+  opacity: calc(var(--summer-water-alpha) * .28);
   backdrop-filter: blur(1.2px) saturate(1.08);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 66%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 30%, #000 66%, transparent);
@@ -1408,11 +1484,12 @@ img { display: block; }
   inset: 0;
   overflow: hidden;
   transform: translate3d(
-    calc(var(--summer-p) * -7vw + var(--mx) * -2px),
+    calc(var(--summer-p) * -7vw + var(--summer-base-enter-x) + var(--mx) * -2px),
     calc(var(--my) * -1px),
     0
   );
   pointer-events: none;
+  opacity: var(--summer-water-alpha);
   will-change: transform;
 }
 .summerWaterBand {
@@ -1462,8 +1539,8 @@ img { display: block; }
   top: 31%;
   width: 18%;
   height: 54%;
-  opacity: .72;
-  transform: translate3d(calc(var(--summer-p) * -4vw), 0, 0);
+  opacity: calc(var(--summer-water-alpha) * .72);
+  transform: translate3d(calc(var(--summer-p) * -4vw + var(--summer-base-enter-x)), 0, 0);
   mix-blend-mode: screen;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 82%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 82%, transparent 100%);
@@ -1519,7 +1596,8 @@ img { display: block; }
   top: 55vh;
   width: 25vw;
   height: 1px;
-  transform: translate3d(calc(var(--summer-p) * -18vw), 0, 0);
+  opacity: var(--summer-life-alpha);
+  transform: translate3d(calc(var(--summer-p) * -18vw + var(--summer-mid-enter-x)), 0, 0);
   pointer-events: none;
   will-change: transform;
 }
@@ -1578,6 +1656,7 @@ img { display: block; }
   inset: 34% 0 0;
   overflow: hidden;
   mix-blend-mode: screen;
+  opacity: var(--summer-water-alpha);
 }
 .summerSeaGlints i {
   position: absolute;
@@ -1593,10 +1672,11 @@ img { display: block; }
 }
 .summerCliffsMid {
   z-index: 3;
+  opacity: var(--summer-mid-alpha);
   filter: saturate(.87) brightness(1.04) contrast(.94);
   transform:
     translate3d(
-      calc(var(--summer-p) * -16vw + var(--mx) * -4px),
+      calc(var(--summer-p) * -16vw + var(--summer-mid-enter-x) + var(--mx) * -4px),
       calc(var(--my) * -2.5px),
       0
     )
@@ -1604,10 +1684,11 @@ img { display: block; }
 }
 .summerCliffsNear {
   z-index: 4;
+  opacity: var(--summer-near-alpha);
   filter: saturate(.98) brightness(.98) contrast(1.02);
   transform:
     translate3d(
-      calc(var(--summer-p) * -34vw + var(--mx) * -7px),
+      calc(var(--summer-p) * -34vw + var(--summer-near-enter-x) + var(--mx) * -7px),
       calc(var(--my) * -5px),
       0
     )
@@ -1615,10 +1696,11 @@ img { display: block; }
 }
 .summerCoastFront {
   z-index: 5;
+  opacity: var(--summer-front-alpha);
   filter: saturate(1.04) brightness(.93) contrast(1.06);
   transform:
     translate3d(
-      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--summer-p) * -58vw + var(--summer-front-enter-x) + var(--mx) * -11px),
       calc(var(--my) * -8px),
       0
     )
@@ -1633,13 +1715,14 @@ img { display: block; }
   height: 106%;
   transform:
     translate3d(
-      calc(var(--summer-p) * -34vw + var(--mx) * -7px),
+      calc(var(--summer-p) * -34vw + var(--summer-near-enter-x) + var(--mx) * -7px),
       calc(var(--my) * -5px),
       0
     )
     scale(1.055);
   transform-origin: center bottom;
   pointer-events: none;
+  opacity: var(--summer-life-alpha);
   will-change: transform;
 }
 .summerBreezeLayer {
@@ -1651,13 +1734,14 @@ img { display: block; }
   height: 106%;
   transform:
     translate3d(
-      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--summer-p) * -58vw + var(--summer-front-enter-x) + var(--mx) * -11px),
       calc(var(--my) * -8px),
       0
     )
     scale(1.07);
   transform-origin: center bottom;
   pointer-events: none;
+  opacity: var(--summer-front-alpha);
   will-change: transform;
 }
 .summerBreezePatch {
@@ -1689,13 +1773,14 @@ img { display: block; }
   height: 106%;
   transform:
     translate3d(
-      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--summer-p) * -58vw + var(--summer-front-enter-x) + var(--mx) * -11px),
       calc(var(--my) * -8px),
       0
     )
     scale(1.07);
   transform-origin: center bottom;
   pointer-events: none;
+  opacity: var(--summer-life-alpha);
   will-change: transform;
 }
 .summerTideFoam {
@@ -1705,8 +1790,8 @@ img { display: block; }
   right: 20vw;
   bottom: 17vh;
   height: 24px;
-  opacity: .82;
-  transform: translate3d(calc(var(--summer-p) * -13vw), 0, 0);
+  opacity: calc(var(--summer-water-alpha) * .82);
+  transform: translate3d(calc(var(--summer-p) * -13vw + var(--summer-mid-enter-x)), 0, 0);
   transform-origin: center center;
   animation: summerTideBreath 6.2s ease-in-out infinite;
 }
@@ -1817,6 +1902,7 @@ img { display: block; }
   position: absolute;
   z-index: 6;
   inset: 0 0 56%;
+  opacity: var(--summer-life-alpha);
 }
 .summerBird {
   position: absolute;
@@ -2708,6 +2794,34 @@ img { display: block; }
 .journey[data-scene="1"] .springFeaturePlay {
   animation: springFeatureDrop 1.02s 2.24s cubic-bezier(.2,.82,.25,1) both;
 }
+.journey[data-segment="1"] .panelSpring .compactCopy {
+  animation: none;
+  opacity: calc(1 - var(--spring-main-exit));
+  translate: 0 calc(var(--spring-main-exit) * 118vh);
+  scale: calc(1 - var(--spring-main-exit) * .045);
+  filter: blur(calc(var(--spring-main-exit) * 8px));
+}
+.journey[data-segment="1"] .springFeaturePlay {
+  animation: none;
+  opacity: calc(1 - var(--spring-play-exit));
+  translate: 0 calc(var(--spring-play-exit) * -118vh);
+  scale: calc(1 - var(--spring-play-exit) * .05);
+  filter: blur(calc(var(--spring-play-exit) * 7px));
+}
+.journey[data-segment="1"] .springFeatureCalm {
+  animation: none;
+  opacity: calc(1 - var(--spring-calm-exit));
+  translate: 0 calc(var(--spring-calm-exit) * -118vh);
+  scale: calc(1 - var(--spring-calm-exit) * .05);
+  filter: blur(calc(var(--spring-calm-exit) * 7px));
+}
+.journey[data-segment="1"] .springFeatureCuriosity {
+  animation: none;
+  opacity: calc(1 - var(--spring-curiosity-exit));
+  translate: 0 calc(var(--spring-curiosity-exit) * -118vh);
+  scale: calc(1 - var(--spring-curiosity-exit) * .05);
+  filter: blur(calc(var(--spring-curiosity-exit) * 7px));
+}
 .featureCard > span {
   display: grid;
   width: 42px;
@@ -2754,6 +2868,12 @@ img { display: block; }
   text-shadow: none;
   backdrop-filter: blur(22px) saturate(1.08);
 }
+.journey[data-segment="1"] .panelSummer .collectionHeading {
+  opacity: var(--summer-main-enter);
+  translate: 0 calc((1 - var(--summer-main-enter)) * 118vh);
+  scale: calc(.96 + var(--summer-main-enter) * .04);
+  filter: blur(calc((1 - var(--summer-main-enter)) * 9px));
+}
 .panelSummer .kicker {
   display: inline-flex;
   margin-left: 0;
@@ -2790,6 +2910,9 @@ img { display: block; }
   gap: 18px;
   align-items: center;
 }
+.journey[data-segment="1"] .panelSummer .productCards {
+  opacity: 1;
+}
 .productCard {
   position: relative;
   width: min(260px, 20vw);
@@ -2807,6 +2930,24 @@ img { display: block; }
 }
 .productCard:nth-child(2) { transform: translateY(-30px); }
 .productCard:nth-child(3) { transform: translateY(16px); }
+.journey[data-segment="1"] .panelSummer .productCard:nth-child(1) {
+  opacity: var(--summer-card-one-enter);
+  translate: 0 calc((1 - var(--summer-card-one-enter)) * -118vh);
+  scale: calc(.95 + var(--summer-card-one-enter) * .05);
+  filter: blur(calc((1 - var(--summer-card-one-enter)) * 8px));
+}
+.journey[data-segment="1"] .panelSummer .productCard:nth-child(2) {
+  opacity: var(--summer-card-two-enter);
+  translate: 0 calc((1 - var(--summer-card-two-enter)) * -118vh);
+  scale: calc(.95 + var(--summer-card-two-enter) * .05);
+  filter: blur(calc((1 - var(--summer-card-two-enter)) * 8px));
+}
+.journey[data-segment="1"] .panelSummer .productCard:nth-child(3) {
+  opacity: var(--summer-card-three-enter);
+  translate: 0 calc((1 - var(--summer-card-three-enter)) * -118vh);
+  scale: calc(.95 + var(--summer-card-three-enter) * .05);
+  filter: blur(calc((1 - var(--summer-card-three-enter)) * 8px));
+}
 .productCard::after {
   content: "";
   position: absolute;
@@ -3489,6 +3630,22 @@ img { display: block; }
     filter: blur(0);
   }
 }
+@keyframes seasonBridgeDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(16vw, 8px, 0) rotate(0deg) scale(.62);
+  }
+  12% { opacity: .86; }
+  52% {
+    opacity: 1;
+    transform: translate3d(-48vw, var(--bridge-lift), 0) rotate(145deg) scale(1);
+  }
+  88% { opacity: .72; }
+  100% {
+    opacity: 0;
+    transform: translate3d(-116vw, calc(var(--bridge-lift) * .4), 0) rotate(310deg) scale(.76);
+  }
+}
 @keyframes summerGlint {
   0%, 100% { opacity: .12; scale: .72 1; }
   45% { opacity: .68; scale: 1.18 1; }
@@ -3527,12 +3684,12 @@ img { display: block; }
 }
 @keyframes summerTideBreath {
   0%, 100% {
-    opacity: .55;
-    transform: translate3d(calc(var(--summer-p) * -13vw - .5vw), 5px, 0) scaleX(.96);
+    opacity: calc(var(--summer-water-alpha) * .55);
+    transform: translate3d(calc(var(--summer-p) * -13vw + var(--summer-mid-enter-x) - .5vw), 5px, 0) scaleX(.96);
   }
   50% {
-    opacity: .9;
-    transform: translate3d(calc(var(--summer-p) * -13vw + .35vw), -3px, 0) scaleX(1.035);
+    opacity: calc(var(--summer-water-alpha) * .9);
+    transform: translate3d(calc(var(--summer-p) * -13vw + var(--summer-mid-enter-x) + .35vw), -3px, 0) scaleX(1.035);
   }
 }
 @keyframes summerCrabTracks {
@@ -3953,6 +4110,7 @@ img { display: block; }
   .summerBeachLife,
   .summerCrab,
   .summerBird,
+  .seasonBridge i,
   .springCloud,
   .springFarHills,
   .springDepthLayer,
