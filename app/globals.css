@@ -2075,6 +2075,11 @@ img { display: block; }
     inset 0 1px 0 rgba(255,255,255,.72);
   text-shadow: none;
   backdrop-filter: blur(22px) saturate(1.12);
+  opacity: 0;
+  translate: 0 calc(100vh + 55%);
+  scale: .97;
+  filter: blur(10px);
+  will-change: translate, scale, opacity, filter;
 }
 .panelSpring .kicker {
   display: inline-flex;
@@ -2164,7 +2169,11 @@ img { display: block; }
     0 28px 60px rgba(74,28,70,.16),
     inset 0 1px 0 rgba(255,255,255,.78);
   backdrop-filter: blur(18px) saturate(1.14);
-  animation: springCardBreathe 6.4s ease-in-out infinite;
+  opacity: 0;
+  translate: 0 calc(-100vh - 55%);
+  scale: .94;
+  filter: blur(9px);
+  will-change: translate, scale, opacity, filter;
 }
 .featureCard::before,
 .featureCard::after {
@@ -2195,11 +2204,21 @@ img { display: block; }
 }
 .cardHigh {
   transform: translateY(-45px) rotate(-2deg);
-  animation-delay: -2.1s;
 }
 .cardLow {
   transform: translateY(48px) rotate(2deg);
-  animation-delay: -4.3s;
+}
+.journey[data-scene="1"] .panelSpring .compactCopy {
+  animation: springMainCardRise 1.08s .08s cubic-bezier(.18,.86,.22,1) both;
+}
+.journey[data-scene="1"] .springFeatureCuriosity {
+  animation: springFeatureDrop 1.02s 1.12s cubic-bezier(.2,.82,.25,1) both;
+}
+.journey[data-scene="1"] .springFeatureCalm {
+  animation: springFeatureDrop 1.02s 1.68s cubic-bezier(.2,.82,.25,1) both;
+}
+.journey[data-scene="1"] .springFeaturePlay {
+  animation: springFeatureDrop 1.02s 2.24s cubic-bezier(.2,.82,.25,1) both;
 }
 .featureCard > span {
   display: grid;
@@ -2875,8 +2894,53 @@ img { display: block; }
   from { transform: rotate(14deg) scaleY(.52); opacity: .4; }
   to { transform: rotate(-22deg) scaleY(1); opacity: .82; }
 }
-@keyframes springCardBreathe {
-  50% { translate: 0 -7px; }
+@keyframes springMainCardRise {
+  0% {
+    opacity: 0;
+    translate: 0 calc(100vh + 55%);
+    scale: .97;
+    filter: blur(10px);
+  }
+  76% {
+    opacity: 1;
+    translate: 0 -10px;
+    scale: 1.006;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: blur(0);
+  }
+}
+@keyframes springFeatureDrop {
+  0% {
+    opacity: 0;
+    translate: 0 calc(-100vh - 55%);
+    scale: .94;
+    filter: blur(9px);
+  }
+  67% {
+    opacity: 1;
+    translate: 0 14px;
+    scale: 1.012;
+    filter: blur(0);
+  }
+  81% {
+    translate: 0 -7px;
+    scale: .996;
+  }
+  92% {
+    translate: 0 3px;
+    scale: 1.003;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: blur(0);
+  }
 }
 @keyframes sunBreath {
   50% { transform: scale(1.12); opacity: .35; }
@@ -3252,6 +3316,13 @@ img { display: block; }
   .springBee::after,
   .featureCard {
     animation: none !important;
+  }
+  .panelSpring .compactCopy,
+  .panelSpring .featureCard {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: none;
   }
   .nightStars img,
   .introStarGlints i,

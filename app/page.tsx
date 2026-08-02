@@ -716,17 +716,17 @@ export default function Home() {
                 <p className="springNote">Respira. La historia acaba de despertar.</p>
               </div>
               <div className="featureCards">
-                <div className="featureCard cardHigh">
+                <div className="featureCard cardHigh springFeatureCuriosity">
                   <span>01</span>
                   <b>Curiosidad</b>
                   <p>Una sorpresa distinta en cada recorrido.</p>
                 </div>
-                <div className="featureCard">
+                <div className="featureCard springFeatureCalm">
                   <span>02</span>
                   <b>Calma</b>
                   <p>Texturas y colores diseñados para respirar.</p>
                 </div>
-                <div className="featureCard cardLow">
+                <div className="featureCard cardLow springFeaturePlay">
                   <span>03</span>
                   <b>Juego</b>
                   <p>Sin reglas. Sólo abre, combina y descubre.</p>
