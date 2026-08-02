@@ -1626,18 +1626,18 @@ img { display: block; }
 }
 .summerMidBeachLife {
   position: absolute;
-  z-index: 4;
+  z-index: 7;
   left: -4%;
   top: -3%;
   width: 108%;
   height: 106%;
   transform:
     translate3d(
-      calc(var(--summer-p) * -16vw + var(--mx) * -4px),
-      calc(var(--my) * -2.5px),
+      calc(var(--summer-p) * -34vw + var(--mx) * -7px),
+      calc(var(--my) * -5px),
       0
     )
-    scale(1.045);
+    scale(1.055);
   transform-origin: center bottom;
   pointer-events: none;
   will-change: transform;
@@ -1682,7 +1682,7 @@ img { display: block; }
 }
 .summerBeachLife {
   position: absolute;
-  z-index: 5;
+  z-index: 8;
   left: -4%;
   top: -3%;
   width: 108%;
@@ -1750,9 +1750,9 @@ img { display: block; }
   bottom: 1%;
   height: 13%;
   border-radius: 50%;
-  background: rgba(82,45,65,.34);
-  filter: blur(5px);
-  transform: scaleX(.9);
+  background: rgba(82,45,65,.43);
+  filter: blur(4px);
+  transform: scaleX(.94);
 }
 .summerCrab::after {
   content: "";
@@ -1792,23 +1792,25 @@ img { display: block; }
   animation: summerCrabIdleOne 7.2s ease-in-out infinite alternate;
 }
 .summerCrabMid {
-  left: 15vw;
-  bottom: 31vh;
+  left: 38vw;
+  bottom: 9vh;
   width: clamp(56px, 5.2vw, 100px);
   filter: saturate(.9) brightness(.98);
 }
 .summerCrabTwo {
-  right: 7vw;
-  bottom: 18vh;
+  right: 8vw;
+  bottom: 10vh;
   width: clamp(68px, 6.7vw, 130px);
   animation: summerCrabIdleTwo 8.4s -2.6s ease-in-out infinite alternate;
 }
 .summerShellCluster {
   position: absolute;
-  right: 3vw;
-  bottom: 18vh;
+  right: 19vw;
+  bottom: 5vh;
   width: clamp(118px, 11vw, 215px);
-  filter: drop-shadow(0 12px 14px rgba(98,48,66,.2));
+  filter:
+    drop-shadow(0 5px 2px rgba(82,45,65,.26))
+    drop-shadow(0 12px 14px rgba(98,48,66,.2));
   transform: rotate(2deg);
 }
 .summerBirds {
