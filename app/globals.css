@@ -24,6 +24,7 @@ img { display: block; }
 .journey {
   --p: 0;
   --spring-p: -.2;
+  --summer-p: -.4;
   --story-p: 0;
   --travel: 0;
   --copy-alpha: 1;
@@ -437,7 +438,7 @@ img { display: block; }
   width: 40vw;
   height: 40vw;
   border-radius: 50%;
-  opacity: calc(var(--s1) * .48 + var(--s2) * .82);
+  opacity: calc(var(--s1) * .48);
   background: radial-gradient(circle, rgba(255,246,198,.42), transparent 68%);
   filter: blur(18px);
 }
@@ -449,7 +450,7 @@ img { display: block; }
   width: clamp(92px, 9vw, 164px);
   aspect-ratio: 1;
   border-radius: 50%;
-  opacity: calc(var(--s1) * .82 + var(--s2) * .56);
+  opacity: calc(var(--s1) * .82);
   background:
     radial-gradient(circle at 38% 34%, #fffde0 0 8%, #ffe59a 28%, #ffb96f 68%, #f47d73 100%);
   box-shadow:
@@ -563,7 +564,7 @@ img { display: block; }
 .midLandscapeRail,
 .treeRail,
 .nearLandscapeRail {
-  opacity: calc(1 - var(--s0) - var(--s1));
+  opacity: calc(1 - var(--s0) - var(--s1) - var(--s2));
   transition: filter 1.15s ease, opacity 1.15s ease;
 }
 .journey[data-scene="1"] .farLandscapeRail,
@@ -1355,6 +1356,120 @@ img { display: block; }
 .journey[data-scene="1"] .rabbitPairRight {
   animation: rabbitPairRight 18s cubic-bezier(.22,.78,.23,1) infinite;
 }
+.summerSeascape {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--s2);
+  pointer-events: none;
+  transition: opacity .2s linear;
+  will-change: opacity;
+}
+.summerSeaLayer {
+  position: absolute;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+.summerSeaBase {
+  z-index: 1;
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -7vw + var(--mx) * -2px),
+      calc(var(--my) * -1px),
+      0
+    )
+    scale(1.055);
+}
+.summerSeaGlints {
+  position: absolute;
+  z-index: 2;
+  inset: 34% 0 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.summerSeaGlints i {
+  position: absolute;
+  left: var(--glint-x);
+  top: var(--glint-y);
+  width: var(--glint-size);
+  height: 2px;
+  border-radius: 999px;
+  opacity: .34;
+  background: linear-gradient(90deg, transparent, #fffbdc, transparent);
+  box-shadow: 0 0 12px rgba(255,235,170,.7);
+  animation: summerGlint 3.8s var(--glint-delay) ease-in-out infinite;
+}
+.summerCliffsMid {
+  z-index: 3;
+  filter: saturate(.87) brightness(1.04) contrast(.94);
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -16vw + var(--mx) * -4px),
+      calc(var(--my) * -2.5px),
+      0
+    )
+    scale(1.045);
+}
+.summerCliffsNear {
+  z-index: 4;
+  filter: saturate(.98) brightness(.98) contrast(1.02);
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -34vw + var(--mx) * -7px),
+      calc(var(--my) * -5px),
+      0
+    )
+    scale(1.055);
+}
+.summerCoastFront {
+  z-index: 5;
+  filter: saturate(1.04) brightness(.93) contrast(1.06);
+  transform:
+    translate3d(
+      calc(var(--summer-p) * -58vw + var(--mx) * -11px),
+      calc(var(--my) * -8px),
+      0
+    )
+    scale(1.07);
+}
+.summerBirds {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 56%;
+}
+.summerBird {
+  position: absolute;
+  width: 30px;
+  height: 13px;
+  opacity: .56;
+  filter: drop-shadow(0 4px 4px rgba(69,40,73,.16));
+  animation: summerBirdTravel 16s linear infinite;
+}
+.summerBird::before,
+.summerBird::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 16px;
+  height: 7px;
+  border-top: 2px solid #674362;
+  border-radius: 50%;
+  transform-origin: center center;
+  animation: summerWing 1.15s ease-in-out infinite alternate;
+}
+.summerBird::before { left: 0; transform: rotate(13deg); }
+.summerBird::after { right: 0; transform: rotate(-13deg); animation-direction: alternate-reverse; }
+.summerBird1 { left: 17%; top: 23%; animation-delay: -3s; }
+.summerBird2 { left: 58%; top: 14%; scale: .78; animation-delay: -8s; }
+.summerBird3 { left: 76%; top: 31%; scale: .58; animation-delay: -12s; }
 .movingCloudLayer,
 .introWind {
   --ambient-opacity: var(--intro-moving-alpha);
@@ -1634,7 +1749,7 @@ img { display: block; }
   position: absolute;
   z-index: 13;
   inset: 0;
-  opacity: calc(1 - var(--s0) - var(--s1));
+  opacity: calc(1 - var(--s0) - var(--s1) - var(--s2));
   pointer-events: none;
   transition: opacity .25s linear;
 }
@@ -2247,17 +2362,53 @@ img { display: block; }
 
 .panelSummer {
   display: grid;
-  grid-template-columns: .55fr 1.45fr;
+  grid-template-columns: .74fr 1.26fr;
   align-items: center;
-  gap: 5vw;
+  gap: 4vw;
 }
-.panelSummer .kicker { color: #fff1a9; opacity: 1; }
+.panelSummer .collectionHeading {
+  max-width: 520px;
+  padding: 30px 34px 32px;
+  border: 1px solid rgba(255,255,245,.72);
+  border-radius: 34px;
+  color: #402047;
+  background:
+    radial-gradient(circle at 10% 0, rgba(255,255,233,.86), transparent 34%),
+    linear-gradient(145deg, rgba(255,251,239,.87), rgba(250,224,217,.74));
+  box-shadow:
+    0 30px 70px rgba(67,35,73,.18),
+    inset 0 1px 0 rgba(255,255,255,.86);
+  text-shadow: none;
+  backdrop-filter: blur(22px) saturate(1.08);
+}
+.panelSummer .kicker {
+  display: inline-flex;
+  margin-left: 0;
+  padding: 9px 14px;
+  border: 1px solid rgba(101,53,98,.18);
+  border-radius: 999px;
+  color: #6e3b67;
+  background: rgba(255,255,245,.62);
+  opacity: 1;
+}
 .panelSummer .collectionHeading h2 {
-  color: #fff0b8;
+  color: #3d2047;
+  font-family: var(--font-space), sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.07em;
+  text-shadow: none;
+}
+.panelSummer .collectionHeading h2 em {
+  color: #d26368;
   font-family: Georgia, serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.055em;
+}
+.panelSummer .bodyCopy {
+  color: #4e2b4d;
+  opacity: .82;
 }
 .productCards {
   position: relative;
@@ -2271,15 +2422,26 @@ img { display: block; }
   width: min(260px, 20vw);
   height: min(430px, 58vh);
   overflow: hidden;
-  border: 1px solid rgba(255,247,233,.26);
+  border: 1px solid rgba(255,251,239,.76);
   border-radius: 32px;
-  background: rgba(72,32,76,.22);
-  box-shadow: 0 28px 60px rgba(34,10,40,.2);
-  backdrop-filter: blur(15px);
-  transform: rotate(-2deg);
+  color: #fff8ea;
+  background: rgba(255,244,231,.4);
+  box-shadow:
+    0 30px 65px rgba(48,22,59,.22),
+    inset 0 1px 0 rgba(255,255,255,.7);
+  backdrop-filter: blur(12px);
+  transform: none;
 }
-.productCard:nth-child(2) { transform: translateY(-36px) rotate(1deg); }
-.productCard:nth-child(3) { transform: translateY(18px) rotate(3deg); }
+.productCard:nth-child(2) { transform: translateY(-30px); }
+.productCard:nth-child(3) { transform: translateY(16px); }
+.productCard::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 42% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(47,22,57,.08) 28%, rgba(43,19,52,.72));
+  pointer-events: none;
+}
 .productCard > span {
   position: absolute;
   z-index: 4;
@@ -2287,18 +2449,28 @@ img { display: block; }
   top: 20px;
   font-size: 9px;
   font-weight: 900;
+  color: #5c3159;
+  background: rgba(255,249,236,.78);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(102,51,94,.14);
+  border-radius: 50%;
 }
 .productCard img {
   position: absolute;
-  left: 50%;
-  top: 44%;
-  width: 160%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
 }
-.coralCard img { filter: hue-rotate(-18deg) saturate(1.1) brightness(1.08); }
-.plumCard img { filter: hue-rotate(36deg) saturate(.86) brightness(.86); }
+.coralCard img,
+.plumCard img { filter: none; }
 .productCard > div {
   position: absolute;
+  z-index: 4;
   left: 22px;
   right: 22px;
   bottom: 23px;
@@ -2306,7 +2478,8 @@ img { display: block; }
 .productCard b {
   display: block;
   font-family: var(--font-space), sans-serif;
-  font-size: 21px;
+  font-size: 23px;
+  text-shadow: 0 4px 16px rgba(39,15,48,.4);
 }
 .productCard small {
   display: block;
@@ -2316,6 +2489,7 @@ img { display: block; }
   letter-spacing: .13em;
   text-transform: uppercase;
   opacity: .6;
+  text-shadow: 0 3px 12px rgba(39,15,48,.35);
 }
 
 .panelAutumn {
@@ -2942,6 +3116,19 @@ img { display: block; }
     filter: blur(0);
   }
 }
+@keyframes summerGlint {
+  0%, 100% { opacity: .12; scale: .72 1; }
+  45% { opacity: .68; scale: 1.18 1; }
+}
+@keyframes summerBirdTravel {
+  0% { translate: 18vw 0; }
+  50% { translate: -5vw -1.8vh; }
+  100% { translate: -28vw .8vh; }
+}
+@keyframes summerWing {
+  from { rotate: -9deg; scale: 1 .7; }
+  to { rotate: 9deg; scale: 1 1.05; }
+}
 @keyframes sunBreath {
   50% { transform: scale(1.12); opacity: .35; }
 }
@@ -3175,6 +3362,14 @@ img { display: block; }
     padding: 22px 24px 24px;
     border-radius: 26px;
   }
+  .panelSummer .collectionHeading {
+    max-width: 390px;
+    padding: 22px 24px 24px;
+    border-radius: 26px;
+  }
+  .panelSummer .collectionHeading h2 {
+    font-size: clamp(54px, 14vw, 74px);
+  }
   .springNote { display: none; }
   .featureCards {
     position: absolute;
@@ -3198,7 +3393,7 @@ img { display: block; }
     gap: 8px;
   }
   .productCard { width: 31vw; height: 330px; border-radius: 22px; }
-  .productCard:nth-child(2) { transform: translateY(-22px) rotate(1deg); }
+  .productCard:nth-child(2) { transform: translateY(-22px); }
   .productCard img { width: 195%; }
   .productCard > div { left: 14px; right: 14px; bottom: 16px; }
   .productCard b { font-size: 15px; }
@@ -3279,6 +3474,10 @@ img { display: block; }
   .introPanoramaLayer,
   .introPanoramaMoon,
   .springSkyBackdrop,
+  .summerSeascape,
+  .summerSeaLayer,
+  .summerSeaGlints i,
+  .summerBird,
   .springCloud,
   .springFarHills,
   .springDepthLayer,

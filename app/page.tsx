@@ -272,6 +272,7 @@ export default function Home() {
         journey.style.setProperty("--night", night.toFixed(4));
         journey.style.setProperty("--moon", moon.toFixed(4));
         journey.style.setProperty("--spring-p", (progress - 0.2).toFixed(4));
+        journey.style.setProperty("--summer-p", (progress - 0.4).toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",
@@ -579,6 +580,46 @@ export default function Home() {
               <span className="springRabbit springRabbitB rabbitPairRight" />
             </div>
           </div>
+          <div className="summerSeascape" aria-hidden="true">
+            <img
+              className="summerSeaLayer summerSeaBase"
+              src="/assets/summer-sea-base-v1.png"
+              alt=""
+            />
+            <div className="summerSeaGlints">
+              {Array.from({ length: 18 }, (_, index) => (
+                <i
+                  key={`summer-glint-${index}`}
+                  style={{
+                    "--glint-x": `${8 + ((index * 29) % 86)}%`,
+                    "--glint-y": `${39 + ((index * 17) % 42)}%`,
+                    "--glint-size": `${18 + (index % 5) * 13}px`,
+                    "--glint-delay": `${-((index * 0.37) % 3.8)}s`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="summerSeaLayer summerCliffsMid"
+              src="/assets/summer-cliffs-mid-v1.png"
+              alt=""
+            />
+            <img
+              className="summerSeaLayer summerCliffsNear"
+              src="/assets/summer-cliffs-near-v1.png"
+              alt=""
+            />
+            <img
+              className="summerSeaLayer summerCoastFront"
+              src="/assets/summer-coast-front-v1.png"
+              alt=""
+            />
+            <div className="summerBirds">
+              <i className="summerBird summerBird1" />
+              <i className="summerBird summerBird2" />
+              <i className="summerBird summerBird3" />
+            </div>
+          </div>
           <div className="movingCloudLayer" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => (
               <span
@@ -737,23 +778,23 @@ export default function Home() {
             <article className="panel panelSummer">
               <div className="panelCopy collectionHeading">
                 <p className="kicker">02 · Verano</p>
-                <h2>Elige tu<br />universo.</h2>
+                <h2>Elige tu<br /><em>universo.</em></h2>
                 <p className="bodyCopy">Tres atmósferas. La misma dosis de magia.</p>
               </div>
               <div className="productCards">
                 <div className="productCard roseCard">
                   <span>01</span>
-                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <img src="/assets/summer-card-aurora-v1.png" alt="" />
                   <div><b>Aurora</b><small>Suave · Floral</small></div>
                 </div>
                 <div className="productCard coralCard">
                   <span>02</span>
-                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <img src="/assets/summer-card-solar-v1.png" alt="" />
                   <div><b>Solar</b><small>Cálida · Brillante</small></div>
                 </div>
                 <div className="productCard plumCard">
                   <span>03</span>
-                  <img src="/assets/magic-box-v2.png" alt="" />
+                  <img src="/assets/summer-card-midnight-v1.png" alt="" />
                   <div><b>Medianoche</b><small>Profunda · Cósmica</small></div>
                 </div>
               </div>
