@@ -591,6 +591,15 @@ export default function Home() {
               <i className="summerWaterBand summerWaterBandMid" />
               <i className="summerWaterBand summerWaterBandNear" />
             </div>
+            <div className="summerDolphinStage">
+              <i className="summerDolphinSplash summerDolphinSplashTakeoff" />
+              <i className="summerDolphinSplash summerDolphinSplashLanding" />
+              <img
+                className="summerDolphin"
+                src="/assets/summer-dolphin-v1.png"
+                alt=""
+              />
+            </div>
             <div className="summerSeaGlints">
               {Array.from({ length: 18 }, (_, index) => (
                 <i
