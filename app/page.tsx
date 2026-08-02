@@ -619,6 +619,11 @@ export default function Home() {
                 />
               ))}
             </div>
+            <div className="summerTideFoam">
+              <i />
+              <i />
+              <i />
+            </div>
             <img
               className="summerSeaLayer summerCliffsMid"
               src="/assets/summer-cliffs-mid-v1.png"
@@ -647,11 +652,6 @@ export default function Home() {
               />
             </div>
             <div className="summerBeachLife">
-              <div className="summerTideFoam">
-                <i />
-                <i />
-                <i />
-              </div>
               <span className="summerCrab summerCrabOne">
                 <img src="/assets/summer-crab-orange-v1.png" alt="" />
               </span>

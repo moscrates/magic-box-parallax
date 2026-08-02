@@ -1672,12 +1672,13 @@ img { display: block; }
 }
 .summerTideFoam {
   position: absolute;
-  z-index: 0;
+  z-index: 3;
   left: 23vw;
   right: 20vw;
   bottom: 17vh;
   height: 24px;
   opacity: .82;
+  transform: translate3d(calc(var(--summer-p) * -13vw), 0, 0);
   transform-origin: center center;
   animation: summerTideBreath 6.2s ease-in-out infinite;
 }
@@ -3471,8 +3472,14 @@ img { display: block; }
   to { translate: -2px 0; rotate: -.18deg; }
 }
 @keyframes summerTideBreath {
-  0%, 100% { opacity: .55; transform: translate3d(-.5vw, 5px, 0) scaleX(.96); }
-  50% { opacity: .9; transform: translate3d(.35vw, -3px, 0) scaleX(1.035); }
+  0%, 100% {
+    opacity: .55;
+    transform: translate3d(calc(var(--summer-p) * -13vw - .5vw), 5px, 0) scaleX(.96);
+  }
+  50% {
+    opacity: .9;
+    transform: translate3d(calc(var(--summer-p) * -13vw + .35vw), -3px, 0) scaleX(1.035);
+  }
 }
 @keyframes summerCrabTracks {
   from { opacity: .2; translate: -2px 0; }
