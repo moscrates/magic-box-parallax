@@ -1793,20 +1793,20 @@ img { display: block; }
 }
 .summerCrabMid {
   left: 15vw;
-  bottom: 23vh;
+  bottom: 31vh;
   width: clamp(56px, 5.2vw, 100px);
   filter: saturate(.9) brightness(.98);
 }
 .summerCrabTwo {
   right: 7vw;
-  bottom: 10.8vh;
+  bottom: 18vh;
   width: clamp(68px, 6.7vw, 130px);
   animation: summerCrabIdleTwo 8.4s -2.6s ease-in-out infinite alternate;
 }
 .summerShellCluster {
   position: absolute;
   right: 3vw;
-  bottom: 11vh;
+  bottom: 18vh;
   width: clamp(118px, 11vw, 215px);
   filter: drop-shadow(0 12px 14px rgba(98,48,66,.2));
   transform: rotate(2deg);
