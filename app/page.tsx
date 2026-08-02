@@ -345,6 +345,7 @@ export default function Home() {
           "--summer-p",
           (mapped.segment === 1 ? 0 : progress - 0.4).toFixed(4),
         );
+        journey.style.setProperty("--autumn-p", (progress - 0.6).toFixed(4));
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
@@ -858,6 +859,97 @@ export default function Home() {
               <i className="summerBird summerBird1" />
               <i className="summerBird summerBird2" />
               <i className="summerBird summerBird3" />
+            </div>
+          </div>
+          <div className="autumnForestScene" aria-hidden="true">
+            <img
+              className="autumnLayer autumnRiverBase"
+              src="/assets/autumn-river-base-v1.png"
+              alt=""
+            />
+            <div className="autumnMist autumnMistFar" />
+            <div className="autumnRainDepth autumnRainFar">
+              {rainDrops.slice(0, 22).map((drop, index) => (
+                <i
+                  key={`autumn-rain-far-${index}`}
+                  style={{
+                    "--left": `${drop.left}%`,
+                    "--delay": `${drop.delay}s`,
+                    "--duration": `${(drop.duration * 1.55).toFixed(2)}s`,
+                    "--length": `${Math.round(drop.length * 0.58)}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="autumnLayer autumnForestRear"
+              src="/assets/autumn-forest-rear-v1.png"
+              alt=""
+            />
+            <div className="autumnMist autumnMistMid" />
+            <div className="autumnRainDepth autumnRainMid">
+              {rainDrops.slice(10, 38).map((drop, index) => (
+                <i
+                  key={`autumn-rain-mid-${index}`}
+                  style={{
+                    "--left": `${(drop.left + 17) % 100}%`,
+                    "--delay": `${drop.delay - 0.7}s`,
+                    "--duration": `${(drop.duration * 1.12).toFixed(2)}s`,
+                    "--length": `${Math.round(drop.length * 0.82)}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <div className="autumnRiverRipples">
+              {Array.from({ length: 9 }, (_, index) => (
+                <i
+                  key={`autumn-ripple-${index}`}
+                  style={{
+                    "--ripple-x": `${37 + ((index * 17) % 31)}%`,
+                    "--ripple-y": `${55 + ((index * 13) % 34)}%`,
+                    "--ripple-delay": `${-((index * 0.47) % 3.4)}s`,
+                    "--ripple-scale": `${0.72 + (index % 4) * 0.19}`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="autumnLayer autumnForestMid"
+              src="/assets/autumn-forest-mid-v1.png"
+              alt=""
+            />
+            <div className="autumnFoxTrail">
+              <img src="/assets/autumn-fox-v1.png" alt="" />
+            </div>
+            <img
+              className="autumnLayer autumnForestFront"
+              src="/assets/autumn-forest-front-v1.png"
+              alt=""
+            />
+            <div className="autumnForestLights">
+              {Array.from({ length: 14 }, (_, index) => (
+                <i
+                  key={`autumn-light-${index}`}
+                  style={{
+                    "--light-x": `${4 + ((index * 29) % 92)}%`,
+                    "--light-y": `${68 + ((index * 11) % 25)}%`,
+                    "--light-delay": `${-((index * 0.61) % 5.2)}s`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <div className="autumnRainDepth autumnRainNear">
+              {rainDrops.slice(4, 34).map((drop, index) => (
+                <i
+                  key={`autumn-rain-near-${index}`}
+                  style={{
+                    "--left": `${(drop.left + 41) % 100}%`,
+                    "--delay": `${drop.delay - 1.3}s`,
+                    "--duration": `${(drop.duration * 0.78).toFixed(2)}s`,
+                    "--length": `${Math.round(drop.length * 1.18)}px`,
+                  } as CSSProperties}
+                />
+              ))}
             </div>
           </div>
           <div className="movingCloudLayer" aria-hidden="true">
