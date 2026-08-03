@@ -1161,13 +1161,13 @@ export default function Home() {
               {Array.from({ length: 8 }, (_, index) => <i key={`winter-step-${index}`} />)}
             </div>
             <img
-              className="winterLayer winterSnowFront"
-              src="/assets/winter-snow-front-v2.png"
+              className="winterAnimal winterSnowman"
+              src="/assets/winter-snowman-v1.png"
               alt=""
             />
             <img
-              className="winterAnimal winterSnowman"
-              src="/assets/winter-snowman-v1.png"
+              className="winterLayer winterSnowFront"
+              src="/assets/winter-snow-front-v2.png"
               alt=""
             />
             <div className="winterSnowDepth winterSnowNear">

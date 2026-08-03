@@ -2632,9 +2632,9 @@ img { display: block; }
   animation: winterDeerBreathe 7s ease-in-out infinite;
 }
 .winterSnowman {
-  z-index: 11;
+  z-index: 9;
   left: -1.5%;
-  bottom: -7%;
+  bottom: -10%;
   width: clamp(165px, 15.5vw, 255px);
   transform-origin: center bottom;
   filter:
