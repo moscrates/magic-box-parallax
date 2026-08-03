@@ -2137,10 +2137,10 @@ img { display: block; }
 .autumnFoxTrail {
   position: absolute;
   z-index: 9;
-  left: 53vw;
+  left: -28vw;
   bottom: -5vh;
   width: clamp(260px, 24vw, 460px);
-  opacity: 0;
+  opacity: 1;
   filter: drop-shadow(0 14px 12px rgba(41,15,35,.4));
   will-change: transform, opacity;
 }
@@ -2149,7 +2149,7 @@ img { display: block; }
   height: auto;
 }
 .journey[data-scene="3"] .autumnFoxTrail {
-  animation: autumnFoxWalk 18s .8s cubic-bezier(.36,.04,.24,.98) infinite;
+  animation: autumnFoxWalk 22s 1s linear infinite both;
 }
 .autumnForestLights {
   position: absolute;
@@ -4088,24 +4088,15 @@ img { display: block; }
   50% { opacity: .9; transform: translateY(-5px) scale(1.12); }
 }
 @keyframes autumnFoxWalk {
-  0%, 5% {
-    opacity: 0;
-    transform: translate3d(0, 3%, 0) rotate(-1deg);
-  }
-  8% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0);
-  }
-  20% { transform: translate3d(5vw, -1.2%, 0) rotate(.5deg); }
-  34% { transform: translate3d(11vw, 0, 0) rotate(-.4deg); }
-  52% {
-    opacity: 1;
-    transform: translate3d(19vw, -1%, 0) rotate(.4deg);
-  }
-  60%, 100% {
-    opacity: 0;
-    transform: translate3d(24vw, 2%, 0) rotate(1deg);
-  }
+  0% { transform: translate3d(0, 0, 0) rotate(-.4deg); }
+  12% { transform: translate3d(17vw, -1.1%, 0) rotate(.35deg); }
+  25% { transform: translate3d(35vw, 0, 0) rotate(-.3deg); }
+  38% { transform: translate3d(53vw, -1.2%, 0) rotate(.4deg); }
+  51% { transform: translate3d(71vw, 0, 0) rotate(-.35deg); }
+  64% { transform: translate3d(89vw, -1.1%, 0) rotate(.35deg); }
+  77% { transform: translate3d(107vw, 0, 0) rotate(-.3deg); }
+  89% { transform: translate3d(124vw, -1%, 0) rotate(.35deg); }
+  100% { transform: translate3d(140vw, 0, 0) rotate(0); }
 }
 @keyframes autumnQuoteEnter {
   from { transform: translate3d(-4vw, 3vh, 0) scale(.97); filter: blur(5px); }
