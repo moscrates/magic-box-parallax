@@ -426,6 +426,7 @@ export default function Home() {
           (mapped.segment === 1 ? 0 : progress - 0.4).toFixed(4),
         );
         journey.style.setProperty("--autumn-p", (progress - 0.6).toFixed(4));
+        journey.style.setProperty("--winter-p", (progress - 0.8).toFixed(4));
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
@@ -1072,6 +1073,108 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <div className="winterCabinScene" aria-hidden="true">
+            <img
+              className="winterLayer winterCabinBase"
+              src="/assets/winter-cabin-base-v1.png"
+              alt=""
+            />
+            <div className="winterSnowDepth winterSnowFar">
+              {snowFlakes.slice(0, 18).map((flake, index) => (
+                <i
+                  key={`winter-snow-far-${index}`}
+                  style={{
+                    "--left": `${flake.left}%`,
+                    "--delay": `${flake.delay}s`,
+                    "--duration": `${(flake.duration * 1.75).toFixed(2)}s`,
+                    "--size": `${Math.max(2, flake.size * 0.42)}px`,
+                    "--drift": `${flake.drift * 0.45}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="winterLayer winterPinesRear"
+              src="/assets/winter-pines-rear-v1.png"
+              alt=""
+            />
+            <div className="winterMistBand" />
+            <div className="winterSnowDepth winterSnowMid">
+              {snowFlakes.slice(10, 34).map((flake, index) => (
+                <i
+                  key={`winter-snow-mid-${index}`}
+                  style={{
+                    "--left": `${(flake.left + 13) % 100}%`,
+                    "--delay": `${flake.delay - 0.8}s`,
+                    "--duration": `${(flake.duration * 1.18).toFixed(2)}s`,
+                    "--size": `${Math.max(3, flake.size * 0.72)}px`,
+                    "--drift": `${flake.drift * 0.82}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="winterLayer winterCabinMid"
+              src="/assets/winter-cabin-mid-v1.png"
+              alt=""
+            />
+            <div className="winterWindowAura" />
+            <div className="winterChimneySmoke">
+              {Array.from({ length: 7 }, (_, index) => (
+                <i
+                  key={`winter-smoke-${index}`}
+                  style={{
+                    "--smoke-delay": `${-index * 1.08}s`,
+                    "--smoke-drift": `${(index % 2 ? 1 : -1) * (12 + index * 4)}px`,
+                    "--smoke-size": `${26 + (index % 3) * 12}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <div className="winterChimneySparks">
+              {Array.from({ length: 8 }, (_, index) => (
+                <i
+                  key={`winter-spark-${index}`}
+                  style={{
+                    "--spark-delay": `${-index * 0.73}s`,
+                    "--spark-x": `${(index % 4) * 9 - 12}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="winterAnimal winterCardinal"
+              src="/assets/winter-cardinal-v1.png"
+              alt=""
+            />
+            <img
+              className="winterAnimal winterOwl"
+              src="/assets/winter-owl-v1.png"
+              alt=""
+            />
+            <div className="winterFootprints">
+              {Array.from({ length: 8 }, (_, index) => <i key={`winter-step-${index}`} />)}
+            </div>
+            <img
+              className="winterLayer winterSnowFront"
+              src="/assets/winter-snow-front-v1.png"
+              alt=""
+            />
+            <div className="winterSnowDepth winterSnowNear">
+              {snowFlakes.slice(4, 38).map((flake, index) => (
+                <i
+                  key={`winter-snow-near-${index}`}
+                  style={{
+                    "--left": `${(flake.left + 37) % 100}%`,
+                    "--delay": `${flake.delay - 1.6}s`,
+                    "--duration": `${(flake.duration * 0.78).toFixed(2)}s`,
+                    "--size": `${Math.max(5, flake.size * 1.12)}px`,
+                    "--drift": `${flake.drift * 1.25}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+          </div>
           <div className="movingCloudLayer" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => (
               <span
@@ -1277,15 +1380,15 @@ export default function Home() {
                 <h2>Baja el ritmo.<br /><em>Sube la magia.</em></h2>
               </div>
               <div className="ritualCard">
-                <span className="ritualNumber">3</span>
+                <span className="ritualNumber">03</span>
                 <div>
-                  <b>minutos para volver</b>
-                  <p>Abre. Respira. Elige una pequeña sorpresa.</p>
+                  <b>Un refugio para volver</b>
+                  <p>Entra. Respira. Quédate un momento.</p>
                 </div>
               </div>
               <div className="testimonial">
-                <p>“Se siente como abrir una ventana a otro mundo.”</p>
-                <span>Marina · Exploradora 024</span>
+                <p>“Afuera nieva. Adentro empieza otra historia.”</p>
+                <span>Dulce Universo · Ritual de invierno</span>
               </div>
             </article>
 

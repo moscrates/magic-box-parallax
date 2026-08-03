@@ -26,6 +26,7 @@ img { display: block; }
   --spring-p: -.2;
   --summer-p: -.4;
   --autumn-p: -.6;
+  --winter-p: -.8;
   --story-p: 0;
   --travel: 0;
   --copy-alpha: 1;
@@ -611,7 +612,7 @@ img { display: block; }
 .midLandscapeRail,
 .treeRail,
 .nearLandscapeRail {
-  opacity: calc(1 - var(--s0) - var(--s1) - var(--s2) - var(--s3));
+  opacity: var(--s5);
   transition: filter 1.15s ease, opacity 1.15s ease;
 }
 .journey[data-scene="1"] .farLandscapeRail,
@@ -2447,11 +2448,260 @@ img { display: block; }
 .ridgeLeafRail i:nth-child(3n) { background: #a34c58; }
 .ridgeLeafRail i:nth-child(4n) { background: #e69a69; }
 
+.winterCabinScene {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--s4);
+  pointer-events: none;
+  background: #595386;
+  transition: opacity .2s linear;
+  will-change: opacity;
+}
+.winterLayer {
+  position: absolute;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+.winterCabinBase {
+  z-index: 1;
+  filter: saturate(.96) brightness(.9) contrast(1.04);
+  transform:
+    translate3d(
+      calc(var(--winter-p) * -2.5vw + var(--mx) * -1.4px),
+      calc(var(--my) * -1px),
+      0
+    )
+    scale(1.055);
+}
+.winterPinesRear {
+  z-index: 3;
+  top: 2%;
+  height: 100%;
+  filter: saturate(.88) brightness(.92)
+    drop-shadow(0 18px 28px rgba(41,28,72,.18));
+  transform:
+    translate3d(
+      calc(var(--winter-p) * -6vw + var(--mx) * -3px),
+      calc(var(--my) * -2px),
+      0
+    )
+    scale(1.04);
+}
+.winterCabinMid {
+  z-index: 6;
+  top: 1%;
+  height: 102%;
+  filter: saturate(.98) brightness(.98) contrast(1.04)
+    drop-shadow(0 26px 35px rgba(39,22,61,.28));
+  transform:
+    translate3d(
+      calc(var(--winter-p) * -11vw + var(--mx) * -5px),
+      calc(var(--my) * -3.6px),
+      0
+    )
+    scale(1.045);
+}
+.winterSnowFront {
+  z-index: 10;
+  top: 0;
+  height: 104%;
+  filter: saturate(.96) brightness(.98) contrast(1.03)
+    drop-shadow(0 -18px 32px rgba(42,26,72,.2));
+  transform:
+    translate3d(
+      calc(var(--winter-p) * -19vw + var(--mx) * -8px),
+      calc(var(--my) * -5.5px),
+      0
+    )
+    scale(1.055);
+}
+.winterMistBand {
+  position: absolute;
+  z-index: 4;
+  left: -12%;
+  right: -12%;
+  bottom: 22%;
+  height: 22%;
+  opacity: .52;
+  background:
+    radial-gradient(ellipse at 24% 48%, rgba(245,234,255,.34), transparent 35%),
+    radial-gradient(ellipse at 72% 55%, rgba(214,217,255,.3), transparent 38%),
+    linear-gradient(90deg, transparent, rgba(234,225,255,.18), transparent);
+  filter: blur(18px);
+  animation: winterMistDrift 14s ease-in-out infinite alternate;
+}
+.winterWindowAura {
+  position: absolute;
+  z-index: 7;
+  left: 61.5%;
+  top: 43%;
+  width: 31%;
+  height: 34%;
+  border-radius: 45%;
+  opacity: .72;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 64% 42%, rgba(255,204,94,.92) 0 3%, rgba(255,151,65,.38) 10%, transparent 28%),
+    radial-gradient(circle at 35% 44%, rgba(255,205,108,.72), transparent 23%);
+  filter: blur(11px);
+  animation: winterWindowBreathe 4.8s ease-in-out infinite;
+}
+.winterChimneySmoke {
+  position: absolute;
+  z-index: 8;
+  left: 78.6%;
+  top: 8.5%;
+  width: 9vw;
+  height: 34vh;
+}
+.winterChimneySmoke i {
+  position: absolute;
+  left: 18%;
+  bottom: 0;
+  width: var(--smoke-size);
+  height: var(--smoke-size);
+  border-radius: 48% 52% 63% 37%;
+  opacity: 0;
+  background: rgba(235,229,249,.56);
+  box-shadow:
+    12px 5px 0 rgba(219,213,239,.28),
+    -9px 11px 0 rgba(245,239,255,.22);
+  filter: blur(3px);
+  animation: winterSmokeRise 7.6s var(--smoke-delay) ease-out infinite;
+}
+.winterChimneySparks {
+  position: absolute;
+  z-index: 9;
+  left: 78.7%;
+  top: 9.4%;
+  width: 80px;
+  height: 170px;
+}
+.winterChimneySparks i {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #ffd58c;
+  box-shadow: 0 0 9px #ffb86f;
+  animation: winterSparkRise 4.3s var(--spark-delay) ease-out infinite;
+}
+.winterAnimal {
+  position: absolute;
+  z-index: 8;
+  width: clamp(140px, 16vw, 270px);
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(35,24,62,.2));
+  will-change: transform, opacity;
+}
+.winterCardinal {
+  right: 20%;
+  bottom: 16%;
+  transform-origin: center bottom;
+  animation: winterCardinalVisit 15s ease-in-out infinite;
+}
+.winterOwl {
+  left: 7%;
+  top: 18%;
+  width: clamp(125px, 13vw, 220px);
+  opacity: .92;
+  transform-origin: center 78%;
+  animation: winterOwlWatch 8s ease-in-out infinite;
+}
+.winterFootprints {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+}
+.winterFootprints i {
+  position: absolute;
+  width: clamp(6px, .7vw, 11px);
+  aspect-ratio: .58;
+  border-radius: 70% 70% 55% 55%;
+  opacity: .36;
+  background: #8277ac;
+  filter: blur(.2px);
+  transform: rotate(31deg);
+  box-shadow: 7px 4px 0 rgba(115,104,156,.72);
+}
+.winterFootprints i:nth-child(1) { left: 50%; top: 89%; }
+.winterFootprints i:nth-child(2) { left: 53%; top: 84%; scale: .92; }
+.winterFootprints i:nth-child(3) { left: 56%; top: 79%; scale: .84; }
+.winterFootprints i:nth-child(4) { left: 59%; top: 74%; scale: .76; }
+.winterFootprints i:nth-child(5) { left: 62%; top: 69%; scale: .68; }
+.winterFootprints i:nth-child(6) { left: 65%; top: 65%; scale: .6; }
+.winterFootprints i:nth-child(7) { left: 68%; top: 61%; scale: .52; }
+.winterFootprints i:nth-child(8) { left: 71%; top: 57%; scale: .45; }
+.winterSnowDepth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winterSnowDepth i {
+  position: absolute;
+  left: var(--left);
+  top: -10%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(255,250,255,.94);
+  animation: snowFall var(--duration) var(--delay) linear infinite;
+}
+.winterSnowFar { z-index: 2; opacity: .48; filter: blur(.6px); }
+.winterSnowMid { z-index: 5; opacity: .72; filter: blur(.15px); }
+.winterSnowNear { z-index: 12; opacity: .9; }
+.winterSnowNear i { box-shadow: 0 0 12px rgba(255,255,255,.55); }
+
+@keyframes winterMistDrift {
+  from { transform: translate3d(-2vw, 0, 0) scaleX(.98); }
+  to { transform: translate3d(3vw, -1vh, 0) scaleX(1.05); }
+}
+@keyframes winterWindowBreathe {
+  0%, 100% { opacity: .55; scale: .94; }
+  50% { opacity: .94; scale: 1.08; }
+}
+@keyframes winterSmokeRise {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(.55) rotate(0); }
+  14% { opacity: .62; }
+  70% { opacity: .32; }
+  100% { opacity: 0; transform: translate3d(var(--smoke-drift), -29vh, 0) scale(2.25) rotate(24deg); }
+}
+@keyframes winterSparkRise {
+  0%, 68% { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); }
+  72% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--spark-x), -140px, 0) scale(.1); }
+}
+@keyframes winterCardinalVisit {
+  0%, 10% { opacity: 0; transform: translate3d(9vw, -8vh, 0) rotate(7deg) scale(.82); }
+  15% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); }
+  18% { transform: translate3d(0, -4px, 0) rotate(2deg) scale(1); }
+  21%, 72% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+  78%, 100% { opacity: 0; transform: translate3d(-12vw, -13vh, 0) rotate(-8deg) scale(.86); }
+}
+@keyframes winterOwlWatch {
+  0%, 36%, 100% { transform: rotate(0deg); }
+  42%, 59% { transform: rotate(-4deg); }
+  64%, 82% { transform: rotate(3deg); }
+}
+
 .winterCapRail {
   z-index: 13;
   bottom: -8vh;
   height: 40vh;
-  opacity: calc(var(--s4) * .9);
+  opacity: 0;
   transform: translate3d(calc(var(--p) * -660vw), calc(var(--my) * -8px), 0) scale(1.05);
 }
 .winterCapRail img {
@@ -2469,7 +2719,7 @@ img { display: block; }
   position: absolute;
   z-index: 13;
   inset: 0;
-  opacity: calc(1 - var(--s0) - var(--s1) - var(--s2));
+  opacity: var(--s5);
   pointer-events: none;
   transition: opacity .25s linear;
 }
@@ -3407,44 +3657,80 @@ img { display: block; }
 
 .panelWinter {
   display: grid;
-  grid-template-columns: 1fr .55fr .55fr;
+  grid-template-columns: minmax(440px, .88fr) minmax(220px, .4fr) 1fr;
   align-items: center;
-  gap: 28px;
+  gap: clamp(18px, 2vw, 34px);
 }
-.panelWinter .kicker { color: #e4e4ff; opacity: 1; }
+.panelWinter .kicker { color: #8a648f; opacity: 1; }
 .panelWinter .winterCopy h2 {
-  color: #f3efff;
+  color: #3c2855;
   text-transform: uppercase;
   letter-spacing: -.065em;
 }
-.winterCopy { max-width: 690px; }
+.panelWinter .winterCopy h2 em {
+  color: #bd6485;
+  text-transform: none;
+}
+.winterCopy {
+  max-width: 640px;
+  padding: clamp(28px, 3.2vw, 54px);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 38px;
+  background: linear-gradient(135deg, rgba(255,250,247,.9), rgba(234,225,246,.78));
+  box-shadow:
+    0 28px 70px rgba(33,20,56,.22),
+    inset 0 1px rgba(255,255,255,.82);
+  backdrop-filter: blur(20px) saturate(1.12);
+}
+.winterCopy::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  top: 24px;
+  width: 62px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(130,103,155,.2);
+  box-shadow: inset 0 0 24px rgba(255,205,139,.18);
+}
 .ritualCard,
 .testimonial {
   position: relative;
   z-index: 9;
-  padding: 30px;
-  border: 1px solid rgba(255,247,233,.26);
+  grid-column: 2;
+  grid-row: 1;
+  width: min(100%, 300px);
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,.5);
   border-radius: 30px;
-  background: rgba(48,34,68,.3);
-  backdrop-filter: blur(18px);
+  color: #4b315d;
+  background: linear-gradient(145deg, rgba(245,239,255,.78), rgba(218,205,237,.56));
+  box-shadow: 0 22px 42px rgba(35,23,59,.18);
+  backdrop-filter: blur(16px) saturate(1.08);
 }
-.ritualCard { transform: translateY(-50px) rotate(-2deg); }
-.testimonial { transform: translateY(70px) rotate(2deg); }
+.ritualCard { align-self: start; margin-top: 16vh; transform: rotate(-1.5deg); }
+.testimonial {
+  align-self: end;
+  margin-bottom: 13vh;
+  transform: translateX(4vw) rotate(1.5deg);
+  background: linear-gradient(145deg, rgba(73,50,96,.82), rgba(92,64,115,.66));
+  color: #fff8f0;
+}
 .ritualNumber {
   display: block;
-  color: #f8d7ef;
+  color: #bd6485;
   font-family: var(--font-space), sans-serif;
-  font-size: 92px;
+  font-size: 68px;
   font-weight: 650;
   line-height: .8;
 }
-.ritualCard b { display: block; margin-top: 42px; font-size: 16px; }
+.ritualCard b { display: block; margin-top: 28px; font-size: 15px; }
 .ritualCard p,
 .testimonial p { margin: 10px 0 0; font-size: 13px; line-height: 1.65; opacity: .76; }
-.testimonial p { margin: 0; font-family: Georgia, serif; font-size: 24px; line-height: 1.25; }
+.testimonial p { margin: 0; font-family: Georgia, serif; font-size: 20px; line-height: 1.32; }
 .testimonial span {
   display: block;
-  margin-top: 52px;
+  margin-top: 28px;
   font-size: 8px;
   font-weight: 900;
   letter-spacing: .16em;
@@ -3550,7 +3836,7 @@ img { display: block; }
 .leafLayer i:nth-child(4n) { background: #ec9670; }
 .leafLayer i:nth-child(5n) { background: #c99a54; }
 .leafLayer i:nth-child(7n) { background: #b54d42; }
-.snowLayer { opacity: var(--snow); }
+.snowLayer { opacity: calc(var(--snow) * .22); }
 .snowLayer i {
   position: absolute;
   left: var(--left);
@@ -4284,7 +4570,9 @@ img { display: block; }
   .panelSpring { grid-template-columns: .62fr 1.38fr; gap: 3vw; }
   .featureCard { padding: 20px; }
   .productCard { width: 21vw; }
-  .panelWinter { grid-template-columns: .9fr .55fr .55fr; }
+  .panelWinter { grid-template-columns: minmax(380px, .9fr) minmax(210px, .42fr) .68fr; }
+  .winterAnimal { width: clamp(120px, 18vw, 210px); }
+  .winterOwl { left: 2%; }
 }
 
 @media (max-width: 780px) {
@@ -4301,6 +4589,34 @@ img { display: block; }
   .panelWinter {
     display: block;
   }
+  .winterCopy {
+    max-width: min(92vw, 520px);
+    padding: 28px;
+  }
+  .panelWinter .winterCopy { padding: 28px; }
+  .panelWinter .winterCopy h2 { font-size: clamp(52px, 13vw, 76px); }
+  .panelWinter .ritualCard {
+    position: absolute;
+    left: 24px;
+    bottom: 12vh;
+    width: min(54vw, 250px);
+    margin: 0;
+  }
+  .panelWinter .testimonial { display: none; }
+  .winterCabinMid {
+    left: 10%;
+    width: 128%;
+    object-position: 68% center;
+  }
+  .winterPinesRear,
+  .winterSnowFront {
+    left: -34%;
+    width: 168%;
+  }
+  .winterChimneySmoke { left: 82%; }
+  .winterChimneySparks { left: 82%; }
+  .winterOwl { display: none; }
+  .winterCardinal { right: 8%; bottom: 18%; }
   .heroCopy { padding-top: 4vh; }
   .heroCopy h1 { font-size: clamp(82px, 22vw, 112px); }
   .lead { max-width: 280px; line-height: 1.5; }
@@ -4519,6 +4835,14 @@ img { display: block; }
   .autumnForestScene,
   .autumnLayer,
   .autumnMist,
+  .winterCabinScene,
+  .winterLayer,
+  .winterMistBand,
+  .winterWindowAura,
+  .winterChimneySmoke i,
+  .winterChimneySparks i,
+  .winterAnimal,
+  .winterSnowDepth i,
   .autumnRainDepth i,
   .autumnRiverRipples i,
   .autumnFoxTrail,
