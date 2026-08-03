@@ -106,7 +106,7 @@ const smoothRange = (value: number, start: number, end: number) => {
 
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
-  const segmentWeights = [5, 4, 1, 1, 1];
+  const segmentWeights = [5, 4, 4, 1, 1];
   const totalWeight = segmentWeights.reduce((total, weight) => total + weight, 0);
 
   if (rawProgress >= 1) {
@@ -140,7 +140,8 @@ const chapterProgress = (rawProgress: number) => {
     ),
     1,
   );
-  const travelShare = segment === 0 ? 0.88 : segment === 1 ? 0.93 : 0.68;
+  const travelShare =
+    segment === 0 ? 0.88 : segment === 1 ? 0.93 : segment === 2 ? 0.85 : 0.68;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
   const storyTravel =
@@ -148,7 +149,9 @@ const chapterProgress = (rawProgress: number) => {
       ? clampRange(local, 0.78, 0.95)
       : segment === 1
         ? clampRange(local, 0.58, 0.82)
-        : clampRange(local, 0.18, 0.61);
+        : segment === 2
+          ? clampRange(local, 0.78, 0.95)
+          : clampRange(local, 0.18, 0.61);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
 
@@ -221,6 +224,8 @@ export default function Home() {
         const introSpring = mapped.segment === 0 ? mapped.routeProgress : 1;
         const springSummer =
           mapped.segment < 1 ? 0 : mapped.segment === 1 ? mapped.local : 1;
+        const summerAutumn =
+          mapped.segment < 2 ? 0 : mapped.segment === 2 ? mapped.local : 1;
         const sceneWeights = chapters.map((_, index) =>
           Math.max(0, 1 - Math.abs(scenePosition - index)),
         );
@@ -233,6 +238,11 @@ export default function Home() {
         if (mapped.segment === 1) {
           sceneWeights[1] = 1 - smoothRange(springSummer, 0.62, 0.94);
           sceneWeights[2] = smoothRange(springSummer, 0.43, 0.93);
+        }
+
+        if (mapped.segment === 2) {
+          sceneWeights[2] = 1 - smoothRange(summerAutumn, 0.76, 0.98);
+          sceneWeights[3] = smoothRange(summerAutumn, 0.18, 0.95);
         }
 
         const springSceneWeight = sceneWeights[1];
@@ -290,31 +300,98 @@ export default function Home() {
             ? 0
             : mapped.segment === 1
               ? smoothRange(springSummer, 0.28, 0.43)
+              : mapped.segment === 2
+                ? 1 - smoothRange(summerAutumn, 0.82, 0.98)
               : summerSceneWeight;
         const summerBaseAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.32, 0.66)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.67, 0.94)
             : summerSceneWeight;
         const summerMidAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.47, 0.75)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.44, 0.72)
             : summerSceneWeight;
         const summerNearAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.57, 0.86)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.29, 0.58)
             : summerSceneWeight;
         const summerFrontAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.68, 0.94)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.14, 0.42)
             : summerSceneWeight;
         const summerWaterAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.42, 0.82)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.66, 0.91)
             : summerSceneWeight;
         const summerLifeAlpha =
           mapped.segment === 1
             ? smoothRange(springSummer, 0.84, 0.98)
+            : mapped.segment === 2
+              ? 1 - smoothRange(summerAutumn, 0.04, 0.24)
             : summerSceneWeight;
+        const autumnSceneWeight = sceneWeights[3];
+        const autumnSceneAlpha =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.16, 0.34)
+              : autumnSceneWeight;
+        const autumnBaseAlpha =
+          mapped.segment === 2
+            ? smoothRange(summerAutumn, 0.2, 0.48)
+            : autumnSceneWeight;
+        const autumnRearAlpha =
+          mapped.segment === 2
+            ? smoothRange(summerAutumn, 0.38, 0.64)
+            : autumnSceneWeight;
+        const autumnMidAlpha =
+          mapped.segment === 2
+            ? smoothRange(summerAutumn, 0.55, 0.78)
+            : autumnSceneWeight;
+        const autumnFrontAlpha =
+          mapped.segment === 2
+            ? smoothRange(summerAutumn, 0.7, 0.92)
+            : autumnSceneWeight;
+        const summerMainExit =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.02, 0.15)
+              : 1;
+        const summerCardOneExit =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.08, 0.2)
+              : 1;
+        const summerCardTwoExit =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.12, 0.24)
+              : 1;
+        const summerCardThreeExit =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.16, 0.28)
+              : 1;
+        const autumnCopyEnter =
+          mapped.segment < 2
+            ? 0
+            : mapped.segment === 2
+              ? smoothRange(summerAutumn, 0.86, 0.98)
+              : 1;
         const introCopyExit = smoothRange(introSpring, 0.02, 0.14);
         const boxExit = smoothRange(introSpring, 0.14, 0.38);
         const earthExit = smoothRange(introSpring, 0.22, 0.48);
@@ -350,6 +427,7 @@ export default function Home() {
         );
         journey.style.setProperty("--autumn-p", (progress - 0.6).toFixed(4));
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
+        journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",
@@ -477,6 +555,45 @@ export default function Home() {
         journey.style.setProperty("--summer-front-alpha", summerFrontAlpha.toFixed(4));
         journey.style.setProperty("--summer-water-alpha", summerWaterAlpha.toFixed(4));
         journey.style.setProperty("--summer-life-alpha", summerLifeAlpha.toFixed(4));
+        journey.style.setProperty(
+          "--summer-base-dolly",
+          smoothRange(summerAutumn, 0.12, 0.78).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-mid-dolly",
+          smoothRange(summerAutumn, 0.28, 0.66).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-near-dolly",
+          smoothRange(summerAutumn, 0.16, 0.52).toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-front-dolly",
+          smoothRange(summerAutumn, 0.05, 0.36).toFixed(4),
+        );
+        journey.style.setProperty("--autumn-scene-alpha", autumnSceneAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-base-alpha", autumnBaseAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-rear-alpha", autumnRearAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-mid-alpha", autumnMidAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-front-alpha", autumnFrontAlpha.toFixed(4));
+        journey.style.setProperty(
+          "--autumn-mist-alpha",
+          smoothRange(summerAutumn, 0.43, 0.76).toFixed(4),
+        );
+        journey.style.setProperty("--summer-main-exit", summerMainExit.toFixed(4));
+        journey.style.setProperty(
+          "--summer-card-one-exit",
+          summerCardOneExit.toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-card-two-exit",
+          summerCardTwoExit.toFixed(4),
+        );
+        journey.style.setProperty(
+          "--summer-card-three-exit",
+          summerCardThreeExit.toFixed(4),
+        );
+        journey.style.setProperty("--autumn-copy-enter", autumnCopyEnter.toFixed(4));
         journey.style.setProperty(
           "--summer-sea-reveal-top",
           `${(54 - 66 * smoothRange(springSummer, 0.3, 0.67)).toFixed(2)}%`,

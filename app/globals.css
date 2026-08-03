@@ -91,6 +91,22 @@ img { display: block; }
   --summer-mid-rise: 0;
   --summer-near-rise: 0;
   --summer-front-rise: 0;
+  --summer-autumn: 0;
+  --summer-base-dolly: 0;
+  --summer-mid-dolly: 0;
+  --summer-near-dolly: 0;
+  --summer-front-dolly: 0;
+  --summer-main-exit: 0;
+  --summer-card-one-exit: 0;
+  --summer-card-two-exit: 0;
+  --summer-card-three-exit: 0;
+  --autumn-scene-alpha: 0;
+  --autumn-base-alpha: 0;
+  --autumn-rear-alpha: 0;
+  --autumn-mid-alpha: 0;
+  --autumn-front-alpha: 0;
+  --autumn-mist-alpha: 0;
+  --autumn-copy-enter: 0;
   --season-bridge-alpha: 0;
   --spring-play-exit: 0;
   --spring-calm-exit: 0;
@@ -103,7 +119,7 @@ img { display: block; }
   --summer-card-three-enter: 0;
   --box-alpha: 1;
   --ui-accent: #fff7e9;
-  height: 2000svh;
+  height: 2400svh;
   background: var(--deep);
 }
 .journey[data-scene="1"] { --ui-accent: #ffe4b7; }
@@ -1492,10 +1508,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -7vw + var(--mx) * -2px),
-      calc(var(--my) * -1px),
+      calc(var(--my) * -1px + var(--summer-base-dolly) * -4vh),
       0
     )
-    scale(calc(1.09 - var(--summer-base-alpha) * .035));
+    scale(calc(1.09 - var(--summer-base-alpha) * .035 + var(--summer-base-dolly) * .2));
 }
 .summerHeatHaze {
   position: absolute;
@@ -1518,9 +1534,9 @@ img { display: block; }
   overflow: hidden;
   transform: translate3d(
     calc(var(--summer-p) * -7vw + var(--mx) * -2px),
-    calc(var(--my) * -1px),
+    calc(var(--my) * -1px + var(--summer-base-dolly) * -4vh),
     0
-  );
+  ) scale(calc(1 + var(--summer-base-dolly) * .2));
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0%,
@@ -1728,10 +1744,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -16vw + var(--mx) * -4px),
-      calc(var(--my) * -2.5px + (1 - var(--summer-mid-rise)) * 48vh),
+      calc(var(--my) * -2.5px + (1 - var(--summer-mid-rise)) * 48vh + var(--summer-mid-dolly) * 16vh),
       0
     )
-    scale(calc(.78 + var(--summer-mid-rise) * .265));
+    scale(calc(.78 + var(--summer-mid-rise) * .265 + var(--summer-mid-dolly) * 1.05));
 }
 .summerCliffsNear {
   z-index: 4;
@@ -1740,10 +1756,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -34vw + var(--mx) * -7px),
-      calc(var(--my) * -5px + (1 - var(--summer-near-rise)) * 64vh),
+      calc(var(--my) * -5px + (1 - var(--summer-near-rise)) * 64vh + var(--summer-near-dolly) * 24vh),
       0
     )
-    scale(calc(.72 + var(--summer-near-rise) * .335));
+    scale(calc(.72 + var(--summer-near-rise) * .335 + var(--summer-near-dolly) * 1.38));
 }
 .summerCoastFront {
   z-index: 5;
@@ -1752,10 +1768,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -58vw + var(--mx) * -11px),
-      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh),
+      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh + var(--summer-front-dolly) * 34vh),
       0
     )
-    scale(calc(.68 + var(--summer-front-rise) * .39));
+    scale(calc(.68 + var(--summer-front-rise) * .39 + var(--summer-front-dolly) * 1.72));
 }
 .summerMidBeachLife {
   position: absolute;
@@ -1767,10 +1783,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -34vw + var(--mx) * -7px),
-      calc(var(--my) * -5px + (1 - var(--summer-near-rise)) * 64vh),
+      calc(var(--my) * -5px + (1 - var(--summer-near-rise)) * 64vh + var(--summer-near-dolly) * 24vh),
       0
     )
-    scale(calc(.72 + var(--summer-near-rise) * .335));
+    scale(calc(.72 + var(--summer-near-rise) * .335 + var(--summer-near-dolly) * 1.38));
   transform-origin: center bottom;
   pointer-events: none;
   opacity: var(--summer-life-alpha);
@@ -1786,10 +1802,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -58vw + var(--mx) * -11px),
-      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh),
+      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh + var(--summer-front-dolly) * 34vh),
       0
     )
-    scale(calc(.68 + var(--summer-front-rise) * .39));
+    scale(calc(.68 + var(--summer-front-rise) * .39 + var(--summer-front-dolly) * 1.72));
   transform-origin: center bottom;
   pointer-events: none;
   opacity: var(--summer-front-alpha);
@@ -1825,10 +1841,10 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--summer-p) * -58vw + var(--mx) * -11px),
-      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh),
+      calc(var(--my) * -8px + (1 - var(--summer-front-rise)) * 82vh + var(--summer-front-dolly) * 34vh),
       0
     )
-    scale(calc(.68 + var(--summer-front-rise) * .39));
+    scale(calc(.68 + var(--summer-front-rise) * .39 + var(--summer-front-dolly) * 1.72));
   transform-origin: center bottom;
   pointer-events: none;
   opacity: var(--summer-life-alpha);
@@ -1990,7 +2006,7 @@ img { display: block; }
   z-index: 4;
   inset: 0;
   overflow: hidden;
-  opacity: var(--s3);
+  opacity: var(--autumn-scene-alpha);
   pointer-events: none;
   background: #4a243e;
   transition: opacity .2s linear;
@@ -2010,50 +2026,54 @@ img { display: block; }
 }
 .autumnRiverBase {
   z-index: 1;
+  opacity: var(--autumn-base-alpha);
   filter: saturate(.94) brightness(.92) contrast(1.04);
   transform:
     translate3d(
       calc(var(--autumn-p) * -3vw + var(--mx) * -1.5px),
-      calc(var(--my) * -1px),
+      calc(var(--my) * -1px + (1 - var(--autumn-base-alpha)) * 3vh),
       0
     )
-    scale(1.055);
+    scale(calc(.94 + var(--autumn-base-alpha) * .115));
 }
 .autumnForestRear {
   z-index: 3;
+  opacity: var(--autumn-rear-alpha);
   filter: saturate(.86) brightness(.87) contrast(.98)
     drop-shadow(0 16px 24px rgba(38,13,38,.14));
   transform:
     translate3d(
       calc(var(--autumn-p) * -7vw + var(--mx) * -3px),
-      calc(var(--my) * -2px),
+      calc(var(--my) * -2px + (1 - var(--autumn-rear-alpha)) * 18vh),
       0
     )
-    scale(1.065);
+    scale(calc(.72 + var(--autumn-rear-alpha) * .345));
 }
 .autumnForestMid {
   z-index: 5;
+  opacity: var(--autumn-mid-alpha);
   filter: saturate(.96) brightness(.9) contrast(1.02)
     drop-shadow(0 18px 24px rgba(38,13,38,.22));
   transform:
     translate3d(
       calc(var(--autumn-p) * -13vw + var(--mx) * -5px),
-      calc(var(--my) * -4px),
+      calc(var(--my) * -4px + (1 - var(--autumn-mid-alpha)) * 30vh),
       0
     )
-    scale(1.075);
+    scale(calc(.64 + var(--autumn-mid-alpha) * .435));
 }
 .autumnForestFront {
   z-index: 8;
+  opacity: var(--autumn-front-alpha);
   filter: saturate(1.03) brightness(.84) contrast(1.08)
     drop-shadow(0 -16px 30px rgba(45,14,42,.28));
   transform:
     translate3d(
       calc(var(--autumn-p) * -22vw + var(--mx) * -8px),
-      calc(var(--my) * -6px),
+      calc(var(--my) * -6px + (1 - var(--autumn-front-alpha)) * 66vh),
       0
     )
-    scale(1.09);
+    scale(calc(.76 + var(--autumn-front-alpha) * .33));
 }
 .autumnMist {
   position: absolute;
@@ -2072,14 +2092,14 @@ img { display: block; }
   z-index: 2;
   top: 31%;
   height: 18%;
-  opacity: .52;
+  opacity: calc(var(--autumn-mist-alpha) * .52);
   animation: autumnMistDrift 18s ease-in-out infinite alternate;
 }
 .autumnMistMid {
   z-index: 4;
   top: 47%;
   height: 20%;
-  opacity: .28;
+  opacity: calc(var(--autumn-mist-alpha) * .28);
   animation: autumnMistDrift 13s -5s ease-in-out infinite alternate-reverse;
 }
 .autumnRainDepth {
@@ -3189,6 +3209,30 @@ img { display: block; }
   scale: calc(.95 + var(--summer-card-three-enter) * .05);
   filter: blur(calc((1 - var(--summer-card-three-enter)) * 8px));
 }
+.journey[data-segment="2"] .panelSummer .collectionHeading {
+  opacity: calc(1 - var(--summer-main-exit));
+  translate: calc(var(--summer-main-exit) * -112vw) 0;
+  scale: calc(1 - var(--summer-main-exit) * .06);
+  filter: blur(calc(var(--summer-main-exit) * 8px));
+}
+.journey[data-segment="2"] .panelSummer .productCard:nth-child(1) {
+  opacity: calc(1 - var(--summer-card-one-exit));
+  translate: 0 calc(var(--summer-card-one-exit) * -118vh);
+  scale: calc(1 - var(--summer-card-one-exit) * .05);
+  filter: blur(calc(var(--summer-card-one-exit) * 7px));
+}
+.journey[data-segment="2"] .panelSummer .productCard:nth-child(2) {
+  opacity: calc(1 - var(--summer-card-two-exit));
+  translate: 0 calc(var(--summer-card-two-exit) * -118vh);
+  scale: calc(1 - var(--summer-card-two-exit) * .05);
+  filter: blur(calc(var(--summer-card-two-exit) * 7px));
+}
+.journey[data-segment="2"] .panelSummer .productCard:nth-child(3) {
+  opacity: calc(1 - var(--summer-card-three-exit));
+  translate: 0 calc(var(--summer-card-three-exit) * -118vh);
+  scale: calc(1 - var(--summer-card-three-exit) * .05);
+  filter: blur(calc(var(--summer-card-three-exit) * 7px));
+}
 .productCard::after {
   content: "";
   position: absolute;
@@ -3345,6 +3389,20 @@ img { display: block; }
 }
 .journey[data-scene="3"] .storyCard {
   animation: autumnStoryEnter .9s .16s cubic-bezier(.18,.82,.22,1.06) both;
+}
+.journey[data-segment="2"] .panelAutumn .quoteBlock {
+  animation: none;
+  opacity: var(--autumn-copy-enter);
+  translate: calc((1 - var(--autumn-copy-enter)) * -9vw) 0;
+  scale: calc(.96 + var(--autumn-copy-enter) * .04);
+  filter: blur(calc((1 - var(--autumn-copy-enter)) * 8px));
+}
+.journey[data-segment="2"] .panelAutumn .storyCard {
+  animation: none;
+  opacity: var(--autumn-copy-enter);
+  translate: calc((1 - var(--autumn-copy-enter)) * 11vw) 0;
+  scale: calc(.95 + var(--autumn-copy-enter) * .05);
+  filter: blur(calc((1 - var(--autumn-copy-enter)) * 8px));
 }
 
 .panelWinter {
@@ -4230,7 +4288,7 @@ img { display: block; }
 }
 
 @media (max-width: 780px) {
-  .journey { height: 1260svh; }
+  .journey { height: 1500svh; }
   .journeyViewport { min-height: 680px; max-height: none; }
   .topbar { height: 82px; }
   .topbar > p { display: none; }
