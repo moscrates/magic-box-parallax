@@ -27,11 +27,14 @@ const snowFlakes = Array.from({ length: 42 }, (_, index) => ({
   drift: -55 + (index % 9) * 14,
 }));
 
-const leaves = Array.from({ length: 18 }, (_, index) => ({
-  left: 12 + ((index * 47) % 80),
-  delay: -((index * 0.41) % 5),
-  duration: 4.2 + (index % 5) * 0.65,
-  size: 8 + (index % 4) * 3,
+const leaves = Array.from({ length: 58 }, (_, index) => ({
+  left: -4 + ((index * 47) % 109),
+  delay: -((index * 0.37) % 8.4),
+  duration: 5.4 + (index % 7) * 0.62,
+  size: 7 + (index % 6) * 2.15,
+  drift: -18 + ((index * 23) % 39),
+  depth: index % 3,
+  opacity: 0.48 + (index % 4) * 0.14,
 }));
 
 const windTrails = Array.from({ length: 20 }, (_, index) => ({
@@ -1200,11 +1203,14 @@ export default function Home() {
             {leaves.map((leaf, index) => (
               <i
                 key={`leaf-${index}`}
+                data-depth={leaf.depth}
                 style={{
                   "--left": `${leaf.left}%`,
                   "--delay": `${leaf.delay}s`,
                   "--duration": `${leaf.duration}s`,
                   "--size": `${leaf.size}px`,
+                  "--drift": `${leaf.drift}vw`,
+                  "--leaf-opacity": leaf.opacity,
                 } as CSSProperties}
               />
             ))}
