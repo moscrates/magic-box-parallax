@@ -410,7 +410,7 @@ export default function Home() {
         const autumnSnowBlend = smoothRange(autumnWinter, 0.52, 0.7);
         const bridgeForestAlpha =
           autumnSnowBlend *
-          (1 - smoothRange(autumnWinter, 0.78, 0.96));
+          (1 - smoothRange(autumnWinter, 0.72, 0.94));
         const leafStormAlpha =
           smoothRange(autumnWinter, 0.02, 0.16) *
           (1 - smoothRange(autumnWinter, 0.48, 0.7));
@@ -424,9 +424,9 @@ export default function Home() {
         const autumnRearExit = 1 - smoothRange(autumnWinter, 0.52, 0.8);
         const autumnMidExit = 1 - smoothRange(autumnWinter, 0.42, 0.72);
         const autumnFrontExit = 1 - autumnAnimalsExit;
-        const winterBaseEnter = smoothRange(autumnWinter, 0.64, 0.82);
-        const winterPinesEnter = smoothRange(autumnWinter, 0.72, 0.88);
-        const winterCabinEnter = smoothRange(autumnWinter, 0.8, 0.94);
+        const winterBaseEnter = smoothRange(autumnWinter, 0.68, 0.84);
+        const winterPinesEnter = smoothRange(autumnWinter, 0.74, 0.9);
+        const winterCabinEnter = smoothRange(autumnWinter, 0.82, 0.95);
         const winterFrontEnter = smoothRange(autumnWinter, 0.88, 0.985);
         const winterLifeEnter = smoothRange(autumnWinter, 0.94, 0.998);
         const effectiveAutumnBaseAlpha =

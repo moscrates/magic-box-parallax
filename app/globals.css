@@ -2687,7 +2687,7 @@ img { display: block; }
   transform:
     translate3d(
       calc(var(--mx) * -3px),
-      calc(var(--my) * -2px),
+      calc(var(--my) * -2px + (1 - var(--winter-pines-enter)) * 36vh),
       0
     )
     scale(1.04);
@@ -2890,6 +2890,9 @@ img { display: block; }
 .journey[data-segment="3"] .winterFootprints {
   opacity: var(--winter-life-enter) !important;
 }
+.journey[data-segment="3"] .winterSnowman {
+  opacity: var(--winter-pines-enter) !important;
+}
 
 @keyframes winterMistDrift {
   from { transform: translate3d(-2vw, 0, 0) scaleX(.98); }
@@ -2942,8 +2945,12 @@ img { display: block; }
   56% { transform: translate3d(0, -1px, 0) rotate(.7deg) scale(1.004); }
 }
 @keyframes winterSnowmanSway {
-  0%, 100% { transform: rotate(-1deg); }
-  48% { transform: rotate(1.2deg); }
+  0%, 100% {
+    transform: translate3d(0, calc((1 - var(--winter-pines-enter)) * 36vh), 0) rotate(-1deg);
+  }
+  48% {
+    transform: translate3d(0, calc((1 - var(--winter-pines-enter)) * 36vh), 0) rotate(1.2deg);
+  }
 }
 
 .winterCapRail {
