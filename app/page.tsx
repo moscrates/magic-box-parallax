@@ -398,30 +398,37 @@ export default function Home() {
             ? smoothRange(summerAutumn, 0.7, 0.92)
             : autumnSceneWeight;
         const freezeBaseAlpha =
-          smoothRange(autumnWinter, 0.08, 0.34) *
-          (1 - smoothRange(autumnWinter, 0.78, 0.98));
-        const autumnSnowBlend = smoothRange(autumnWinter, 0.08, 0.38);
+          smoothRange(autumnWinter, 0.46, 0.66) *
+          (1 - smoothRange(autumnWinter, 0.86, 0.99));
+        const autumnAnimalsExit = smoothRange(autumnWinter, 0.06, 0.22);
+        const autumnBareAlpha =
+          smoothRange(autumnWinter, 0.06, 0.22) *
+          (1 - smoothRange(autumnWinter, 0.28, 0.46));
+        const autumnFrostAlpha =
+          smoothRange(autumnWinter, 0.28, 0.46) *
+          (1 - smoothRange(autumnWinter, 0.52, 0.7));
+        const autumnSnowBlend = smoothRange(autumnWinter, 0.52, 0.7);
         const bridgeForestAlpha =
           autumnSnowBlend *
-          (1 - smoothRange(autumnWinter, 0.7, 0.96));
+          (1 - smoothRange(autumnWinter, 0.78, 0.96));
         const leafStormAlpha =
           smoothRange(autumnWinter, 0.02, 0.16) *
           (1 - smoothRange(autumnWinter, 0.48, 0.7));
         const sleetAlpha =
-          smoothRange(autumnWinter, 0.22, 0.42) *
-          (1 - smoothRange(autumnWinter, 0.68, 0.86));
+          smoothRange(autumnWinter, 0.34, 0.52) *
+          (1 - smoothRange(autumnWinter, 0.76, 0.9));
         const frostAlpha =
-          smoothRange(autumnWinter, 0.12, 0.72) *
-          (1 - smoothRange(autumnWinter, 0.84, 0.99));
-        const autumnBaseExit = 1 - smoothRange(autumnWinter, 0.66, 0.94);
-        const autumnRearExit = 1 - smoothRange(autumnWinter, 0.42, 0.78);
-        const autumnMidExit = 1 - smoothRange(autumnWinter, 0.38, 0.68);
-        const autumnFrontExit = 1 - autumnSnowBlend;
-        const winterBaseEnter = smoothRange(autumnWinter, 0.34, 0.6);
-        const winterPinesEnter = smoothRange(autumnWinter, 0.46, 0.7);
-        const winterCabinEnter = smoothRange(autumnWinter, 0.62, 0.84);
-        const winterFrontEnter = smoothRange(autumnWinter, 0.74, 0.94);
-        const winterLifeEnter = smoothRange(autumnWinter, 0.86, 0.99);
+          smoothRange(autumnWinter, 0.3, 0.78) *
+          (1 - smoothRange(autumnWinter, 0.88, 0.995));
+        const autumnBaseExit = 1 - smoothRange(autumnWinter, 0.62, 0.9);
+        const autumnRearExit = 1 - smoothRange(autumnWinter, 0.52, 0.8);
+        const autumnMidExit = 1 - smoothRange(autumnWinter, 0.42, 0.72);
+        const autumnFrontExit = 1 - autumnAnimalsExit;
+        const winterBaseEnter = smoothRange(autumnWinter, 0.64, 0.82);
+        const winterPinesEnter = smoothRange(autumnWinter, 0.72, 0.88);
+        const winterCabinEnter = smoothRange(autumnWinter, 0.8, 0.94);
+        const winterFrontEnter = smoothRange(autumnWinter, 0.88, 0.985);
+        const winterLifeEnter = smoothRange(autumnWinter, 0.94, 0.998);
         const effectiveAutumnBaseAlpha =
           mapped.segment === 3 ? autumnBaseExit : autumnBaseAlpha;
         const effectiveAutumnRearAlpha =
@@ -513,6 +520,8 @@ export default function Home() {
         journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
         journey.style.setProperty("--autumn-winter", autumnWinter.toFixed(4));
         journey.style.setProperty("--freeze-base-alpha", freezeBaseAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-bare-alpha", autumnBareAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-frost-alpha", autumnFrostAlpha.toFixed(4));
         journey.style.setProperty("--bridge-forest-alpha", bridgeForestAlpha.toFixed(4));
         journey.style.setProperty("--leaf-storm-alpha", leafStormAlpha.toFixed(4));
         journey.style.setProperty("--sleet-alpha", sleetAlpha.toFixed(4));
@@ -1330,7 +1339,17 @@ export default function Home() {
               <i />
             </div>
             <img
-              className="autumnWinterForest"
+              className="autumnWinterForest autumnWinterForestBare"
+              src="/assets/autumn-forest-front-bare-v1.png"
+              alt=""
+            />
+            <img
+              className="autumnWinterForest autumnWinterForestFrost"
+              src="/assets/autumn-forest-front-frost-v1.png"
+              alt=""
+            />
+            <img
+              className="autumnWinterForest autumnWinterForestSnow"
               src="/assets/autumn-forest-front-snow-v1.png"
               alt=""
             />

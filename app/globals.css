@@ -115,6 +115,8 @@ img { display: block; }
   --autumn-mist-alpha: 0;
   --autumn-copy-enter: 0;
   --freeze-base-alpha: 0;
+  --autumn-bare-alpha: 0;
+  --autumn-frost-alpha: 0;
   --bridge-forest-alpha: 0;
   --leaf-storm-alpha: 0;
   --sleet-alpha: 0;
@@ -2501,7 +2503,6 @@ img { display: block; }
   z-index: 4;
   top: -3%;
   height: 106%;
-  opacity: var(--bridge-forest-alpha);
   filter: saturate(.95) brightness(.92) contrast(1.03)
     drop-shadow(0 22px 32px rgba(34,18,50,.25));
   transform:
@@ -2512,6 +2513,22 @@ img { display: block; }
     )
     scale(1.075);
   transform-origin: center 72%;
+}
+.autumnWinterForestBare {
+  z-index: 4;
+  opacity: var(--autumn-bare-alpha);
+  filter: saturate(1.02) brightness(.86) contrast(1.05)
+    drop-shadow(0 22px 32px rgba(34,18,50,.24));
+}
+.autumnWinterForestFrost {
+  z-index: 5;
+  opacity: var(--autumn-frost-alpha);
+  filter: saturate(.98) brightness(.9) contrast(1.04)
+    drop-shadow(0 22px 32px rgba(34,18,50,.24));
+}
+.autumnWinterForestSnow {
+  z-index: 6;
+  opacity: var(--bridge-forest-alpha);
 }
 .autumnWinterBridge::after {
   content: "";
