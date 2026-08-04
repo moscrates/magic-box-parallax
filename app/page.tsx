@@ -401,7 +401,7 @@ export default function Home() {
           smoothRange(autumnWinter, 0.08, 0.34) *
           (1 - smoothRange(autumnWinter, 0.78, 0.98));
         const bridgeForestAlpha =
-          smoothRange(autumnWinter, 0.2, 0.46) *
+          smoothRange(autumnWinter, 0.08, 0.28) *
           (1 - smoothRange(autumnWinter, 0.7, 0.96));
         const leafStormAlpha =
           smoothRange(autumnWinter, 0.02, 0.16) *
@@ -1318,7 +1318,7 @@ export default function Home() {
             </div>
             <img
               className="autumnWinterForest"
-              src="/assets/autumn-forest-mid-snow-v1.png"
+              src="/assets/autumn-forest-front-snow-v1.png"
               alt=""
             />
             <div className="autumnWinterWind">
