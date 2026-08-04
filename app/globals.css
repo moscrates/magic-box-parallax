@@ -2654,7 +2654,7 @@ img { display: block; }
 
 .winterCabinScene {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   inset: 0;
   overflow: hidden;
   opacity: var(--s4);
