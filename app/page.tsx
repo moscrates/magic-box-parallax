@@ -277,7 +277,7 @@ export default function Home() {
 
         if (mapped.segment === 3) {
           sceneWeights[3] = 1 - smoothRange(autumnWinter, 0.72, 0.98);
-          sceneWeights[4] = smoothRange(autumnWinter, 0.5, 0.97);
+          sceneWeights[4] = smoothRange(autumnWinter, 0.48, 0.64);
         }
 
         const springSceneWeight = sceneWeights[1];
@@ -408,9 +408,10 @@ export default function Home() {
           smoothRange(autumnWinter, 0.28, 0.46) *
           (1 - smoothRange(autumnWinter, 0.52, 0.7));
         const autumnSnowBlend = smoothRange(autumnWinter, 0.52, 0.7);
+        const winterFrontFusion = smoothRange(autumnWinter, 0.66, 0.8);
         const bridgeForestAlpha =
           autumnSnowBlend *
-          (1 - smoothRange(autumnWinter, 0.72, 0.94));
+          (1 - winterFrontFusion);
         const leafStormAlpha =
           smoothRange(autumnWinter, 0.02, 0.16) *
           (1 - smoothRange(autumnWinter, 0.48, 0.7));
@@ -424,7 +425,7 @@ export default function Home() {
         const autumnRearExit = 1 - smoothRange(autumnWinter, 0.52, 0.8);
         const autumnMidExit = 1 - smoothRange(autumnWinter, 0.42, 0.72);
         const autumnFrontExit = 1 - autumnAnimalsExit;
-        const winterFrontEnter = smoothRange(autumnWinter, 0.56, 0.7);
+        const winterFrontEnter = winterFrontFusion;
         const winterPinesEnter = smoothRange(autumnWinter, 0.66, 0.8);
         const winterBaseEnter = smoothRange(autumnWinter, 0.76, 0.89);
         const winterCabinEnter = smoothRange(autumnWinter, 0.85, 0.95);

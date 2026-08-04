@@ -2529,7 +2529,16 @@ img { display: block; }
 }
 .autumnWinterForestSnow {
   z-index: 6;
+  top: 0;
+  height: 104%;
   opacity: var(--bridge-forest-alpha);
+  transform:
+    translate3d(
+      calc(var(--mx) * -8px),
+      calc(var(--my) * -5.5px),
+      0
+    )
+    scale(1.055);
 }
 .autumnWinterBridge::after {
   content: "";
@@ -2650,7 +2659,7 @@ img { display: block; }
   overflow: hidden;
   opacity: var(--s4);
   pointer-events: none;
-  background: #595386;
+  background: transparent;
   transition: opacity .2s linear;
   will-change: opacity;
 }
