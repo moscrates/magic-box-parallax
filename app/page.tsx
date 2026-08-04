@@ -400,8 +400,9 @@ export default function Home() {
         const freezeBaseAlpha =
           smoothRange(autumnWinter, 0.08, 0.34) *
           (1 - smoothRange(autumnWinter, 0.78, 0.98));
+        const autumnSnowBlend = smoothRange(autumnWinter, 0.08, 0.38);
         const bridgeForestAlpha =
-          smoothRange(autumnWinter, 0.08, 0.28) *
+          autumnSnowBlend *
           (1 - smoothRange(autumnWinter, 0.7, 0.96));
         const leafStormAlpha =
           smoothRange(autumnWinter, 0.02, 0.16) *
@@ -412,11 +413,10 @@ export default function Home() {
         const frostAlpha =
           smoothRange(autumnWinter, 0.12, 0.72) *
           (1 - smoothRange(autumnWinter, 0.84, 0.99));
-        const winterCameraDive = smoothRange(autumnWinter, 0.5, 0.94);
         const autumnBaseExit = 1 - smoothRange(autumnWinter, 0.66, 0.94);
         const autumnRearExit = 1 - smoothRange(autumnWinter, 0.42, 0.78);
         const autumnMidExit = 1 - smoothRange(autumnWinter, 0.38, 0.68);
-        const autumnFrontExit = 1 - smoothRange(autumnWinter, 0.06, 0.42);
+        const autumnFrontExit = 1 - autumnSnowBlend;
         const winterBaseEnter = smoothRange(autumnWinter, 0.34, 0.6);
         const winterPinesEnter = smoothRange(autumnWinter, 0.46, 0.7);
         const winterCabinEnter = smoothRange(autumnWinter, 0.62, 0.84);
@@ -430,6 +430,15 @@ export default function Home() {
           mapped.segment === 3 ? autumnMidExit : autumnMidAlpha;
         const effectiveAutumnFrontAlpha =
           mapped.segment === 3 ? autumnFrontExit : autumnFrontAlpha;
+        const autumnLayerP = mapped.segment === 3 ? 0 : progress - 0.6;
+        const autumnBaseMotionAlpha =
+          mapped.segment === 3 ? 1 : effectiveAutumnBaseAlpha;
+        const autumnRearMotionAlpha =
+          mapped.segment === 3 ? 1 : effectiveAutumnRearAlpha;
+        const autumnMidMotionAlpha =
+          mapped.segment === 3 ? 1 : effectiveAutumnMidAlpha;
+        const autumnFrontMotionAlpha =
+          mapped.segment === 3 ? 1 : effectiveAutumnFrontAlpha;
         const summerMainExit =
           mapped.segment < 2
             ? 0
@@ -494,6 +503,11 @@ export default function Home() {
           (mapped.segment === 1 ? 0 : progress - 0.4).toFixed(4),
         );
         journey.style.setProperty("--autumn-p", (progress - 0.6).toFixed(4));
+        journey.style.setProperty("--autumn-layer-p", autumnLayerP.toFixed(4));
+        journey.style.setProperty("--autumn-base-motion-alpha", autumnBaseMotionAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-rear-motion-alpha", autumnRearMotionAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-mid-motion-alpha", autumnMidMotionAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-front-motion-alpha", autumnFrontMotionAlpha.toFixed(4));
         journey.style.setProperty("--winter-p", (progress - 0.8).toFixed(4));
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
@@ -503,7 +517,6 @@ export default function Home() {
         journey.style.setProperty("--leaf-storm-alpha", leafStormAlpha.toFixed(4));
         journey.style.setProperty("--sleet-alpha", sleetAlpha.toFixed(4));
         journey.style.setProperty("--frost-alpha", frostAlpha.toFixed(4));
-        journey.style.setProperty("--winter-camera-dive", winterCameraDive.toFixed(4));
         journey.style.setProperty("--winter-base-enter", winterBaseEnter.toFixed(4));
         journey.style.setProperty("--winter-pines-enter", winterPinesEnter.toFixed(4));
         journey.style.setProperty("--winter-cabin-enter", winterCabinEnter.toFixed(4));
