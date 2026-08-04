@@ -114,6 +114,7 @@ img { display: block; }
   --leaf-storm-alpha: 0;
   --sleet-alpha: 0;
   --frost-alpha: 0;
+  --winter-camera-dive: 0;
   --winter-base-enter: 1;
   --winter-pines-enter: 1;
   --winter-cabin-enter: 1;
@@ -2068,11 +2069,11 @@ img { display: block; }
     drop-shadow(0 18px 24px rgba(38,13,38,.22));
   transform:
     translate3d(
-      calc(var(--autumn-p) * -13vw + var(--mx) * -5px - var(--autumn-winter) * 56vw),
-      calc(var(--my) * -4px + (1 - var(--autumn-mid-alpha)) * 30vh),
+      calc(var(--autumn-p) * -13vw + var(--mx) * -5px - var(--winter-camera-dive) * 24vw),
+      calc(var(--my) * -4px - var(--winter-camera-dive) * 9vh),
       0
     )
-    scale(calc(.64 + var(--autumn-mid-alpha) * .435));
+    scale(calc(.64 + var(--autumn-mid-alpha) * .435 + var(--winter-camera-dive) * .25));
 }
 .autumnForestFront {
   z-index: 8;
@@ -2484,26 +2485,28 @@ img { display: block; }
   filter: saturate(.9) brightness(.94) contrast(1.03);
   transform:
     translate3d(
-      calc(var(--autumn-winter) * -7vw + var(--mx) * -2px),
-      calc(var(--my) * -1.5px),
+      calc(var(--mx) * -2px),
+      calc(var(--my) * -1.5px - var(--winter-camera-dive) * 10vh),
       0
     )
-    scale(calc(1.08 - var(--autumn-winter) * .035));
+    scale(calc(1.08 + var(--winter-camera-dive) * .27));
+  transform-origin: center 72%;
 }
 .autumnWinterForest {
   z-index: 4;
-  top: 0;
-  height: 104%;
+  top: -3%;
+  height: 106%;
   opacity: var(--bridge-forest-alpha);
   filter: saturate(.95) brightness(.92) contrast(1.03)
     drop-shadow(0 22px 32px rgba(34,18,50,.25));
   transform:
     translate3d(
-      calc(var(--autumn-winter) * -22vw + var(--mx) * -5px),
-      calc((1 - var(--bridge-forest-alpha)) * 24vh + var(--my) * -3px),
+      calc(var(--mx) * -5px),
+      calc(var(--my) * -3px - var(--winter-camera-dive) * 15vh),
       0
     )
-    scale(calc(.92 + var(--bridge-forest-alpha) * .12));
+    scale(calc(1.075 + var(--winter-camera-dive) * .48));
+  transform-origin: center 72%;
 }
 .autumnWinterBridge::after {
   content: "";
@@ -2650,7 +2653,7 @@ img { display: block; }
       calc(var(--my) * -1px + (1 - var(--winter-base-enter)) * 5vh),
       0
     )
-    scale(calc(1.02 + var(--winter-base-enter) * .035));
+    scale(calc(1.28 - var(--winter-base-enter) * .225));
 }
 .winterPinesRear {
   z-index: 3;
@@ -2665,7 +2668,7 @@ img { display: block; }
       calc(var(--my) * -2px + (1 - var(--winter-pines-enter)) * 22vh),
       0
     )
-    scale(1.04);
+    scale(calc(1.18 - var(--winter-pines-enter) * .14));
 }
 .winterCabinMid {
   z-index: 6;
@@ -2680,7 +2683,7 @@ img { display: block; }
       calc(var(--my) * -3.6px + (1 - var(--winter-cabin-enter)) * 36vh),
       0
     )
-    scale(1.045);
+    scale(calc(1.24 - var(--winter-cabin-enter) * .195));
 }
 .winterSnowFront {
   z-index: 10;
