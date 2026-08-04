@@ -104,7 +104,7 @@ const smoothRange = (value: number, start: number, end: number) => {
   return ranged * ranged * (3 - 2 * ranged);
 };
 
-const segmentWeights = [5, 4, 4, 3, 1];
+const segmentWeights = [5, 4, 4, 5, 1];
 const totalSegmentWeight = segmentWeights.reduce(
   (total, weight) => total + weight,
   0,
@@ -277,7 +277,7 @@ export default function Home() {
 
         if (mapped.segment === 3) {
           sceneWeights[3] = 1 - smoothRange(autumnWinter, 0.72, 0.98);
-          sceneWeights[4] = smoothRange(autumnWinter, 0.42, 0.96);
+          sceneWeights[4] = smoothRange(autumnWinter, 0.5, 0.97);
         }
 
         const springSceneWeight = sceneWeights[1];
@@ -424,11 +424,12 @@ export default function Home() {
         const autumnRearExit = 1 - smoothRange(autumnWinter, 0.52, 0.8);
         const autumnMidExit = 1 - smoothRange(autumnWinter, 0.42, 0.72);
         const autumnFrontExit = 1 - autumnAnimalsExit;
-        const winterBaseEnter = smoothRange(autumnWinter, 0.68, 0.84);
-        const winterPinesEnter = smoothRange(autumnWinter, 0.74, 0.9);
-        const winterCabinEnter = smoothRange(autumnWinter, 0.82, 0.95);
-        const winterFrontEnter = smoothRange(autumnWinter, 0.88, 0.985);
-        const winterLifeEnter = smoothRange(autumnWinter, 0.94, 0.998);
+        const winterFrontEnter = smoothRange(autumnWinter, 0.56, 0.7);
+        const winterPinesEnter = smoothRange(autumnWinter, 0.66, 0.8);
+        const winterBaseEnter = smoothRange(autumnWinter, 0.76, 0.89);
+        const winterCabinEnter = smoothRange(autumnWinter, 0.85, 0.95);
+        const winterLifeEnter = smoothRange(autumnWinter, 0.93, 0.985);
+        const winterCopyEnter = smoothRange(autumnWinter, 0.965, 0.998);
         const effectiveAutumnBaseAlpha =
           mapped.segment === 3 ? autumnBaseExit : autumnBaseAlpha;
         const effectiveAutumnRearAlpha =
@@ -531,6 +532,7 @@ export default function Home() {
         journey.style.setProperty("--winter-cabin-enter", winterCabinEnter.toFixed(4));
         journey.style.setProperty("--winter-front-enter", winterFrontEnter.toFixed(4));
         journey.style.setProperty("--winter-life-enter", winterLifeEnter.toFixed(4));
+        journey.style.setProperty("--winter-copy-enter", winterCopyEnter.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",

@@ -127,6 +127,7 @@ img { display: block; }
   --winter-cabin-enter: 1;
   --winter-front-enter: 1;
   --winter-life-enter: 1;
+  --winter-copy-enter: 1;
   --season-bridge-alpha: 0;
   --spring-play-exit: 0;
   --spring-calm-exit: 0;
@@ -3916,6 +3917,10 @@ img { display: block; }
   grid-template-columns: minmax(360px, .72fr) minmax(200px, .34fr) 1.18fr;
   align-items: center;
   gap: clamp(18px, 2vw, 34px);
+}
+.journey[data-segment="3"] .panelWinter > * {
+  opacity: calc(var(--copy-alpha) * var(--winter-copy-enter));
+  pointer-events: none;
 }
 .panelWinter .kicker { color: #8a648f; opacity: 1; }
 .panelWinter .winterCopy h2 {
