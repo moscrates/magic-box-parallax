@@ -2,7 +2,7 @@
 
 Una experiencia web cinematográfica que transforma el scroll en un viaje visual por las estaciones del año. El recorrido comienza con el nacimiento de una historia, atraviesa primavera, verano, otoño e invierno y termina en un paisaje lunar multicapa.
 
-**Demo:** [magic-box-parallax.moscrates.chatgpt.site](https://magic-box-parallax.moscrates.chatgpt.site)
+**Sitio público:** [magic-box-parallax.moscrates.chatgpt.site](https://magic-box-parallax.moscrates.chatgpt.site)
 
 ## ¿Qué representa el proyecto?
 
