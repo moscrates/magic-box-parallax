@@ -187,6 +187,7 @@ export default function Home() {
 
     let pointerFrame = 0;
     let scrollFrame = 0;
+    let autoScrollFrame = 0;
     let snapTimer = 0;
     let measuredTravel = 1;
     let journeyTop = 0;
@@ -194,6 +195,7 @@ export default function Home() {
     let renderedRawProgress = 0;
     let previousFrameTime = 0;
     let hasRendered = false;
+    let activeScene = -1;
     const readyFrame = requestAnimationFrame(() => journey.classList.add("is-ready"));
 
     const updatePointer = (event: PointerEvent) => {
@@ -686,6 +688,19 @@ export default function Home() {
         journey.dataset.segment = String(mapped.segment);
         journey.dataset.hold = String(mapped.holding);
         journey.dataset.traveling = String(mapped.travelIntensity > 0.02);
+
+        if (scene !== activeScene) {
+          activeScene = scene;
+          journey
+            .querySelectorAll<HTMLButtonElement>("[data-chapter-target]")
+            .forEach((button, index) => {
+              if (index === scene) {
+                button.setAttribute("aria-current", "step");
+              } else {
+                button.removeAttribute("aria-current");
+              }
+            });
+        }
     };
 
     const animateJourney = (time: number) => {
@@ -759,22 +774,89 @@ export default function Home() {
       updateJourney(true);
     };
 
+    const cancelAutoScroll = () => {
+      if (autoScrollFrame) {
+        cancelAnimationFrame(autoScrollFrame);
+        autoScrollFrame = 0;
+      }
+    };
+
+    const navigateToChapter = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const button = target?.closest<HTMLButtonElement>("[data-chapter-target]");
+      if (!button || !journey.contains(button)) return;
+
+      const chapterIndex = Number(button.dataset.chapterTarget);
+      const anchor = chapterAnchors[chapterIndex];
+      if (!Number.isFinite(anchor)) return;
+
+      cancelAutoScroll();
+      window.clearTimeout(snapTimer);
+
+      const startY = window.scrollY;
+      const destinationY = journeyTop + anchor * measuredTravel;
+      const rawDistance = Math.abs(destinationY - startY) / measuredTravel;
+
+      if (
+        Math.abs(destinationY - startY) < 2 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        window.scrollTo({ top: destinationY, behavior: "auto" });
+        return;
+      }
+
+      const duration = Math.min(9000, Math.max(1800, 1800 + rawDistance * 9000));
+      const startedAt = performance.now();
+
+      const travelToChapter = (time: number) => {
+        const elapsed = Math.min((time - startedAt) / duration, 1);
+        const eased =
+          elapsed < 0.5
+            ? 4 * elapsed * elapsed * elapsed
+            : 1 - Math.pow(-2 * elapsed + 2, 3) / 2;
+
+        window.scrollTo({
+          top: startY + (destinationY - startY) * eased,
+          behavior: "auto",
+        });
+
+        if (elapsed < 1) {
+          autoScrollFrame = requestAnimationFrame(travelToChapter);
+        } else {
+          autoScrollFrame = 0;
+          targetRawProgress = anchor;
+          queueJourneyRender();
+        }
+      };
+
+      autoScrollFrame = requestAnimationFrame(travelToChapter);
+    };
+
     measureJourney();
     updateJourney(true);
     window.addEventListener("pointermove", updatePointer, { passive: true });
     window.addEventListener("pointerleave", resetPointer);
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
+    journey.addEventListener("click", navigateToChapter);
+    window.addEventListener("wheel", cancelAutoScroll, { passive: true });
+    window.addEventListener("touchstart", cancelAutoScroll, { passive: true });
+    window.addEventListener("keydown", cancelAutoScroll);
 
     return () => {
       window.removeEventListener("pointermove", updatePointer);
       window.removeEventListener("pointerleave", resetPointer);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+      journey.removeEventListener("click", navigateToChapter);
+      window.removeEventListener("wheel", cancelAutoScroll);
+      window.removeEventListener("touchstart", cancelAutoScroll);
+      window.removeEventListener("keydown", cancelAutoScroll);
       window.clearTimeout(snapTimer);
       cancelAnimationFrame(readyFrame);
       cancelAnimationFrame(pointerFrame);
       cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(autoScrollFrame);
     };
   }, []);
 
@@ -1569,10 +1651,16 @@ export default function Home() {
           <nav className="journeyProgress" aria-label="Progreso del viaje">
             <div className="progressLine"><i /></div>
             {chapters.map((chapter, index) => (
-              <span key={chapter} data-index={index}>
+              <button
+                type="button"
+                key={chapter}
+                data-index={index}
+                data-chapter-target={index}
+                aria-label={`Ir a ${chapter}`}
+              >
                 <b>{String(index + 1).padStart(2, "0")}</b>
                 <small>{chapter}</small>
-              </span>
+              </button>
             ))}
           </nav>
         </div>
