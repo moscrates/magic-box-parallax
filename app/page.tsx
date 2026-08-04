@@ -104,10 +104,22 @@ const smoothRange = (value: number, start: number, end: number) => {
   return ranged * ranged * (3 - 2 * ranged);
 };
 
+const segmentWeights = [5, 4, 4, 1, 1];
+const totalSegmentWeight = segmentWeights.reduce(
+  (total, weight) => total + weight,
+  0,
+);
+const chapterAnchors = segmentWeights.reduce<number[]>(
+  (anchors, weight) => [
+    ...anchors,
+    anchors[anchors.length - 1] + weight / totalSegmentWeight,
+  ],
+  [0],
+);
+
 const chapterProgress = (rawProgress: number) => {
   const segmentCount = chapters.length - 1;
-  const segmentWeights = [5, 4, 4, 1, 1];
-  const totalWeight = segmentWeights.reduce((total, weight) => total + weight, 0);
+  const totalWeight = totalSegmentWeight;
 
   if (rawProgress >= 1) {
     return {
@@ -141,7 +153,7 @@ const chapterProgress = (rawProgress: number) => {
     1,
   );
   const travelShare =
-    segment === 0 ? 0.88 : segment === 1 ? 0.93 : segment === 2 ? 0.85 : 0.68;
+    segment === 0 ? 0.965 : segment === 1 ? 0.97 : segment === 2 ? 0.965 : 0.94;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
   const storyTravel =
@@ -175,6 +187,13 @@ export default function Home() {
 
     let pointerFrame = 0;
     let scrollFrame = 0;
+    let snapTimer = 0;
+    let measuredTravel = 1;
+    let journeyTop = 0;
+    let targetRawProgress = 0;
+    let renderedRawProgress = 0;
+    let previousFrameTime = 0;
+    let hasRendered = false;
     const readyFrame = requestAnimationFrame(() => journey.classList.add("is-ready"));
 
     const updatePointer = (event: PointerEvent) => {
@@ -196,14 +215,19 @@ export default function Home() {
       journey.style.setProperty("--my", "0");
     };
 
-    const updateJourney = () => {
-      cancelAnimationFrame(scrollFrame);
-      scrollFrame = requestAnimationFrame(() => {
-        const travel = Math.max(journey.offsetHeight - window.innerHeight, 1);
-        const rawProgress = Math.min(
-          Math.max(-journey.getBoundingClientRect().top / travel, 0),
-          1,
-        );
+    const measureJourney = () => {
+      const bounds = journey.getBoundingClientRect();
+      journeyTop = window.scrollY + bounds.top;
+      measuredTravel = Math.max(journey.offsetHeight - window.innerHeight, 1);
+    };
+
+    const readRawProgress = () =>
+      Math.min(
+        Math.max((window.scrollY - journeyTop) / measuredTravel, 0),
+        1,
+      );
+
+    const renderJourney = (rawProgress: number) => {
         const mapped = chapterProgress(rawProgress);
         const progress = mapped.progress;
         const storyProgress = mapped.storyProgress;
@@ -662,20 +686,92 @@ export default function Home() {
         journey.dataset.segment = String(mapped.segment);
         journey.dataset.hold = String(mapped.holding);
         journey.dataset.traveling = String(mapped.travelIntensity > 0.02);
-      });
     };
 
-    updateJourney();
+    const animateJourney = (time: number) => {
+      scrollFrame = 0;
+      const elapsed = Math.min(
+        Math.max(time - (previousFrameTime || time), 0),
+        48,
+      );
+      previousFrameTime = time;
+      const ease = 1 - Math.exp(-elapsed / 78);
+      renderedRawProgress +=
+        (targetRawProgress - renderedRawProgress) * ease;
+
+      if (Math.abs(targetRawProgress - renderedRawProgress) < 0.00004) {
+        renderedRawProgress = targetRawProgress;
+      }
+
+      renderJourney(renderedRawProgress);
+
+      if (renderedRawProgress !== targetRawProgress) {
+        scrollFrame = requestAnimationFrame(animateJourney);
+      } else {
+        previousFrameTime = 0;
+      }
+    };
+
+    const queueJourneyRender = () => {
+      if (!scrollFrame) {
+        scrollFrame = requestAnimationFrame(animateJourney);
+      }
+    };
+
+    const updateJourney = (immediate = false) => {
+      targetRawProgress = readRawProgress();
+
+      if (immediate || !hasRendered) {
+        renderedRawProgress = targetRawProgress;
+        hasRendered = true;
+        renderJourney(renderedRawProgress);
+        return;
+      }
+
+      queueJourneyRender();
+    };
+
+    const settleAtChapter = () => {
+      const rawProgress = readRawProgress();
+      const nearestAnchor = chapterAnchors.reduce((nearest, anchor) =>
+        Math.abs(anchor - rawProgress) < Math.abs(nearest - rawProgress)
+          ? anchor
+          : nearest,
+      );
+      const distance = Math.abs(nearestAnchor - rawProgress);
+
+      if (distance > 0.00012 && distance < 0.016) {
+        window.scrollTo({
+          top: journeyTop + nearestAnchor * measuredTravel,
+          behavior: "smooth",
+        });
+      }
+    };
+
+    const handleScroll = () => {
+      updateJourney();
+      window.clearTimeout(snapTimer);
+      snapTimer = window.setTimeout(settleAtChapter, 130);
+    };
+
+    const handleResize = () => {
+      measureJourney();
+      updateJourney(true);
+    };
+
+    measureJourney();
+    updateJourney(true);
     window.addEventListener("pointermove", updatePointer, { passive: true });
     window.addEventListener("pointerleave", resetPointer);
-    window.addEventListener("scroll", updateJourney, { passive: true });
-    window.addEventListener("resize", updateJourney, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       window.removeEventListener("pointermove", updatePointer);
       window.removeEventListener("pointerleave", resetPointer);
-      window.removeEventListener("scroll", updateJourney);
-      window.removeEventListener("resize", updateJourney);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(snapTimer);
       cancelAnimationFrame(readyFrame);
       cancelAnimationFrame(pointerFrame);
       cancelAnimationFrame(scrollFrame);
