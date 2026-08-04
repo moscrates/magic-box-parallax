@@ -93,6 +93,7 @@ img { display: block; }
   --summer-near-rise: 0;
   --summer-front-rise: 0;
   --summer-autumn: 0;
+  --autumn-winter: 0;
   --summer-base-dolly: 0;
   --summer-mid-dolly: 0;
   --summer-near-dolly: 0;
@@ -108,6 +109,16 @@ img { display: block; }
   --autumn-front-alpha: 0;
   --autumn-mist-alpha: 0;
   --autumn-copy-enter: 0;
+  --freeze-base-alpha: 0;
+  --bridge-forest-alpha: 0;
+  --leaf-storm-alpha: 0;
+  --sleet-alpha: 0;
+  --frost-alpha: 0;
+  --winter-base-enter: 1;
+  --winter-pines-enter: 1;
+  --winter-cabin-enter: 1;
+  --winter-front-enter: 1;
+  --winter-life-enter: 1;
   --season-bridge-alpha: 0;
   --spring-play-exit: 0;
   --spring-calm-exit: 0;
@@ -2028,10 +2039,10 @@ img { display: block; }
 .autumnRiverBase {
   z-index: 1;
   opacity: var(--autumn-base-alpha);
-  filter: saturate(.94) brightness(.92) contrast(1.04);
+  filter: saturate(calc(.94 - var(--autumn-winter) * .22)) brightness(calc(.92 + var(--autumn-winter) * .04)) contrast(1.04) hue-rotate(calc(var(--autumn-winter) * 16deg));
   transform:
     translate3d(
-      calc(var(--autumn-p) * -3vw + var(--mx) * -1.5px),
+      calc(var(--autumn-p) * -3vw + var(--mx) * -1.5px - var(--autumn-winter) * 8vw),
       calc(var(--my) * -1px + (1 - var(--autumn-base-alpha)) * 3vh),
       0
     )
@@ -2040,11 +2051,11 @@ img { display: block; }
 .autumnForestRear {
   z-index: 3;
   opacity: var(--autumn-rear-alpha);
-  filter: saturate(.86) brightness(.87) contrast(.98)
+  filter: saturate(calc(.86 - var(--autumn-winter) * .24)) brightness(calc(.87 + var(--autumn-winter) * .03)) contrast(.98) hue-rotate(calc(var(--autumn-winter) * 18deg))
     drop-shadow(0 16px 24px rgba(38,13,38,.14));
   transform:
     translate3d(
-      calc(var(--autumn-p) * -7vw + var(--mx) * -3px),
+      calc(var(--autumn-p) * -7vw + var(--mx) * -3px - var(--autumn-winter) * 28vw),
       calc(var(--my) * -2px + (1 - var(--autumn-rear-alpha)) * 18vh),
       0
     )
@@ -2053,11 +2064,11 @@ img { display: block; }
 .autumnForestMid {
   z-index: 5;
   opacity: var(--autumn-mid-alpha);
-  filter: saturate(.96) brightness(.9) contrast(1.02)
+  filter: saturate(calc(.96 - var(--autumn-winter) * .28)) brightness(calc(.9 + var(--autumn-winter) * .03)) contrast(1.02) hue-rotate(calc(var(--autumn-winter) * 20deg))
     drop-shadow(0 18px 24px rgba(38,13,38,.22));
   transform:
     translate3d(
-      calc(var(--autumn-p) * -13vw + var(--mx) * -5px),
+      calc(var(--autumn-p) * -13vw + var(--mx) * -5px - var(--autumn-winter) * 56vw),
       calc(var(--my) * -4px + (1 - var(--autumn-mid-alpha)) * 30vh),
       0
     )
@@ -2066,11 +2077,11 @@ img { display: block; }
 .autumnForestFront {
   z-index: 8;
   opacity: var(--autumn-front-alpha);
-  filter: saturate(1.03) brightness(.84) contrast(1.08)
+  filter: saturate(calc(1.03 - var(--autumn-winter) * .3)) brightness(calc(.84 + var(--autumn-winter) * .04)) contrast(1.08) hue-rotate(calc(var(--autumn-winter) * 22deg))
     drop-shadow(0 -16px 30px rgba(45,14,42,.28));
   transform:
     translate3d(
-      calc(var(--autumn-p) * -22vw + var(--mx) * -8px),
+      calc(var(--autumn-p) * -22vw + var(--mx) * -8px - var(--autumn-winter) * 110vw),
       calc(var(--my) * -6px + (1 - var(--autumn-front-alpha)) * 66vh),
       0
     )
@@ -2448,6 +2459,164 @@ img { display: block; }
 .ridgeLeafRail i:nth-child(3n) { background: #a34c58; }
 .ridgeLeafRail i:nth-child(4n) { background: #e69a69; }
 
+.autumnWinterBridge {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.autumnWinterFreezeBase,
+.autumnWinterForest {
+  position: absolute;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform, opacity;
+}
+.autumnWinterFreezeBase {
+  z-index: 1;
+  opacity: var(--freeze-base-alpha);
+  filter: saturate(.9) brightness(.94) contrast(1.03);
+  transform:
+    translate3d(
+      calc(var(--autumn-winter) * -7vw + var(--mx) * -2px),
+      calc(var(--my) * -1.5px),
+      0
+    )
+    scale(calc(1.08 - var(--autumn-winter) * .035));
+}
+.autumnWinterForest {
+  z-index: 4;
+  top: 0;
+  height: 104%;
+  opacity: var(--bridge-forest-alpha);
+  filter: saturate(.95) brightness(.92) contrast(1.03)
+    drop-shadow(0 22px 32px rgba(34,18,50,.25));
+  transform:
+    translate3d(
+      calc(var(--autumn-winter) * -22vw + var(--mx) * -5px),
+      calc((1 - var(--bridge-forest-alpha)) * 24vh + var(--my) * -3px),
+      0
+    )
+    scale(calc(.92 + var(--bridge-forest-alpha) * .12));
+}
+.autumnWinterBridge::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  opacity: calc(var(--frost-alpha) * .55);
+  background:
+    linear-gradient(112deg, rgba(255,184,150,.06), rgba(175,183,239,.2) 48%, rgba(118,121,193,.26)),
+    radial-gradient(circle at 72% 18%, rgba(224,225,255,.3), transparent 34%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.autumnWinterFrost {
+  position: absolute;
+  z-index: 6;
+  inset: -5%;
+  opacity: var(--frost-alpha);
+  filter: blur(1px);
+  mix-blend-mode: screen;
+}
+.autumnWinterFrost i {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 0 50%, rgba(235,236,255,.48), transparent 38%),
+    radial-gradient(ellipse at 100% 45%, rgba(219,224,255,.48), transparent 40%),
+    linear-gradient(0deg, rgba(231,231,255,.34), transparent 38%);
+  transform: scale(calc(.72 + var(--frost-alpha) * .34));
+}
+.autumnWinterFrost i:nth-child(2) {
+  opacity: .46;
+  filter: blur(12px);
+  transform: scaleX(-1) scale(calc(.66 + var(--frost-alpha) * .4));
+}
+.autumnWinterFrost i:nth-child(3) {
+  opacity: .28;
+  filter: blur(24px);
+  transform: translateY(9%) scale(1.08);
+}
+.autumnWinterWind,
+.autumnWinterLeafStorm,
+.autumnWinterSleet {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.autumnWinterWind {
+  opacity: calc(var(--leaf-storm-alpha) * .8 + var(--sleet-alpha) * .42);
+}
+.autumnWinterWind i {
+  position: absolute;
+  left: -30%;
+  top: var(--freeze-wind-y);
+  width: var(--freeze-wind-width);
+  height: 2px;
+  border-radius: 50%;
+  border-top: 2px solid rgba(244,232,246,.6);
+  filter: blur(.25px);
+  animation: autumnWinterWindRush 3.8s var(--freeze-wind-delay) ease-in-out infinite;
+}
+.autumnWinterLeafStorm {
+  z-index: 10;
+  opacity: var(--leaf-storm-alpha);
+}
+.autumnWinterLeafStorm i {
+  position: absolute;
+  left: var(--storm-left);
+  top: -8%;
+  width: var(--storm-size);
+  height: calc(var(--storm-size) * .62);
+  border-radius: 90% 10% 90% 10%;
+  background: #cb665e;
+  box-shadow: inset 1px 0 rgba(255,222,176,.3), 0 5px 12px rgba(45,19,44,.24);
+  animation: autumnWinterLeafRush var(--storm-duration) var(--storm-delay) linear infinite;
+}
+.autumnWinterLeafStorm i:nth-child(3n) { background: #e19364; }
+.autumnWinterLeafStorm i:nth-child(4n) { background: #95485d; }
+.autumnWinterLeafStorm i:nth-child(5n) { filter: hue-rotate(24deg) saturate(.55) brightness(1.24); }
+.autumnWinterSleet {
+  z-index: 11;
+  opacity: var(--sleet-alpha);
+}
+.autumnWinterSleet i {
+  position: absolute;
+  left: var(--sleet-left);
+  top: -12%;
+  width: var(--sleet-size);
+  height: calc(var(--sleet-size) * 2.8);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(239,238,255,.92));
+  box-shadow: 0 0 8px rgba(224,226,255,.38);
+  transform: rotate(12deg);
+  animation: autumnWinterSleetFall var(--sleet-duration) var(--sleet-delay) linear infinite;
+}
+@keyframes autumnWinterWindRush {
+  0% { transform: translate3d(0, 0, 0) scaleX(.35); opacity: 0; }
+  18% { opacity: .7; }
+  78% { opacity: .45; }
+  100% { transform: translate3d(150vw, -7vh, 0) scaleX(1.25); opacity: 0; }
+}
+@keyframes autumnWinterLeafRush {
+  0% { transform: translate3d(-30vw, -8vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate3d(var(--storm-drift), 112vh, 0) rotate(780deg); opacity: 0; }
+}
+@keyframes autumnWinterSleetFall {
+  from { transform: translate3d(-10vw, -12vh, 0) rotate(12deg); }
+  to { transform: translate3d(18vw, 122vh, 0) rotate(12deg); }
+}
+
 .winterCabinScene {
   position: absolute;
   z-index: 4;
@@ -2473,25 +2642,27 @@ img { display: block; }
 }
 .winterCabinBase {
   z-index: 1;
+  opacity: var(--winter-base-enter);
   filter: saturate(.96) brightness(.9) contrast(1.04);
   transform:
     translate3d(
       calc(var(--winter-p) * -2.5vw + var(--mx) * -1.4px),
-      calc(var(--my) * -1px),
+      calc(var(--my) * -1px + (1 - var(--winter-base-enter)) * 5vh),
       0
     )
-    scale(1.055);
+    scale(calc(1.02 + var(--winter-base-enter) * .035));
 }
 .winterPinesRear {
   z-index: 3;
   top: 2%;
   height: 100%;
+  opacity: var(--winter-pines-enter);
   filter: saturate(.88) brightness(.92)
     drop-shadow(0 18px 28px rgba(41,28,72,.18));
   transform:
     translate3d(
       calc(var(--winter-p) * -6vw + var(--mx) * -3px),
-      calc(var(--my) * -2px),
+      calc(var(--my) * -2px + (1 - var(--winter-pines-enter)) * 22vh),
       0
     )
     scale(1.04);
@@ -2500,12 +2671,13 @@ img { display: block; }
   z-index: 6;
   top: 1%;
   height: 102%;
+  opacity: var(--winter-cabin-enter);
   filter: saturate(.98) brightness(.98) contrast(1.04)
     drop-shadow(0 26px 35px rgba(39,22,61,.28));
   transform:
     translate3d(
       calc(var(--winter-p) * -11vw + var(--mx) * -5px),
-      calc(var(--my) * -3.6px),
+      calc(var(--my) * -3.6px + (1 - var(--winter-cabin-enter)) * 36vh),
       0
     )
     scale(1.045);
@@ -2514,12 +2686,13 @@ img { display: block; }
   z-index: 10;
   top: 0;
   height: 104%;
+  opacity: var(--winter-front-enter);
   filter: saturate(.96) brightness(.98) contrast(1.03)
     drop-shadow(0 -18px 32px rgba(42,26,72,.2));
   transform:
     translate3d(
       calc(var(--winter-p) * -19vw + var(--mx) * -8px),
-      calc(var(--my) * -5.5px),
+      calc(var(--my) * -5.5px + (1 - var(--winter-front-enter)) * 72vh),
       0
     )
     scale(1.055);
@@ -2547,7 +2720,7 @@ img { display: block; }
   width: 31%;
   height: 34%;
   border-radius: 45%;
-  opacity: .72;
+  opacity: calc(.72 * var(--winter-life-enter));
   mix-blend-mode: screen;
   background:
     radial-gradient(circle at 64% 42%, rgba(255,204,94,.92) 0 3%, rgba(255,151,65,.38) 10%, transparent 28%),
@@ -2562,6 +2735,7 @@ img { display: block; }
   top: 8.5%;
   width: 9vw;
   height: 34vh;
+  opacity: var(--winter-life-enter);
 }
 .winterChimneySmoke i {
   position: absolute;
@@ -2585,6 +2759,7 @@ img { display: block; }
   top: 9.4%;
   width: 80px;
   height: 170px;
+  opacity: var(--winter-life-enter);
 }
 .winterChimneySparks i {
   position: absolute;
@@ -2682,10 +2857,14 @@ img { display: block; }
   background: rgba(255,250,255,.94);
   animation: snowFall var(--duration) var(--delay) linear infinite;
 }
-.winterSnowFar { z-index: 2; opacity: .48; filter: blur(.6px); }
-.winterSnowMid { z-index: 5; opacity: .72; filter: blur(.15px); }
-.winterSnowNear { z-index: 12; opacity: .9; }
+.winterSnowFar { z-index: 2; opacity: calc(.48 * var(--winter-base-enter)); filter: blur(.6px); }
+.winterSnowMid { z-index: 5; opacity: calc(.72 * var(--winter-pines-enter)); filter: blur(.15px); }
+.winterSnowNear { z-index: 12; opacity: calc(.9 * var(--winter-front-enter)); }
 .winterSnowNear i { box-shadow: 0 0 12px rgba(255,255,255,.55); }
+.journey[data-segment="3"] .winterAnimal,
+.journey[data-segment="3"] .winterFootprints {
+  opacity: var(--winter-life-enter) !important;
+}
 
 @keyframes winterMistDrift {
   from { transform: translate3d(-2vw, 0, 0) scaleX(.98); }

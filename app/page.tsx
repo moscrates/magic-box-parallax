@@ -104,7 +104,7 @@ const smoothRange = (value: number, start: number, end: number) => {
   return ranged * ranged * (3 - 2 * ranged);
 };
 
-const segmentWeights = [5, 4, 4, 1, 1];
+const segmentWeights = [5, 4, 4, 3, 1];
 const totalSegmentWeight = segmentWeights.reduce(
   (total, weight) => total + weight,
   0,
@@ -163,7 +163,9 @@ const chapterProgress = (rawProgress: number) => {
         ? clampRange(local, 0.58, 0.82)
         : segment === 2
           ? clampRange(local, 0.78, 0.95)
-          : clampRange(local, 0.18, 0.61);
+          : segment === 3
+            ? clampRange(local, 0.16, 0.9)
+            : clampRange(local, 0.18, 0.61);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
 
@@ -252,6 +254,8 @@ export default function Home() {
           mapped.segment < 1 ? 0 : mapped.segment === 1 ? mapped.local : 1;
         const summerAutumn =
           mapped.segment < 2 ? 0 : mapped.segment === 2 ? mapped.local : 1;
+        const autumnWinter =
+          mapped.segment < 3 ? 0 : mapped.segment === 3 ? mapped.local : 1;
         const sceneWeights = chapters.map((_, index) =>
           Math.max(0, 1 - Math.abs(scenePosition - index)),
         );
@@ -269,6 +273,11 @@ export default function Home() {
         if (mapped.segment === 2) {
           sceneWeights[2] = 1 - smoothRange(summerAutumn, 0.76, 0.98);
           sceneWeights[3] = smoothRange(summerAutumn, 0.18, 0.95);
+        }
+
+        if (mapped.segment === 3) {
+          sceneWeights[3] = 1 - smoothRange(autumnWinter, 0.72, 0.98);
+          sceneWeights[4] = smoothRange(autumnWinter, 0.42, 0.96);
         }
 
         const springSceneWeight = sceneWeights[1];
@@ -388,6 +397,38 @@ export default function Home() {
           mapped.segment === 2
             ? smoothRange(summerAutumn, 0.7, 0.92)
             : autumnSceneWeight;
+        const freezeBaseAlpha =
+          smoothRange(autumnWinter, 0.08, 0.34) *
+          (1 - smoothRange(autumnWinter, 0.78, 0.98));
+        const bridgeForestAlpha =
+          smoothRange(autumnWinter, 0.2, 0.46) *
+          (1 - smoothRange(autumnWinter, 0.7, 0.96));
+        const leafStormAlpha =
+          smoothRange(autumnWinter, 0.02, 0.16) *
+          (1 - smoothRange(autumnWinter, 0.48, 0.7));
+        const sleetAlpha =
+          smoothRange(autumnWinter, 0.22, 0.42) *
+          (1 - smoothRange(autumnWinter, 0.68, 0.86));
+        const frostAlpha =
+          smoothRange(autumnWinter, 0.12, 0.72) *
+          (1 - smoothRange(autumnWinter, 0.84, 0.99));
+        const autumnBaseExit = 1 - smoothRange(autumnWinter, 0.66, 0.94);
+        const autumnRearExit = 1 - smoothRange(autumnWinter, 0.42, 0.78);
+        const autumnMidExit = 1 - smoothRange(autumnWinter, 0.25, 0.62);
+        const autumnFrontExit = 1 - smoothRange(autumnWinter, 0.06, 0.42);
+        const winterBaseEnter = smoothRange(autumnWinter, 0.34, 0.6);
+        const winterPinesEnter = smoothRange(autumnWinter, 0.46, 0.7);
+        const winterCabinEnter = smoothRange(autumnWinter, 0.62, 0.84);
+        const winterFrontEnter = smoothRange(autumnWinter, 0.74, 0.94);
+        const winterLifeEnter = smoothRange(autumnWinter, 0.86, 0.99);
+        const effectiveAutumnBaseAlpha =
+          mapped.segment === 3 ? autumnBaseExit : autumnBaseAlpha;
+        const effectiveAutumnRearAlpha =
+          mapped.segment === 3 ? autumnRearExit : autumnRearAlpha;
+        const effectiveAutumnMidAlpha =
+          mapped.segment === 3 ? autumnMidExit : autumnMidAlpha;
+        const effectiveAutumnFrontAlpha =
+          mapped.segment === 3 ? autumnFrontExit : autumnFrontAlpha;
         const summerMainExit =
           mapped.segment < 2
             ? 0
@@ -455,6 +496,17 @@ export default function Home() {
         journey.style.setProperty("--winter-p", (progress - 0.8).toFixed(4));
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
+        journey.style.setProperty("--autumn-winter", autumnWinter.toFixed(4));
+        journey.style.setProperty("--freeze-base-alpha", freezeBaseAlpha.toFixed(4));
+        journey.style.setProperty("--bridge-forest-alpha", bridgeForestAlpha.toFixed(4));
+        journey.style.setProperty("--leaf-storm-alpha", leafStormAlpha.toFixed(4));
+        journey.style.setProperty("--sleet-alpha", sleetAlpha.toFixed(4));
+        journey.style.setProperty("--frost-alpha", frostAlpha.toFixed(4));
+        journey.style.setProperty("--winter-base-enter", winterBaseEnter.toFixed(4));
+        journey.style.setProperty("--winter-pines-enter", winterPinesEnter.toFixed(4));
+        journey.style.setProperty("--winter-cabin-enter", winterCabinEnter.toFixed(4));
+        journey.style.setProperty("--winter-front-enter", winterFrontEnter.toFixed(4));
+        journey.style.setProperty("--winter-life-enter", winterLifeEnter.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",
@@ -599,10 +651,10 @@ export default function Home() {
           smoothRange(summerAutumn, 0.05, 0.36).toFixed(4),
         );
         journey.style.setProperty("--autumn-scene-alpha", autumnSceneAlpha.toFixed(4));
-        journey.style.setProperty("--autumn-base-alpha", autumnBaseAlpha.toFixed(4));
-        journey.style.setProperty("--autumn-rear-alpha", autumnRearAlpha.toFixed(4));
-        journey.style.setProperty("--autumn-mid-alpha", autumnMidAlpha.toFixed(4));
-        journey.style.setProperty("--autumn-front-alpha", autumnFrontAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-base-alpha", effectiveAutumnBaseAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-rear-alpha", effectiveAutumnRearAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-mid-alpha", effectiveAutumnMidAlpha.toFixed(4));
+        journey.style.setProperty("--autumn-front-alpha", effectiveAutumnFrontAlpha.toFixed(4));
         journey.style.setProperty(
           "--autumn-mist-alpha",
           smoothRange(summerAutumn, 0.43, 0.76).toFixed(4),
@@ -1246,6 +1298,62 @@ export default function Home() {
                     "--delay": `${drop.delay - 1.3}s`,
                     "--duration": `${(drop.duration * 0.78).toFixed(2)}s`,
                     "--length": `${Math.round(drop.length * 1.18)}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="autumnWinterBridge" aria-hidden="true">
+            <img
+              className="autumnWinterFreezeBase"
+              src="/assets/autumn-winter-freeze-base-v1.png"
+              alt=""
+            />
+            <div className="autumnWinterFrost">
+              <i />
+              <i />
+              <i />
+            </div>
+            <img
+              className="autumnWinterForest"
+              src="/assets/autumn-winter-bridge-forest-v1.png"
+              alt=""
+            />
+            <div className="autumnWinterWind">
+              {Array.from({ length: 9 }, (_, index) => (
+                <i
+                  key={`freeze-wind-${index}`}
+                  style={{
+                    "--freeze-wind-y": `${12 + ((index * 13) % 66)}%`,
+                    "--freeze-wind-delay": `${-index * 0.43}s`,
+                    "--freeze-wind-width": `${120 + (index % 4) * 70}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <div className="autumnWinterLeafStorm">
+              {leaves.slice(0, 42).map((leaf, index) => (
+                <i
+                  key={`freeze-leaf-${index}`}
+                  style={{
+                    "--storm-left": `${leaf.left}%`,
+                    "--storm-size": `${leaf.size * 1.18}px`,
+                    "--storm-delay": `${leaf.delay}s`,
+                    "--storm-duration": `${Math.max(2.8, leaf.duration * 0.72)}s`,
+                    "--storm-drift": `${180 + index % 7 * 34}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <div className="autumnWinterSleet">
+              {snowFlakes.slice(0, 36).map((flake, index) => (
+                <i
+                  key={`freeze-sleet-${index}`}
+                  style={{
+                    "--sleet-left": `${(flake.left + index * 7) % 100}%`,
+                    "--sleet-delay": `${flake.delay}s`,
+                    "--sleet-duration": `${Math.max(1.6, flake.duration * 0.48)}s`,
+                    "--sleet-size": `${Math.max(3, flake.size * 0.68)}px`,
                   } as CSSProperties}
                 />
               ))}
