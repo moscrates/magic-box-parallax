@@ -2688,6 +2688,59 @@ img { display: block; }
   z-index: 1;
   transform: translate3d(calc(var(--mx) * -1px), calc(var(--my) * -1px), 0);
 }
+.lunarComet {
+  position: absolute;
+  z-index: 2;
+  left: -30vw;
+  top: 14vh;
+  width: clamp(210px, 22vw, 390px);
+  height: 3px;
+  border-radius: 999px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(211,171,255,.06) 18%, rgba(255,190,216,.32) 67%, #fff8dc 100%);
+  box-shadow: 0 0 10px rgba(255,193,222,.22);
+  filter: drop-shadow(0 0 7px rgba(255,218,209,.5));
+  mix-blend-mode: screen;
+  transform-origin: right center;
+  animation: lunarCometPass 16s -9.2s cubic-bezier(.22,.54,.36,1) infinite;
+  will-change: transform, opacity;
+}
+.lunarComet::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 68%;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(221,168,244,.08), rgba(255,193,207,.3));
+  filter: blur(8px);
+  transform: translateY(-50%);
+}
+.lunarComet::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fffceb;
+  box-shadow:
+    0 0 7px 2px rgba(255,247,216,.96),
+    0 0 20px 7px rgba(255,178,210,.58),
+    0 0 42px 13px rgba(189,147,237,.22);
+  transform: translateY(-50%);
+}
+.lunarComet i {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,250,226,.8));
+  transform: translateY(-50%);
+}
 .lunarMoonStage {
   position: absolute;
   z-index: 2;
@@ -2804,6 +2857,25 @@ img { display: block; }
 @keyframes lunarHaloBreath {
   0%, 100% { opacity: .72; scale: .94; }
   50% { opacity: 1; scale: 1.05; }
+}
+@keyframes lunarCometPass {
+  0%, 62% {
+    opacity: 0;
+    transform: translate3d(-8vw, -2vh, 0) rotate(6deg) scaleX(.82);
+  }
+  65% { opacity: .12; }
+  68% {
+    opacity: .82;
+    transform: translate3d(18vw, 1vh, 0) rotate(6deg) scaleX(1);
+  }
+  82% {
+    opacity: .78;
+    transform: translate3d(132vw, 15vh, 0) rotate(6deg) scaleX(1.08);
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translate3d(158vw, 18vh, 0) rotate(6deg) scaleX(.92);
+  }
 }
 @keyframes lunarStarPulse {
   0%, 100% { opacity: .18; scale: .55; }
@@ -5328,6 +5400,7 @@ img { display: block; }
   .introWind,
   .springBird { display: none; }
   .boxSparkles { display: none; }
+  .lunarComet { display: none; }
   .topbar {
     opacity: 1;
     animation: none !important;

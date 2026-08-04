@@ -1514,6 +1514,7 @@ export default function Home() {
               src="/assets/lunar-sky-v2.png"
               alt=""
             />
+            <span className="lunarComet"><i /></span>
             <div className="lunarMoonStage">
               <i className="lunarMoonHalo" />
               <img src="/assets/moon-v1.png" alt="" />
