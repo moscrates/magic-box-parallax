@@ -1,98 +1,73 @@
-# vinext-starter
+# Magic Box — Dulce Universo
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Una experiencia web cinematográfica que transforma el scroll en un viaje visual por las estaciones del año. El recorrido comienza con el nacimiento de una historia, atraviesa primavera, verano, otoño e invierno y termina en un paisaje lunar multicapa.
 
-## Prerequisites
+**Demo:** [magic-box-parallax.moscrates.chatgpt.site](https://magic-box-parallax.moscrates.chatgpt.site)
 
-- Node.js `>=22.13.0`
+## ¿Qué representa el proyecto?
 
-## Quick Start
+Magic Box explora una forma de contar historias en la web donde la interfaz no se limita a mostrar secciones: el escenario cambia, avanza y reacciona al usuario.
+
+Cada estación tiene una identidad visual propia —color, iluminación, clima, vegetación, animales, tipografía y ritmo— mientras la Magic Box funciona como el hilo conductor de toda la experiencia. El resultado es una mezcla de landing page, relato interactivo y escena 2.5D dirigida por scroll.
+
+## Experiencia
+
+- Recorrido horizontal controlado mediante scroll vertical.
+- Parallax multicapa con velocidades distintas según la profundidad.
+- Transiciones cinematográficas construidas por etapas, no como un carrusel de imágenes.
+- Escenarios independientes para inicio, primavera, verano, otoño, invierno y Luna.
+- Animaciones ambientales: nubes, viento, lluvia, nieve, hojas, estrellas, cometa y partículas.
+- Elementos con vida propia, como aves, abejas, mariposas, conejos, cangrejos, delfín, zorro, ciervo y búho.
+- Navegación inferior por estaciones con desplazamiento automático y pausas narrativas.
+- Movimiento sutil con el cursor para reforzar la sensación de profundidad.
+- Adaptación para pantallas de escritorio y dispositivos móviles.
+- Respeto por la preferencia del sistema `prefers-reduced-motion`.
+
+## Estructura narrativa
+
+1. **Inicio** — La Magic Box presenta el viaje y despierta el universo.
+2. **Primavera** — Flores, animales y movimiento representan el regreso de la vida.
+3. **Verano** — El paisaje se abre hacia el mar, los riscos y la luz solar.
+4. **Otoño** — El bosque cambia de color y las hojas dominan la atmósfera.
+5. **Invierno** — La cámara llega a una cabaña cálida rodeada de nieve.
+6. **Luna** — El invierno se disuelve en polvo estelar y el viaje culmina en un escenario lunar.
+
+## Cómo está construido
+
+Los paisajes se dividen en imágenes transparentes organizadas por profundidad. Cada plano posee su propia posición, escala, opacidad y velocidad de desplazamiento. El progreso del scroll se convierte en variables CSS que coordinan el parallax, las fusiones entre escenas, las entradas de contenido y los momentos de reposo de cada estación.
+
+La transición no mueve todas las imágenes como una sola pieza: primero desaparecen los elementos cercanos, después cambian los planos medios y finalmente se transforma el fondo. Este orden produce la sensación de que la cámara realmente atraviesa el escenario.
+
+## Tecnologías
+
+- React y TypeScript.
+- Vinext y Vite.
+- CSS moderno para composición, animaciones y parallax.
+- Assets rasterizados con transparencia para los distintos planos de profundidad.
+- OpenAI Sites para construcción y despliegue.
+
+## Ejecución local
+
+Requiere Node.js `22.13.0` o posterior.
 
 ```bash
 npm install
 npm run dev
+```
+
+Para generar una compilación de producción:
+
+```bash
 npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+## Archivos principales
 
-## Included Shape
+- `app/page.tsx`: estructura de las escenas, actores y lógica de progreso.
+- `app/globals.css`: composición visual, profundidad, animaciones y adaptación responsive.
+- `public/assets/`: paisajes y elementos gráficos separados por capas.
+- `.openai/hosting.json`: configuración de despliegue en OpenAI Sites.
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+## Estado
 
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
-```
-
-## Optional Dispatch-Owned ChatGPT Sign-In
-
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
-
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+El proyecto es una exploración activa de narrativa web, dirección visual y parallax cinematográfico. La experiencia publicada contiene el recorrido completo desde el amanecer hasta la Luna y continuará evolucionando con nuevas transiciones, optimizaciones y detalles interactivos.
