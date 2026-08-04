@@ -9,7 +9,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body {
   margin: 0;
   overflow-x: hidden;
@@ -2633,7 +2633,7 @@ img { display: block; }
 }
 .winterSnowman {
   z-index: 9;
-  left: 30%;
+  left: 21%;
   bottom: -5%;
   width: clamp(165px, 15.5vw, 255px);
   transform-origin: center bottom;
@@ -3955,6 +3955,8 @@ img { display: block; }
     0 14px 36px rgba(24,9,38,.3),
     inset 0 1px 0 rgba(255,255,255,.16);
   backdrop-filter: blur(13px) saturate(1.18);
+  pointer-events: auto;
+  user-select: none;
   transform: translateX(-50%);
 }
 .progressLine {
