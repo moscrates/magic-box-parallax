@@ -104,7 +104,7 @@ const smoothRange = (value: number, start: number, end: number) => {
   return ranged * ranged * (3 - 2 * ranged);
 };
 
-const segmentWeights = [5, 4, 4, 5, 1];
+const segmentWeights = [5, 4, 4, 5, 5];
 const totalSegmentWeight = segmentWeights.reduce(
   (total, weight) => total + weight,
   0,
@@ -153,7 +153,15 @@ const chapterProgress = (rawProgress: number) => {
     1,
   );
   const travelShare =
-    segment === 0 ? 0.965 : segment === 1 ? 0.97 : segment === 2 ? 0.965 : 0.94;
+    segment === 0
+      ? 0.965
+      : segment === 1
+        ? 0.97
+        : segment === 2
+          ? 0.965
+          : segment === 4
+            ? 0.985
+            : 0.94;
   const routeTravel = Math.min(local / travelShare, 1);
   const easedRoute = routeTravel * routeTravel * (3 - 2 * routeTravel);
   const storyTravel =
@@ -165,7 +173,7 @@ const chapterProgress = (rawProgress: number) => {
           ? clampRange(local, 0.78, 0.95)
           : segment === 3
             ? clampRange(local, 0.16, 0.9)
-            : clampRange(local, 0.18, 0.61);
+            : clampRange(local, 0.78, 0.95);
   const easedStory = storyTravel * storyTravel * (3 - 2 * storyTravel);
   const holding = local >= travelShare;
 
@@ -256,6 +264,8 @@ export default function Home() {
           mapped.segment < 2 ? 0 : mapped.segment === 2 ? mapped.local : 1;
         const autumnWinter =
           mapped.segment < 3 ? 0 : mapped.segment === 3 ? mapped.local : 1;
+        const winterMoon =
+          mapped.segment < 4 ? 0 : mapped.segment === 4 ? mapped.local : 1;
         const sceneWeights = chapters.map((_, index) =>
           Math.max(0, 1 - Math.abs(scenePosition - index)),
         );
@@ -278,6 +288,11 @@ export default function Home() {
         if (mapped.segment === 3) {
           sceneWeights[3] = 1 - smoothRange(autumnWinter, 0.72, 0.98);
           sceneWeights[4] = smoothRange(autumnWinter, 0.48, 0.64);
+        }
+
+        if (mapped.segment === 4) {
+          sceneWeights[4] = 1 - smoothRange(winterMoon, 0.58, 0.82);
+          sceneWeights[5] = smoothRange(winterMoon, 0.3, 0.82);
         }
 
         const springSceneWeight = sceneWeights[1];
@@ -431,6 +446,28 @@ export default function Home() {
         const winterCabinEnter = smoothRange(autumnWinter, 0.85, 0.95);
         const winterLifeEnter = smoothRange(autumnWinter, 0.93, 0.985);
         const winterCopyEnter = smoothRange(autumnWinter, 0.965, 0.998);
+        const winterMoonFrontExit = smoothRange(winterMoon, 0.05, 0.28);
+        const winterMoonLifeExit = smoothRange(winterMoon, 0.12, 0.36);
+        const winterMoonCabinExit = smoothRange(winterMoon, 0.18, 0.46);
+        const winterMoonPinesExit = smoothRange(winterMoon, 0.28, 0.57);
+        const winterMoonBaseExit = smoothRange(winterMoon, 0.38, 0.7);
+        const winterMoonVeilAlpha =
+          smoothRange(winterMoon, 0.16, 0.28) *
+          (1 - smoothRange(winterMoon, 0.55, 0.7));
+        const winterMoonDustAlpha =
+          smoothRange(winterMoon, 0.1, 0.25) *
+          (1 - smoothRange(winterMoon, 0.76, 0.9));
+        const lunarSceneAlpha = smoothRange(winterMoon, 0.3, 0.64);
+        const lunarStarsEnter = smoothRange(winterMoon, 0.34, 0.62);
+        const lunarMoonEnter = smoothRange(winterMoon, 0.42, 0.76);
+        const lunarFarEnter = smoothRange(winterMoon, 0.56, 0.74);
+        const lunarMidEnter = smoothRange(winterMoon, 0.67, 0.84);
+        const lunarFrontEnter = smoothRange(winterMoon, 0.76, 0.91);
+        const lunarBoxEnter = smoothRange(winterMoon, 0.84, 0.965);
+        const lunarBoxLandingPhase = clampRange(winterMoon, 0.9, 0.985);
+        const lunarBoxBounce = Math.sin(lunarBoxLandingPhase * Math.PI) *
+          (1 - lunarBoxLandingPhase) * 7;
+        const lunarCopyEnter = smoothRange(winterMoon, 0.925, 0.995);
         const effectiveAutumnBaseAlpha =
           mapped.segment === 3 ? autumnBaseExit : autumnBaseAlpha;
         const effectiveAutumnRearAlpha =
@@ -521,6 +558,7 @@ export default function Home() {
         journey.style.setProperty("--spring-summer", springSummer.toFixed(4));
         journey.style.setProperty("--summer-autumn", summerAutumn.toFixed(4));
         journey.style.setProperty("--autumn-winter", autumnWinter.toFixed(4));
+        journey.style.setProperty("--winter-moon", winterMoon.toFixed(4));
         journey.style.setProperty("--freeze-base-alpha", freezeBaseAlpha.toFixed(4));
         journey.style.setProperty("--autumn-bare-alpha", autumnBareAlpha.toFixed(4));
         journey.style.setProperty("--autumn-frost-alpha", autumnFrostAlpha.toFixed(4));
@@ -534,6 +572,22 @@ export default function Home() {
         journey.style.setProperty("--winter-front-enter", winterFrontEnter.toFixed(4));
         journey.style.setProperty("--winter-life-enter", winterLifeEnter.toFixed(4));
         journey.style.setProperty("--winter-copy-enter", winterCopyEnter.toFixed(4));
+        journey.style.setProperty("--winter-moon-front-exit", winterMoonFrontExit.toFixed(4));
+        journey.style.setProperty("--winter-moon-life-exit", winterMoonLifeExit.toFixed(4));
+        journey.style.setProperty("--winter-moon-cabin-exit", winterMoonCabinExit.toFixed(4));
+        journey.style.setProperty("--winter-moon-pines-exit", winterMoonPinesExit.toFixed(4));
+        journey.style.setProperty("--winter-moon-base-exit", winterMoonBaseExit.toFixed(4));
+        journey.style.setProperty("--winter-moon-veil-alpha", winterMoonVeilAlpha.toFixed(4));
+        journey.style.setProperty("--winter-moon-dust-alpha", winterMoonDustAlpha.toFixed(4));
+        journey.style.setProperty("--lunar-scene-alpha", lunarSceneAlpha.toFixed(4));
+        journey.style.setProperty("--lunar-stars-enter", lunarStarsEnter.toFixed(4));
+        journey.style.setProperty("--lunar-moon-enter", lunarMoonEnter.toFixed(4));
+        journey.style.setProperty("--lunar-far-enter", lunarFarEnter.toFixed(4));
+        journey.style.setProperty("--lunar-mid-enter", lunarMidEnter.toFixed(4));
+        journey.style.setProperty("--lunar-front-enter", lunarFrontEnter.toFixed(4));
+        journey.style.setProperty("--lunar-box-enter", lunarBoxEnter.toFixed(4));
+        journey.style.setProperty("--lunar-box-bounce", `${lunarBoxBounce.toFixed(2)}vh`);
+        journey.style.setProperty("--lunar-copy-enter", lunarCopyEnter.toFixed(4));
         journey.style.setProperty("--intro-spring", introSpring.toFixed(4));
         journey.style.setProperty(
           "--intro-copy-alpha",
@@ -1503,6 +1557,27 @@ export default function Home() {
                     "--duration": `${(flake.duration * 0.78).toFixed(2)}s`,
                     "--size": `${Math.max(5, flake.size * 1.12)}px`,
                     "--drift": `${flake.drift * 1.25}px`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="winterMoonPassage" aria-hidden="true">
+            <div className="winterMoonCloudVeil">
+              {Array.from({ length: 4 }, (_, index) => (
+                <i key={`winter-moon-veil-${index}`} />
+              ))}
+            </div>
+            <div className="winterMoonStardust">
+              {Array.from({ length: 38 }, (_, index) => (
+                <i
+                  key={`winter-moon-dust-${index}`}
+                  style={{
+                    "--dust-x": `${3 + ((index * 29) % 95)}%`,
+                    "--dust-y": `${5 + ((index * 17) % 88)}%`,
+                    "--dust-size": `${2 + (index % 5) * 1.4}px`,
+                    "--dust-delay": `${-((index * 0.31) % 4.8)}s`,
+                    "--dust-drift": `${(index % 2 ? 1 : -1) * (18 + (index % 7) * 7)}px`,
                   } as CSSProperties}
                 />
               ))}

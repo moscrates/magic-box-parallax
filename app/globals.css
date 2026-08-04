@@ -94,6 +94,7 @@ img { display: block; }
   --summer-front-rise: 0;
   --summer-autumn: 0;
   --autumn-winter: 0;
+  --winter-moon: 0;
   --autumn-layer-p: 0;
   --autumn-base-motion-alpha: 1;
   --autumn-rear-motion-alpha: 1;
@@ -126,6 +127,22 @@ img { display: block; }
   --winter-pines-enter: 1;
   --winter-cabin-enter: 1;
   --winter-front-enter: 1;
+  --winter-moon-front-exit: 0;
+  --winter-moon-life-exit: 0;
+  --winter-moon-cabin-exit: 0;
+  --winter-moon-pines-exit: 0;
+  --winter-moon-base-exit: 0;
+  --winter-moon-veil-alpha: 0;
+  --winter-moon-dust-alpha: 0;
+  --lunar-scene-alpha: 0;
+  --lunar-stars-enter: 0;
+  --lunar-moon-enter: 0;
+  --lunar-far-enter: 0;
+  --lunar-mid-enter: 0;
+  --lunar-front-enter: 0;
+  --lunar-box-enter: 0;
+  --lunar-box-bounce: 0vh;
+  --lunar-copy-enter: 0;
   --winter-life-enter: 1;
   --winter-copy-enter: 1;
   --season-bridge-alpha: 0;
@@ -2664,12 +2681,63 @@ img { display: block; }
   will-change: opacity;
 }
 
+.winterMoonPassage {
+  position: absolute;
+  z-index: 13;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winterMoonCloudVeil {
+  position: absolute;
+  inset: 0;
+  opacity: var(--winter-moon-veil-alpha);
+  filter: blur(2px);
+  mix-blend-mode: screen;
+}
+.winterMoonCloudVeil i {
+  position: absolute;
+  left: -38vw;
+  width: 176vw;
+  height: 21vh;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 18% 55%, rgba(229,205,250,.22), transparent 28%),
+    radial-gradient(ellipse at 48% 45%, rgba(122,82,162,.34), transparent 31%),
+    radial-gradient(ellipse at 78% 58%, rgba(45,24,84,.48), transparent 34%);
+  transform: translate3d(calc((var(--winter-moon) - .15) * 42vw), 0, 0) scaleX(1.12);
+  will-change: transform, opacity;
+}
+.winterMoonCloudVeil i:nth-child(1) { top: 4vh; opacity: .66; }
+.winterMoonCloudVeil i:nth-child(2) { top: 24vh; opacity: .84; transform: translate3d(calc((var(--winter-moon) - .12) * -58vw), 0, 0) scaleX(1.2); }
+.winterMoonCloudVeil i:nth-child(3) { top: 45vh; opacity: .72; transform: translate3d(calc((var(--winter-moon) - .18) * 74vw), 0, 0) scaleX(1.08); }
+.winterMoonCloudVeil i:nth-child(4) { top: 68vh; opacity: .92; transform: translate3d(calc((var(--winter-moon) - .1) * -88vw), 0, 0) scaleX(1.18); }
+.winterMoonStardust {
+  position: absolute;
+  inset: 0;
+  opacity: var(--winter-moon-dust-alpha);
+  mix-blend-mode: screen;
+}
+.winterMoonStardust i {
+  position: absolute;
+  left: var(--dust-x);
+  top: var(--dust-y);
+  width: var(--dust-size);
+  height: var(--dust-size);
+  border-radius: 50%;
+  background: #fff8df;
+  box-shadow:
+    0 0 8px 2px rgba(255,230,209,.88),
+    0 0 20px 5px rgba(197,151,247,.34);
+  animation: winterMoonDustRise 4.8s var(--dust-delay) ease-in-out infinite;
+}
+
 .lunarScene {
   position: absolute;
   z-index: 14;
   inset: 0;
   overflow: hidden;
-  opacity: var(--s5);
+  opacity: var(--lunar-scene-alpha);
   pointer-events: none;
   transition: opacity .32s linear;
   will-change: opacity;
@@ -2686,7 +2754,13 @@ img { display: block; }
 }
 .lunarSky {
   z-index: 1;
-  transform: translate3d(calc(var(--mx) * -1px), calc(var(--my) * -1px), 0);
+  transform:
+    translate3d(
+      calc(var(--mx) * -1px),
+      calc(var(--my) * -1px + (1 - var(--lunar-scene-alpha)) * -10vh),
+      0
+    )
+    scale(calc(1.035 + (1 - var(--lunar-scene-alpha)) * .04));
 }
 .lunarComet {
   position: absolute;
@@ -2748,8 +2822,15 @@ img { display: block; }
   top: 8vh;
   width: clamp(260px, 27vw, 520px);
   aspect-ratio: 1;
-  transform: translate3d(calc(var(--mx) * -3px), calc(var(--my) * -2px), 0);
-  will-change: transform;
+  opacity: var(--lunar-moon-enter);
+  transform:
+    translate3d(
+      calc((1 - var(--lunar-moon-enter)) * 27vw + var(--mx) * -3px),
+      calc((1 - var(--lunar-moon-enter)) * -14vh + var(--my) * -2px),
+      0
+    )
+    scale(calc(.38 + var(--lunar-moon-enter) * .62));
+  will-change: transform, opacity;
 }
 .lunarMoonStage img {
   position: relative;
@@ -2772,7 +2853,13 @@ img { display: block; }
   position: absolute;
   z-index: 2;
   inset: 0;
-  transform: translate3d(calc(var(--mx) * -2px), calc(var(--my) * -1.5px), 0);
+  opacity: var(--lunar-stars-enter);
+  transform:
+    translate3d(
+      calc(var(--mx) * -2px),
+      calc((1 - var(--lunar-stars-enter)) * 8vh + var(--my) * -1.5px),
+      0
+    );
 }
 .lunarStarGlints i {
   position: absolute;
@@ -2787,11 +2874,25 @@ img { display: block; }
 }
 .lunarFarRidge {
   z-index: 3;
-  transform: translate3d(calc(var(--mx) * -2.2px), calc(var(--my) * -1.4px), 0);
+  opacity: var(--lunar-far-enter);
+  transform:
+    translate3d(
+      calc(var(--mx) * -2.2px),
+      calc((1 - var(--lunar-far-enter)) * 22vh + var(--my) * -1.4px),
+      0
+    )
+    scale(calc(1.04 + (1 - var(--lunar-far-enter)) * .05));
 }
 .lunarMidCraters {
   z-index: 4;
-  transform: translate3d(calc(var(--mx) * -5px), calc(var(--my) * -3.2px), 0);
+  opacity: var(--lunar-mid-enter);
+  transform:
+    translate3d(
+      calc(var(--mx) * -5px),
+      calc((1 - var(--lunar-mid-enter)) * 34vh + var(--my) * -3.2px),
+      0
+    )
+    scale(calc(1.035 + (1 - var(--lunar-mid-enter)) * .08));
 }
 .lunarBoxStage {
   position: absolute;
@@ -2799,7 +2900,15 @@ img { display: block; }
   left: 68%;
   bottom: 11vh;
   width: clamp(190px, 21vw, 390px);
-  transform: translate3d(calc(-50% + var(--mx) * -6px), calc(var(--my) * -4px), 0) rotate(-2deg);
+  opacity: var(--lunar-box-enter);
+  transform:
+    translate3d(
+      calc(-50% + var(--mx) * -6px),
+      calc((1 - var(--lunar-box-enter)) * -46vh + var(--lunar-box-bounce) + var(--my) * -4px),
+      0
+    )
+    rotate(calc(-13deg + var(--lunar-box-enter) * 11deg))
+    scale(calc(.72 + var(--lunar-box-enter) * .28));
   transform-origin: center bottom;
   will-change: transform;
 }
@@ -2851,7 +2960,14 @@ img { display: block; }
 .lunarBoxSpark4 { left: 46%; top: 36%; animation-delay: -.9s; scale: .5; }
 .lunarForeground {
   z-index: 6;
-  transform: translate3d(calc(var(--mx) * -9px), calc(var(--my) * -5.8px), 0);
+  opacity: var(--lunar-front-enter);
+  transform:
+    translate3d(
+      calc(var(--mx) * -9px),
+      calc((1 - var(--lunar-front-enter)) * 42vh + var(--my) * -5.8px),
+      0
+    )
+    scale(calc(1.03 + (1 - var(--lunar-front-enter)) * .1));
 }
 
 @keyframes lunarHaloBreath {
@@ -2890,6 +3006,20 @@ img { display: block; }
   48% { opacity: 1; transform: translateY(-10px) scale(1.2); }
   72% { opacity: .45; transform: translateY(-18px) scale(.7); }
 }
+@keyframes winterMoonDustRise {
+  0%, 100% {
+    opacity: .18;
+    transform: translate3d(0, 18px, 0) scale(.55);
+  }
+  48% {
+    opacity: 1;
+    transform: translate3d(var(--dust-drift), -26px, 0) scale(1.35);
+  }
+  72% {
+    opacity: .54;
+    transform: translate3d(calc(var(--dust-drift) * .5), -42px, 0) scale(.76);
+  }
+}
 .winterLayer {
   position: absolute;
   left: -4%;
@@ -2904,7 +3034,9 @@ img { display: block; }
 }
 .winterCabinBase {
   z-index: 1;
-  opacity: var(--winter-base-enter);
+  opacity: calc(var(--winter-base-enter) * (1 - var(--winter-moon-base-exit)));
+  translate: 0 calc(var(--winter-moon-base-exit) * 22vh);
+  scale: calc(1 + var(--winter-moon-base-exit) * .08);
   filter: saturate(.96) brightness(.9) contrast(1.04);
   transform:
     translate3d(
@@ -2918,7 +3050,9 @@ img { display: block; }
   z-index: 3;
   top: 2%;
   height: 100%;
-  opacity: var(--winter-pines-enter);
+  opacity: calc(var(--winter-pines-enter) * (1 - var(--winter-moon-pines-exit)));
+  translate: 0 calc(var(--winter-moon-pines-exit) * 31vh);
+  scale: calc(1 + var(--winter-moon-pines-exit) * .12);
   filter: saturate(.88) brightness(.92)
     drop-shadow(0 18px 28px rgba(41,28,72,.18));
   transform:
@@ -2933,7 +3067,9 @@ img { display: block; }
   z-index: 6;
   top: 1%;
   height: 102%;
-  opacity: var(--winter-cabin-enter);
+  opacity: calc(var(--winter-cabin-enter) * (1 - var(--winter-moon-cabin-exit)));
+  translate: 0 calc(var(--winter-moon-cabin-exit) * 39vh);
+  scale: calc(1 + var(--winter-moon-cabin-exit) * .16);
   filter: saturate(.98) brightness(.98) contrast(1.04)
     drop-shadow(0 26px 35px rgba(39,22,61,.28));
   transform:
@@ -2948,7 +3084,9 @@ img { display: block; }
   z-index: 10;
   top: 0;
   height: 104%;
-  opacity: var(--winter-front-enter);
+  opacity: calc(var(--winter-front-enter) * (1 - var(--winter-moon-front-exit)));
+  translate: 0 calc(var(--winter-moon-front-exit) * 48vh);
+  scale: calc(1 + var(--winter-moon-front-exit) * .2);
   filter: saturate(.96) brightness(.98) contrast(1.03)
     drop-shadow(0 -18px 32px rgba(42,26,72,.2));
   transform:
@@ -2966,7 +3104,7 @@ img { display: block; }
   right: -12%;
   bottom: 22%;
   height: 22%;
-  opacity: .52;
+  opacity: calc(.52 * (1 - var(--winter-moon-pines-exit)));
   background:
     radial-gradient(ellipse at 24% 48%, rgba(245,234,255,.34), transparent 35%),
     radial-gradient(ellipse at 72% 55%, rgba(214,217,255,.3), transparent 38%),
@@ -2982,7 +3120,7 @@ img { display: block; }
   width: 31%;
   height: 34%;
   border-radius: 45%;
-  opacity: calc(.72 * var(--winter-life-enter));
+  opacity: calc(.72 * var(--winter-life-enter) * (1 - var(--winter-moon-life-exit)));
   mix-blend-mode: screen;
   background:
     radial-gradient(circle at 64% 42%, rgba(255,204,94,.92) 0 3%, rgba(255,151,65,.38) 10%, transparent 28%),
@@ -2997,7 +3135,7 @@ img { display: block; }
   top: 8.5%;
   width: 9vw;
   height: 34vh;
-  opacity: var(--winter-life-enter);
+  opacity: calc(var(--winter-life-enter) * (1 - var(--winter-moon-life-exit)));
 }
 .winterChimneySmoke i {
   position: absolute;
@@ -3021,7 +3159,7 @@ img { display: block; }
   top: 9.4%;
   width: 80px;
   height: 170px;
-  opacity: var(--winter-life-enter);
+  opacity: calc(var(--winter-life-enter) * (1 - var(--winter-moon-life-exit)));
 }
 .winterChimneySparks i {
   position: absolute;
@@ -3042,6 +3180,7 @@ img { display: block; }
   height: auto;
   filter: drop-shadow(0 12px 16px rgba(35,24,62,.2));
   will-change: transform, opacity;
+  translate: 0 calc(var(--winter-moon-life-exit) * 32vh);
 }
 .winterCardinal {
   z-index: 9;
@@ -3119,9 +3258,9 @@ img { display: block; }
   background: rgba(255,250,255,.94);
   animation: snowFall var(--duration) var(--delay) linear infinite;
 }
-.winterSnowFar { z-index: 2; opacity: calc(.48 * var(--winter-base-enter)); filter: blur(.6px); }
-.winterSnowMid { z-index: 5; opacity: calc(.72 * var(--winter-pines-enter)); filter: blur(.15px); }
-.winterSnowNear { z-index: 12; opacity: calc(.9 * var(--winter-front-enter)); }
+.winterSnowFar { z-index: 2; opacity: calc(.48 * var(--winter-base-enter) * (1 - var(--winter-moon-base-exit))); filter: blur(.6px); }
+.winterSnowMid { z-index: 5; opacity: calc(.72 * var(--winter-pines-enter) * (1 - var(--winter-moon-pines-exit))); filter: blur(.15px); }
+.winterSnowNear { z-index: 12; opacity: calc(.9 * var(--winter-front-enter) * (1 - var(--winter-moon-front-exit))); }
 .winterSnowNear i { box-shadow: 0 0 12px rgba(255,255,255,.55); }
 .journey[data-segment="3"] .winterAnimal,
 .journey[data-segment="3"] .winterFootprints {
@@ -3129,6 +3268,13 @@ img { display: block; }
 }
 .journey[data-segment="3"] .winterSnowman {
   opacity: var(--winter-pines-enter) !important;
+}
+.journey[data-segment="4"] .winterAnimal,
+.journey[data-segment="4"] .winterFootprints {
+  opacity: calc(1 - var(--winter-moon-life-exit)) !important;
+}
+.journey[data-segment="4"] .winterSnowman {
+  opacity: calc(1 - var(--winter-moon-front-exit)) !important;
 }
 
 @keyframes winterMistDrift {
@@ -4279,6 +4425,12 @@ img { display: block; }
   z-index: 12;
   width: min(560px, 45vw);
   margin-left: 4vw;
+}
+.storyRail > .panelNight > .nightCopy {
+  opacity: calc(var(--copy-alpha) * var(--lunar-copy-enter));
+  translate: 0 calc((1 - var(--lunar-copy-enter)) * 9vh);
+  filter: blur(calc((1 - var(--lunar-copy-enter)) * 12px));
+  will-change: opacity, translate, filter;
 }
 .nightCopy h2 { font-size: clamp(72px, 8vw, 132px); }
 .nightCopy .kicker { color: #e9c8ef; opacity: 1; }
