@@ -2663,6 +2663,161 @@ img { display: block; }
   transition: opacity .2s linear;
   will-change: opacity;
 }
+
+.lunarScene {
+  position: absolute;
+  z-index: 14;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--s5);
+  pointer-events: none;
+  transition: opacity .32s linear;
+  will-change: opacity;
+}
+.lunarLayer {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+.lunarSky {
+  z-index: 1;
+  transform: translate3d(calc(var(--mx) * -1px), calc(var(--my) * -1px), 0);
+}
+.lunarMoonStage {
+  position: absolute;
+  z-index: 2;
+  right: 4.5vw;
+  top: 8vh;
+  width: clamp(260px, 27vw, 520px);
+  aspect-ratio: 1;
+  transform: translate3d(calc(var(--mx) * -3px), calc(var(--my) * -2px), 0);
+  will-change: transform;
+}
+.lunarMoonStage img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(255,208,207,.32));
+}
+.lunarMoonHalo {
+  position: absolute;
+  z-index: 1;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,221,207,.38), rgba(214,151,211,.16) 38%, transparent 69%);
+  filter: blur(25px);
+  animation: lunarHaloBreath 5.8s ease-in-out infinite;
+}
+.lunarStarGlints {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform: translate3d(calc(var(--mx) * -2px), calc(var(--my) * -1.5px), 0);
+}
+.lunarStarGlints i {
+  position: absolute;
+  left: var(--lunar-glint-x);
+  top: var(--lunar-glint-y);
+  width: var(--lunar-glint-size);
+  height: var(--lunar-glint-size);
+  border-radius: 50%;
+  background: #fff6df;
+  box-shadow: 0 0 10px 2px rgba(255,208,198,.7);
+  animation: lunarStarPulse 3.8s var(--lunar-glint-delay) ease-in-out infinite;
+}
+.lunarFarRidge {
+  z-index: 3;
+  transform: translate3d(calc(var(--mx) * -2.2px), calc(var(--my) * -1.4px), 0);
+}
+.lunarMidCraters {
+  z-index: 4;
+  transform: translate3d(calc(var(--mx) * -5px), calc(var(--my) * -3.2px), 0);
+}
+.lunarBoxStage {
+  position: absolute;
+  z-index: 5;
+  left: 68%;
+  bottom: 11vh;
+  width: clamp(190px, 21vw, 390px);
+  transform: translate3d(calc(-50% + var(--mx) * -6px), calc(var(--my) * -4px), 0) rotate(-2deg);
+  transform-origin: center bottom;
+  will-change: transform;
+}
+.lunarBoxStage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 16%;
+  right: 13%;
+  bottom: 2%;
+  height: 11%;
+  border-radius: 50%;
+  background: rgba(20,8,35,.66);
+  filter: blur(13px);
+  transform: skewX(-9deg);
+}
+.lunarBoxStage > img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 30px rgba(16,6,29,.36));
+}
+.lunarBoxAura {
+  position: absolute;
+  z-index: 1;
+  left: 9%;
+  right: 5%;
+  top: 5%;
+  height: 57%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,238,196,.84), rgba(255,131,172,.36) 40%, transparent 73%);
+  filter: blur(18px);
+  animation: lunarBoxGlow 3.8s ease-in-out infinite;
+}
+.lunarBoxSpark {
+  position: absolute;
+  z-index: 3;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff8d8;
+  box-shadow: 0 0 13px 3px rgba(255,196,183,.78);
+  animation: lunarBoxSpark 3.2s ease-in-out infinite;
+}
+.lunarBoxSpark1 { left: 35%; top: 22%; animation-delay: -.4s; }
+.lunarBoxSpark2 { left: 52%; top: 13%; animation-delay: -1.6s; scale: .7; }
+.lunarBoxSpark3 { left: 67%; top: 28%; animation-delay: -2.4s; scale: 1.2; }
+.lunarBoxSpark4 { left: 46%; top: 36%; animation-delay: -.9s; scale: .5; }
+.lunarForeground {
+  z-index: 6;
+  transform: translate3d(calc(var(--mx) * -9px), calc(var(--my) * -5.8px), 0);
+}
+
+@keyframes lunarHaloBreath {
+  0%, 100% { opacity: .72; scale: .94; }
+  50% { opacity: 1; scale: 1.05; }
+}
+@keyframes lunarStarPulse {
+  0%, 100% { opacity: .18; scale: .55; }
+  50% { opacity: 1; scale: 1.35; }
+}
+@keyframes lunarBoxGlow {
+  0%, 100% { opacity: .7; scale: .94; }
+  50% { opacity: 1; scale: 1.08; }
+}
+@keyframes lunarBoxSpark {
+  0%, 100% { opacity: .15; transform: translateY(7px) scale(.55); }
+  48% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+  72% { opacity: .45; transform: translateY(-18px) scale(.7); }
+}
 .winterLayer {
   position: absolute;
   left: -4%;
@@ -4952,6 +5107,21 @@ img { display: block; }
   .winterChimneySparks { left: 82%; }
   .winterOwl { display: none; }
   .winterCardinal { right: 8%; bottom: 18%; }
+  .lunarLayer {
+    inset: -3% -28%;
+    width: 156%;
+    height: 106%;
+  }
+  .lunarMoonStage {
+    right: -8vw;
+    top: 10vh;
+    width: clamp(230px, 46vw, 390px);
+  }
+  .lunarBoxStage {
+    left: 70%;
+    bottom: 10vh;
+    width: clamp(170px, 34vw, 290px);
+  }
   .heroCopy { padding-top: 4vh; }
   .heroCopy h1 { font-size: clamp(82px, 22vw, 112px); }
   .lead { max-width: 280px; line-height: 1.5; }
@@ -5136,6 +5306,8 @@ img { display: block; }
   .nightCopy { width: 82vw; }
   .nightCopy h2 { font-size: 62px; }
   .moonFocus { right: -64vw; }
+  .lunarMoonStage { right: -20vw; top: 11vh; width: 62vw; }
+  .lunarBoxStage { left: 72%; bottom: 9vh; width: 44vw; }
   .treeRail { height: 46vh; bottom: -6vh; }
   .nearLandscapeRail { height: 34vh; bottom: -6vh; }
   .cloudActor1 { width: 30vw; }
@@ -5208,6 +5380,15 @@ img { display: block; }
   .nightStars,
   .passingPlanets,
   .moonFocus,
+  .lunarScene,
+  .lunarLayer,
+  .lunarMoonStage,
+  .lunarMoonHalo,
+  .lunarStarGlints,
+  .lunarStarGlints i,
+  .lunarBoxStage,
+  .lunarBoxAura,
+  .lunarBoxSpark,
   .parallaxRail,
   .mountainDetailRail,
   .cloudActor,
@@ -5228,6 +5409,10 @@ img { display: block; }
     transition: none;
     animation: none !important;
   }
+  .lunarLayer,
+  .lunarMoonStage,
+  .lunarStarGlints { transform: none; }
+  .lunarBoxStage { transform: translateX(-50%) rotate(-2deg); }
   .summerCrab {
     opacity: .92;
     translate: 0 0;

@@ -1508,6 +1508,53 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <div className="lunarScene" aria-hidden="true">
+            <img
+              className="lunarLayer lunarSky"
+              src="/assets/lunar-sky-v2.png"
+              alt=""
+            />
+            <div className="lunarMoonStage">
+              <i className="lunarMoonHalo" />
+              <img src="/assets/moon-v1.png" alt="" />
+            </div>
+            <div className="lunarStarGlints">
+              {Array.from({ length: 18 }, (_, index) => (
+                <i
+                  key={`lunar-glint-${index}`}
+                  style={{
+                    "--lunar-glint-x": `${7 + ((index * 31) % 87)}%`,
+                    "--lunar-glint-y": `${8 + ((index * 19) % 49)}%`,
+                    "--lunar-glint-size": `${2 + (index % 4) * 2}px`,
+                    "--lunar-glint-delay": `${-((index * 0.47) % 5.6)}s`,
+                  } as CSSProperties}
+                />
+              ))}
+            </div>
+            <img
+              className="lunarLayer lunarFarRidge"
+              src="/assets/lunar-far-ridge-v1.png"
+              alt=""
+            />
+            <img
+              className="lunarLayer lunarMidCraters"
+              src="/assets/lunar-mid-craters-v1.png"
+              alt=""
+            />
+            <div className="lunarBoxStage">
+              <i className="lunarBoxAura" />
+              <img src="/assets/magic-box-v2.png" alt="" />
+              <span className="lunarBoxSpark lunarBoxSpark1" />
+              <span className="lunarBoxSpark lunarBoxSpark2" />
+              <span className="lunarBoxSpark lunarBoxSpark3" />
+              <span className="lunarBoxSpark lunarBoxSpark4" />
+            </div>
+            <img
+              className="lunarLayer lunarForeground"
+              src="/assets/lunar-foreground-v1.png"
+              alt=""
+            />
+          </div>
           <div className="movingCloudLayer" aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => (
               <span
