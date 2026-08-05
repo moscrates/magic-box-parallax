@@ -206,6 +206,9 @@ export default function Home() {
     let previousFrameTime = 0;
     let hasRendered = false;
     let activeScene = -1;
+    const supportsPointerParallax = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
     const readyFrame = requestAnimationFrame(() => journey.classList.add("is-ready"));
 
     const updatePointer = (event: PointerEvent) => {
@@ -967,8 +970,12 @@ export default function Home() {
 
     measureJourney();
     updateJourney(true);
-    window.addEventListener("pointermove", updatePointer, { passive: true });
-    window.addEventListener("pointerleave", resetPointer);
+    if (supportsPointerParallax) {
+      window.addEventListener("pointermove", updatePointer, { passive: true });
+      window.addEventListener("pointerleave", resetPointer);
+    } else {
+      resetPointer();
+    }
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     journey.addEventListener("click", navigateToChapter);
@@ -977,8 +984,10 @@ export default function Home() {
     window.addEventListener("keydown", cancelAutoScroll);
 
     return () => {
-      window.removeEventListener("pointermove", updatePointer);
-      window.removeEventListener("pointerleave", resetPointer);
+      if (supportsPointerParallax) {
+        window.removeEventListener("pointermove", updatePointer);
+        window.removeEventListener("pointerleave", resetPointer);
+      }
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       journey.removeEventListener("click", navigateToChapter);

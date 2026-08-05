@@ -5545,6 +5545,444 @@ img { display: block; }
   .sunOrb { left: 76vw; width: 96px; }
 }
 
+/* Mobile cinematic cut: the story keeps its depth, but every chapter gets a
+   portrait composition instead of a scaled-down desktop frame. */
+@media (max-width: 780px) and (orientation: portrait) {
+  .journey {
+    height: 1700svh;
+    --mx: 0 !important;
+    --my: 0 !important;
+  }
+  .journeyViewport {
+    height: 100dvh;
+    min-height: 0;
+    max-height: none;
+    overflow: clip;
+  }
+  .topbar {
+    top: max(8px, env(safe-area-inset-top));
+    width: calc(100% - 24px);
+    height: 56px;
+    padding: 6px 8px;
+  }
+  .brand { padding-right: 8px; }
+  .brandMark { width: 38px; height: 38px; }
+  .weatherStatus { width: 92px; height: 34px; }
+  .panel { padding: 72px 16px 88px; }
+
+  .panelHero .heroCopy {
+    position: absolute;
+    z-index: 18;
+    left: 18px;
+    top: clamp(82px, 12dvh, 112px);
+    width: calc(100% - 36px);
+    padding: 0;
+  }
+  .heroCopy .kicker { margin-bottom: 14px; }
+  .heroCopy h1 {
+    font-size: clamp(66px, 21vw, 92px);
+    line-height: .76;
+    text-shadow: 0 5px 24px rgba(46, 18, 55, .3);
+  }
+  .panelHero .heroCopy .lead {
+    max-width: 90%;
+    margin-top: 20px;
+    font-size: clamp(11px, 3.4vw, 15px);
+  }
+  .introNarrative {
+    max-width: 210px;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .heroInstruction { margin-top: 20px; }
+  .heroProduct {
+    left: 20%;
+    right: -12%;
+    bottom: 10dvh;
+    height: 39dvh;
+  }
+  .heroProduct > img {
+    left: 16%;
+    top: 52%;
+    width: clamp(205px, 58vw, 300px);
+  }
+  .introPanoramaMoon {
+    right: -30vw;
+    top: 7dvh;
+    width: 58vw;
+  }
+
+  .panelSpring .compactCopy,
+  .panelSummer .collectionHeading,
+  .panelWinter .winterCopy {
+    position: absolute;
+    z-index: 20;
+    left: 16px;
+    right: 16px;
+    top: clamp(76px, 10dvh, 94px);
+    width: auto;
+    max-width: none;
+    padding: 20px 22px 22px;
+    border-radius: 24px;
+  }
+  .panelSpring .compactCopy { right: 12vw; }
+  .panelSummer .collectionHeading { right: 9vw; }
+  .panelSpring .compactCopy h2,
+  .panelSummer .collectionHeading h2,
+  .panelWinter .winterCopy h2 {
+    font-size: clamp(43px, 12.2vw, 60px);
+    line-height: .84;
+  }
+  .panelSpring .kicker,
+  .panelSummer .kicker,
+  .panelWinter .kicker {
+    margin-bottom: 14px;
+    padding: 7px 11px;
+  }
+  .bodyCopy {
+    margin-top: 16px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .springNote { display: none; }
+
+  .featureCards {
+    left: 10px;
+    right: 10px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .featureCard {
+    min-height: clamp(150px, 21dvh, 184px);
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .cardHigh { transform: translateY(-12px); }
+  .cardLow { transform: translateY(12px); }
+  .featureCard > span { width: 30px; height: 30px; }
+  .featureCard b { margin-top: 42px; font-size: 13px; }
+  .featureCard p { margin-top: 6px; font-size: 8px; line-height: 1.35; }
+
+  .productCards {
+    left: 8px;
+    right: 8px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    gap: 6px;
+    justify-content: center;
+  }
+  .productCard {
+    width: calc((100vw - 28px) / 3);
+    height: clamp(230px, 36dvh, 310px);
+    border-radius: 19px;
+  }
+  .productCard:nth-child(2) { transform: translateY(-12px); }
+  .productCard:nth-child(3) { transform: translateY(8px); }
+  .productCard > span {
+    left: 10px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+  }
+  .productCard > div { left: 11px; right: 8px; bottom: 13px; }
+  .productCard b { font-size: 14px; }
+  .productCard small { font-size: 6px; letter-spacing: .08em; }
+
+  .panelAutumn .quoteBlock {
+    position: absolute;
+    z-index: 20;
+    left: 16px;
+    right: 12vw;
+    top: clamp(76px, 10dvh, 94px);
+    max-width: none;
+    padding: 22px;
+    border-radius: 25px;
+  }
+  .panelAutumn .kicker { margin-bottom: 15px; padding: 7px 11px; }
+  .quoteBlock blockquote {
+    font-size: clamp(31px, 8.6vw, 42px);
+    line-height: 1.02;
+  }
+  .quoteBlock > span { margin-top: 15px; font-size: 7px; }
+  .storyCard {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: min(68vw, 270px);
+    padding: 20px;
+    border-radius: 22px;
+  }
+  .storyCard p { margin-top: 18px; font-size: 11px; line-height: 1.5; }
+  .journey[data-scene="3"][data-hold="true"] .storyCard {
+    animation: autumnStoryEnterMobile .86s .12s cubic-bezier(.18,.82,.22,1.06) both;
+  }
+  .weatherWord { top: 39dvh; font-size: 26vw; }
+
+  .panelWinter .winterCopy { right: 13vw; }
+  .panelWinter .ritualCard,
+  .panelWinter .testimonial {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: calc(50% - 20px);
+    min-height: 132px;
+    padding: 16px;
+    border-radius: 21px;
+  }
+  .panelWinter .ritualCard {
+    left: 12px;
+    transform: rotate(-1deg);
+  }
+  .panelWinter .testimonial {
+    display: block;
+    right: 12px;
+    transform: rotate(1deg);
+  }
+  .ritualNumber { font-size: 46px; }
+  .ritualCard b { margin-top: 12px; font-size: 11px; }
+  .ritualCard p { font-size: 9px; line-height: 1.4; }
+  .testimonial p { font-size: 14px; }
+  .testimonial span { margin-top: 18px; font-size: 6px; }
+
+  .panelNight .nightCopy {
+    position: absolute;
+    z-index: 20;
+    left: 18px;
+    top: clamp(86px, 12dvh, 110px);
+    width: 76vw;
+  }
+  .nightCopy h2 { font-size: clamp(54px, 15vw, 72px); }
+  .nightCopy > p:not(.kicker) { max-width: 230px; font-size: 12px; }
+  .lunarMoonStage {
+    right: -20vw;
+    top: 19dvh;
+    width: clamp(240px, 70vw, 340px);
+  }
+  .lunarBoxStage {
+    left: 62%;
+    bottom: calc(11dvh + 58px);
+    width: clamp(155px, 43vw, 220px);
+  }
+
+  .journeyProgress {
+    bottom: max(7px, env(safe-area-inset-bottom));
+    width: calc(100% - 12px);
+    min-height: 58px;
+    padding: 7px 4px 5px;
+  }
+  .progressLine { left: 27px; right: 27px; top: 16px; }
+  .journeyProgress > button {
+    min-width: 44px;
+    min-height: 44px;
+    gap: 5px;
+    touch-action: manipulation;
+  }
+  .journeyProgress > button::before { width: 10px; height: 10px; }
+  .journeyProgress b { font-size: 8px; }
+  .journeyProgress small { display: none; }
+
+  .movingCloud:nth-child(n+4),
+  .cloudActor:nth-child(2n),
+  .springBird5,
+  .springBird6,
+  .springBird7,
+  .springBird8,
+  .springButterfly4,
+  .springButterfly5,
+  .springBee4 { display: none; }
+
+  @keyframes autumnStoryEnterMobile {
+    from { transform: translate3d(4vw, 8vh, 0) rotate(2deg) scale(.95); filter: blur(5px); }
+    to { transform: translate3d(0, 0, 0) rotate(.8deg) scale(1); filter: blur(0); }
+  }
+}
+
+@media (max-width: 380px) and (orientation: portrait) {
+  .panelWinter .ritualCard { width: min(62vw, 220px); }
+  .panelWinter .testimonial { display: none; }
+  .featureCard p { display: none; }
+  .heroInstruction { padding-left: 15px; }
+}
+
+/* A phone turned sideways needs its own short stage. This explicitly wins over
+   the desktop min-height and keeps the navigation inside the visible frame. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .journey {
+    height: 1600svh;
+    --mx: 0 !important;
+    --my: 0 !important;
+  }
+  .journeyViewport {
+    height: 100dvh;
+    min-height: 0;
+    max-height: none;
+    overflow: clip;
+  }
+  .topbar {
+    top: 5px;
+    width: calc(100% - 24px);
+    height: 48px;
+    padding: 4px 7px;
+  }
+  .brand { gap: 7px; font-size: 10px; }
+  .brandMark { width: 34px; height: 34px; }
+  .topbar > p { display: block; margin-right: 18px; font-size: 7px; }
+  .weatherStatus { width: 88px; height: 32px; }
+  .panel { padding: 55px 24px 60px; }
+
+  .panelHero {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+  }
+  .heroCopy { padding: 0; }
+  .heroCopy .kicker { margin-bottom: 10px; font-size: 7px; }
+  .heroCopy h1 { font-size: clamp(54px, 9vw, 76px); }
+  .panelHero .heroCopy .lead { margin-top: 14px; font-size: 10px; }
+  .introNarrative { margin-top: 8px; font-size: 10px; }
+  .heroInstruction { margin-top: 12px; padding: 5px 5px 5px 14px; }
+  .heroInstruction i { width: 28px; height: 28px; }
+  .heroProduct { height: 74dvh; }
+  .heroProduct > img { left: 22%; width: min(34vw, 260px); }
+
+  .panelSpring,
+  .panelSummer,
+  .panelAutumn,
+  .panelWinter { display: block; }
+  .panelSpring .compactCopy,
+  .panelSummer .collectionHeading,
+  .panelWinter .winterCopy,
+  .panelAutumn .quoteBlock {
+    position: absolute;
+    z-index: 20;
+    left: 24px;
+    top: 61px;
+    width: 38vw;
+    max-width: 360px;
+    padding: 16px 18px;
+    border-radius: 21px;
+  }
+  .panelSpring .compactCopy h2,
+  .panelSummer .collectionHeading h2,
+  .panelWinter .winterCopy h2 {
+    font-size: clamp(36px, 6vw, 54px);
+  }
+  .panelSpring .kicker,
+  .panelSummer .kicker,
+  .panelWinter .kicker,
+  .panelAutumn .kicker {
+    margin-bottom: 9px;
+    padding: 5px 9px;
+    font-size: 7px;
+  }
+  .bodyCopy { margin-top: 10px; font-size: 9px; line-height: 1.4; }
+  .springNote { display: none; }
+
+  .featureCards,
+  .productCards {
+    position: absolute;
+    left: 46vw;
+    right: 18px;
+    bottom: 62px;
+    gap: 7px;
+  }
+  .featureCard {
+    min-height: min(46dvh, 180px);
+    padding: 11px;
+    border-radius: 17px;
+  }
+  .cardHigh { transform: translateY(-8px); }
+  .cardLow { transform: translateY(8px); }
+  .featureCard > span { width: 27px; height: 27px; }
+  .featureCard b { margin-top: 28px; font-size: 12px; }
+  .featureCard p { display: none; }
+  .productCards { justify-content: center; }
+  .productCard {
+    width: min(16vw, 145px);
+    height: min(55dvh, 214px);
+    border-radius: 18px;
+  }
+  .productCard:nth-child(2) { transform: translateY(-8px); }
+  .productCard:nth-child(3) { transform: translateY(6px); }
+  .productCard > span { left: 9px; top: 9px; width: 28px; height: 28px; }
+  .productCard > div { left: 10px; right: 8px; bottom: 10px; }
+  .productCard b { font-size: 13px; }
+  .productCard small { font-size: 6px; }
+
+  .panelAutumn .quoteBlock { width: 49vw; max-width: 500px; }
+  .quoteBlock blockquote { font-size: clamp(25px, 4vw, 38px); }
+  .quoteBlock > span { margin-top: 12px; font-size: 6px; }
+  .storyCard {
+    position: absolute;
+    right: 24px;
+    bottom: 64px;
+    width: 31vw;
+    padding: 17px;
+    border-radius: 18px;
+  }
+  .storyCard p { margin-top: 12px; font-size: 9px; line-height: 1.35; }
+  .journey[data-scene="3"][data-hold="true"] .storyCard {
+    animation: autumnStoryEnterLandscape .78s .1s cubic-bezier(.18,.82,.22,1.06) both;
+  }
+
+  .panelWinter .ritualCard,
+  .panelWinter .testimonial {
+    position: absolute;
+    bottom: 64px;
+    width: 24vw;
+    padding: 15px;
+    border-radius: 18px;
+  }
+  .panelWinter .ritualCard { left: 48vw; transform: rotate(-1deg); }
+  .panelWinter .testimonial { display: block; right: 20px; transform: rotate(1deg); }
+  .ritualNumber { font-size: 44px; }
+  .ritualCard b { margin-top: 8px; font-size: 10px; }
+  .ritualCard p { display: none; }
+  .testimonial p { font-size: 13px; }
+  .testimonial span { margin-top: 12px; font-size: 5px; }
+
+  .panelNight .nightCopy {
+    position: absolute;
+    z-index: 20;
+    left: 28px;
+    top: 69px;
+    width: 42vw;
+    margin: 0;
+  }
+  .nightCopy h2 { font-size: clamp(48px, 7vw, 66px); }
+  .nightCopy > p:not(.kicker) { max-width: 260px; margin-top: 12px; font-size: 10px; }
+  .nightCopy a { margin-top: 13px; }
+  .lunarMoonStage { right: 7vw; top: 5dvh; width: min(35vw, 280px); }
+  .lunarBoxStage { left: 77%; bottom: 16dvh; width: min(21vw, 180px); }
+
+  .journeyProgress {
+    bottom: 4px;
+    width: min(720px, calc(100% - 18px));
+    min-height: 51px;
+    padding: 6px 11px 4px;
+  }
+  .progressLine { top: 14px; }
+  .journeyProgress > button { min-width: 50px; min-height: 39px; gap: 3px; }
+  .journeyProgress > button::before { width: 9px; height: 9px; }
+  .journeyProgress b { font-size: 7px; }
+  .journeyProgress small { display: block; font-size: 6px; }
+
+  .movingCloud:nth-child(n+4),
+  .cloudActor:nth-child(2n),
+  .springBird5,
+  .springBird6,
+  .springBird7,
+  .springBird8,
+  .springButterfly4,
+  .springButterfly5,
+  .springBee4 { display: none; }
+
+  @keyframes autumnStoryEnterLandscape {
+    from { transform: translate3d(4vw, 6vh, 0) rotate(2deg) scale(.95); filter: blur(5px); }
+    to { transform: translate3d(0, 0, 0) rotate(.7deg) scale(1); filter: blur(0); }
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .journey { --mx: 0 !important; --my: 0 !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .journeyViewport::after { display: none; }
