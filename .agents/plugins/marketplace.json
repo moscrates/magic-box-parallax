@@ -1,0 +1,20 @@
+{
+  "name": "magic-box-parallax",
+  "interface": {
+    "displayName": "Magic Box Parallax"
+  },
+  "plugins": [
+    {
+      "name": "cinematic-parallax-web",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cinematic-parallax-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

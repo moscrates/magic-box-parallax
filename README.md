@@ -68,6 +68,25 @@ npm run build
 - `public/assets/`: paisajes y elementos gráficos separados por capas.
 - `.openai/hosting.json`: configuración de despliegue en OpenAI Sites.
 
+## Plugin instalable para Codex
+
+El aprendizaje del proyecto está empaquetado como el plugin `cinematic-parallax-web`. Incluye el skill `$build-cinematic-parallax`, referencias de arquitectura por profundidad, movimiento dirigido por scroll y auditoría responsive.
+
+Después de clonar el repositorio en Linux, macOS o Windows, registrar su marketplace local e instalar el plugin:
+
+```bash
+codex plugin marketplace add /ruta/al/magic-box-parallax
+codex plugin add cinematic-parallax-web@magic-box-parallax
+```
+
+Abrir una nueva tarea de Codex y utilizarlo explícitamente:
+
+```text
+$build-cinematic-parallax Convierte esta idea en una experiencia web narrativa por escenas.
+```
+
+También puede activarse automáticamente cuando la solicitud menciona storytelling web, parallax multicapa, escenas cinematográficas o transiciones dirigidas por scroll.
+
 ## Estado
 
 El proyecto es una exploración activa de narrativa web, dirección visual y parallax cinematográfico. La experiencia publicada contiene el recorrido completo desde el amanecer hasta la Luna y continuará evolucionando con nuevas transiciones, optimizaciones y detalles interactivos.

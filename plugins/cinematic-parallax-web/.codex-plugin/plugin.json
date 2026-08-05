@@ -1,0 +1,37 @@
+{
+  "name": "cinematic-parallax-web",
+  "version": "1.0.0",
+  "description": "Diseña y construye experiencias web narrativas con parallax multicapa, escenas, scroll cinematográfico y responsive dirigido.",
+  "author": {
+    "name": "Moscrates",
+    "url": "https://github.com/moscrates"
+  },
+  "homepage": "https://github.com/moscrates/magic-box-parallax/tree/main/plugins/cinematic-parallax-web",
+  "repository": "https://github.com/moscrates/magic-box-parallax",
+  "keywords": [
+    "parallax",
+    "storytelling",
+    "cinematic-web",
+    "scroll-animation",
+    "responsive-design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cinematic Parallax Web",
+    "shortDescription": "Historias web con capas, scroll y profundidad",
+    "longDescription": "Convierte conceptos visuales en experiencias web cinematográficas por escenas. Incluye arquitectura de profundidad 2.5D, parallax multicapa, transiciones narrativas, actores animados, scroll con topes, responsive móvil y auditoría visual.",
+    "developerName": "Moscrates",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://magic-box-parallax.moscrates.chatgpt.site",
+    "defaultPrompt": [
+      "Convierte esta idea en una historia web cinematográfica con parallax.",
+      "Audita la profundidad, el scroll y las transiciones de esta experiencia.",
+      "Diseña las escenas y capas para una narrativa web inmersiva."
+    ],
+    "brandColor": "#D65B88"
+  }
+}
