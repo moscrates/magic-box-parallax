@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic Parallax Web"
+  short_description: "Construye historias web con profundidad y scroll"
+  default_prompt: "Usa $build-cinematic-parallax para convertir esta idea en una experiencia web narrativa con escenas, profundidad y parallax."
